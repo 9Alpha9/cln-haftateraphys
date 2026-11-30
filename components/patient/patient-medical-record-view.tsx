@@ -407,6 +407,7 @@ export function PatientMedicalRecordView({
         <div className="flex w-full justify-center">
           <TabsList
             aria-label="Bagian rekam medis"
+            data-tour="medical-record-tabs"
             className="flex h-auto w-full max-w-full items-center justify-start gap-2 overflow-x-auto rounded-full border border-border/60 bg-muted/60 p-1 backdrop-blur-sm [scrollbar-width:none] sm:inline-flex sm:w-auto sm:max-w-full sm:flex-wrap sm:justify-center sm:overflow-visible [&::-webkit-scrollbar]:hidden"
             style={{ touchAction: 'manipulation' }}
           >
@@ -451,7 +452,7 @@ export function PatientMedicalRecordView({
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
             {/* ── KOLOM KIRI (4): identitas pasien + metrik evaluasi + sesi/fisioterapis + kekuatan/fungsi ── */}
             <div className="min-w-0 space-y-4 lg:col-span-4">
-              <header className="hafta-card relative overflow-hidden p-4 sm:p-5">
+              <header className="hafta-card relative overflow-hidden p-4 sm:p-5" data-tour="patient-identity">
                 <Image
                   src="/assets/body-anatomy/articular-system.webp"
                   alt=""
@@ -490,7 +491,7 @@ export function PatientMedicalRecordView({
                 </div>
               </header>
               {/* baris 1: dua kartu metrik utama — VAS & ROM (sparkline dari data sesi nyata) */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3" data-tour="clinical-metrics">
                 {(['pain', 'rom'] as const).map((metricKey) => {
                   const metric = METRICS.find((item) => item.key === metricKey);
                   if (!metric) return null;
@@ -607,6 +608,7 @@ export function PatientMedicalRecordView({
                       type="button"
                       variant="outline"
                       size="xs"
+                      data-tour="schedule-button"
                       onClick={() => setScheduleOpen(true)}
                       className="shrink-0 gap-1.5"
                     >
@@ -763,6 +765,7 @@ export function PatientMedicalRecordView({
               {/* diagnosis terkini — permukaan netral + siluet anatomi dekoratif */}
               <section
                 aria-label="Diagnosis terkini"
+                data-tour="diagnosis-terkini"
                 className="relative overflow-hidden rounded-[28px] border border-border bg-card p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04)] sm:p-5"
               >
                 {decorPosterior ? (
@@ -807,7 +810,7 @@ export function PatientMedicalRecordView({
               </section>
 
               {/* area keluhan — klik mengaktifkan penanda pada Atlas */}
-              <section aria-label="Area keluhan tercatat" className="hafta-card p-4 sm:p-5">
+              <section aria-label="Area keluhan tercatat" data-tour="area-keluhan" className="hafta-card p-4 sm:p-5">
                 <h2 className="inline-flex items-center gap-1.5 text-base font-semibold tracking-tight text-foreground">
                   <Crosshair className="h-3.5 w-3.5 text-[var(--hafta-300)]" />
                   Area Keluhan
@@ -863,6 +866,7 @@ export function PatientMedicalRecordView({
               <section
                 id="grafik-pemulihan"
                 aria-label="Perjalanan pemulihan"
+                data-tour="recovery-progress"
                 className="hafta-card scroll-mt-24 p-4 sm:p-5"
               >
                 <div className="flex items-start justify-between gap-2">

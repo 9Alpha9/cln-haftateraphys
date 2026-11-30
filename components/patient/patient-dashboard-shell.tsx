@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import {
@@ -35,11 +35,25 @@ import { TopbarAccountMenu } from '@/components/ui/topbar-account-menu';
 import { SessionSecurityGuard } from '@/components/dashboard/session-security-guard';
 import { LogoutConfirmModal } from '@/components/auth/logout-confirm-modal';
 import { PrintPreviewHost } from '@/components/print/print-preview-host';
+import { ProductTourTrigger, getTourIdForPath, useProductTour } from '@/components/product-tour';
 
 import type { Role } from '@/lib/permissions/roles';
 import type { DashboardNavCounts } from '@/server/queries/nav-counts';
 
 type SubmenuItem = { label: string; href: string; badge?: number };
+
+const NAV_TOUR_TARGETS: Record<string, string> = {
+  '/dashboard': 'nav-home',
+  '/dashboard/appointments': 'nav-appointments',
+  '/dashboard/progress': 'nav-progress',
+  '/dashboard/exercises': 'nav-exercises',
+  '/dashboard/documents': 'nav-documents',
+  '/dashboard/history': 'nav-history',
+};
+
+function navTourTarget(href?: string) {
+  return href ? NAV_TOUR_TARGETS[href] : undefined;
+}
 
 function SubmenuTreeList({
   items,
@@ -154,6 +168,12 @@ export function PatientDashboardShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { startTour } = useProductTour();
+  const currentTourId =
+    pathname === '/dashboard/progress' && searchParams.get('tab') !== 'ringkasan'
+      ? null
+      : getTourIdForPath(pathname, role);
   const smallScreen = useSyncExternalStore(
     subscribeToSidebarBreakpoint,
     getSidebarBreakpointSnapshot,
@@ -243,6 +263,7 @@ export function PatientDashboardShell({
     <div className="flex min-h-screen bg-[#FCFCFB]">
       {/* ═══ SIDEBAR (WeStud Dark Theme #181700) ═══ */}
       <aside
+        data-tour="dashboard-sidebar"
         className={cn(
           'fixed inset-y-0 left-0 z-[58] hidden md:flex flex-col bg-sidebar text-[var(--sidebar-foreground)]',
           'transition-all duration-300 ease-in-out',
@@ -301,7 +322,7 @@ export function PatientDashboardShell({
             if (visibleItems.length === 0) return null;
 
             return (
-              <div key={group.label} className="space-y-1">
+              <div key={group.label} className="space-y-1" data-tour={group.label === 'Terapi' ? 'nav-group-terapi' : undefined}>
                 {!collapsed && (
                   <p className="mb-1.5 hidden px-3 font-mono text-[10px] font-bold uppercase tracking-widest text-white/60 md:block">
                     {group.label}
@@ -475,6 +496,7 @@ export function PatientDashboardShell({
                       >
                         <Link
                           href={item.href ?? '#'}
+                          data-tour={navTourTarget(item.href)}
                           className={cn(
                             'group flex items-center justify-between text-xs font-semibold transition-all duration-150',
                             collapsed
@@ -587,7 +609,7 @@ export function PatientDashboardShell({
         )}
       >
         {/* Top header */}
-        <header className="sticky top-0 z-[55]">
+        <header data-tour="dashboard-topbar" className="sticky top-0 z-[55]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-full border-b border-border/70 bg-card/80"
@@ -632,13 +654,22 @@ export function PatientDashboardShell({
                 )}
               />
 
-              <TopbarAccountMenu
-                userName={userName}
-                userEmail={userEmail}
-                avatarUrl={liveAvatar}
-                onProfile={() => goTo('/dashboard/profile')}
-                onLogout={handleLogout}
-              />
+              <div data-tour="dashboard-account">
+                <TopbarAccountMenu
+                  userName={userName}
+                  userEmail={userEmail}
+                  avatarUrl={liveAvatar}
+                  onProfile={() => goTo('/dashboard/profile')}
+                  onLogout={handleLogout}
+                  onStartTour={
+                    currentTourId
+                      ? () => {
+                          startTour(currentTourId);
+                        }
+                      : undefined
+                  }
+                />
+              </div>
             </div>
 
           </div>
@@ -678,6 +709,7 @@ export function PatientDashboardShell({
 
       <nav
         aria-label="Navigasi utama"
+        data-tour="dashboard-mobile-nav"
         className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] md:hidden"
       >
         <div className="mx-auto flex max-w-md items-center justify-between gap-1 rounded-[26px] border border-white/15 bg-sidebar/90 px-2 py-2 shadow-[0_10px_30px_rgba(24,23,0,0.28)] backdrop-blur-xl">
@@ -704,6 +736,7 @@ export function PatientDashboardShell({
               <Link
                 key={href}
                 href={href}
+                data-tour={navTourTarget(href)}
                 aria-current={active ? 'page' : undefined}
                 className="flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-0.5"
               >
@@ -748,6 +781,7 @@ export function PatientDashboardShell({
           })}
           <button
             type="button"
+            data-tour="nav-more"
             onClick={() => setMoreOpen(true)}
             aria-expanded={moreOpen}
             className="flex flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-2xl py-0.5"
@@ -814,11 +848,14 @@ export function PatientDashboardShell({
           </button>
         }
       >
+        <div className="mb-4">
+          <ProductTourTrigger role={role} className="w-full" />
+        </div>
         <nav className="space-y-4 sm:space-y-5" aria-label="Menu akun">
           {navGroups
             .filter((group) => group.items.length > 0)
             .map((group) => (
-            <div key={group.label}>
+            <div key={group.label} data-tour={group.label === 'Terapi' ? 'nav-group-terapi' : undefined}>
               <p className="px-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white/60">
                 {group.label}
               </p>
@@ -882,6 +919,7 @@ export function PatientDashboardShell({
                     <li key={item.href ?? item.label}>
                       <Link
                         href={item.href ?? '#'}
+                        data-tour={navTourTarget(item.href)}
                         onClick={() => setMoreOpen(false)}
                         className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-border bg-card px-3 py-2.5 text-left transition-colors hover:bg-[var(--hafta-50)]"
                       >

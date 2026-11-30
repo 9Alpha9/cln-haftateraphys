@@ -1,0 +1,72 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  getProductTour,
+  getTourIdForPath,
+  PRODUCT_TOUR_VERSION,
+  productTourStorageKey,
+  readTourStatus,
+  writeTourStatus,
+} from '@/components/product-tour/product-tour.config';
+
+const store = new Map<string, string>();
+const storage = {
+  getItem: (key: string) => store.get(key) ?? null,
+  setItem: (key: string, value: string) => {
+    store.set(key, value);
+  },
+  removeItem: (key: string) => {
+    store.delete(key);
+  },
+  clear: () => store.clear(),
+  key: (index: number) => Array.from(store.keys())[index] ?? null,
+  get length() {
+    return store.size;
+  },
+};
+
+beforeEach(() => {
+  store.clear();
+  vi.stubGlobal('window', { localStorage: storage });
+});
+
+describe('product tour registry', () => {
+  it('memetakan halaman pasien ke tour yang terdaftar', () => {
+    expect(getTourIdForPath('/dashboard', 'USER')).toBe('patient-dashboard');
+    expect(getTourIdForPath('/dashboard/progress', 'USER')).toBe('patient-medical-record');
+    expect(getTourIdForPath('/dashboard/appointments', 'USER')).toBeNull();
+    expect(getTourIdForPath('/dashboard', 'THERAPIST')).toBeNull();
+  });
+
+  it('menyediakan definisi tour dengan target stabil', () => {
+    const tour = getProductTour('patient-medical-record');
+    expect(tour?.steps.length).toBeGreaterThan(0);
+    expect(tour?.steps.every((step) => String(step.target).includes('[data-tour='))).toBe(true);
+  });
+});
+
+describe('product tour persistence', () => {
+  it('menyertakan versi, akun, role, dan tour id pada storage key', () => {
+    const key = productTourStorageKey('user-123', 'USER', 'patient-dashboard');
+    expect(key).toContain(PRODUCT_TOUR_VERSION);
+    expect(key).toContain('user-123');
+    expect(key).toContain('USER');
+    expect(key).toContain('patient-dashboard');
+  });
+
+  it('menyimpan dan membaca status completed/skipped', () => {
+    const key = productTourStorageKey('user-123', 'USER', 'patient-dashboard');
+    expect(readTourStatus(key)).toBeNull();
+    writeTourStatus(key, 'completed');
+    expect(readTourStatus(key)).toBe('completed');
+    writeTourStatus(key, 'skipped');
+    expect(readTourStatus(key)).toBe('skipped');
+  });
+
+  it('mengabaikan JSON rusak atau status tidak dikenal', () => {
+    const key = productTourStorageKey('user-123', 'USER', 'patient-dashboard');
+    store.set(key, '{not-json');
+    expect(readTourStatus(key)).toBeNull();
+    store.set(key, JSON.stringify({ status: 'unknown' }));
+    expect(readTourStatus(key)).toBeNull();
+  });
+});
