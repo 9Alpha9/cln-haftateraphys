@@ -256,7 +256,7 @@ export function PatientDashboardOverview({
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
         <div className="min-w-0 space-y-5 lg:col-span-8">
       {/* ── 3a. JADWAL TERAPI (SMART STATE) ── */}
-      <section aria-label="Jadwal terapi">
+      <section aria-label="Jadwal terapi" data-tour="patient-schedule">
         {showBookingPanel ? (
           <>
             {latestExpiredRequest ? (
@@ -376,7 +376,7 @@ export function PatientDashboardOverview({
         </div>
 
         {/* ── KOLOM KANAN (ramping): metrik perhitungan evaluasi ── */}
-        <aside aria-label="Metrik evaluasi" className="min-w-0 space-y-4 lg:col-span-4">
+        <aside aria-label="Metrik evaluasi" data-tour="patient-overview" className="min-w-0 space-y-4 lg:col-span-4">
           {/* kartu overview bergaya bar distribusi */}
           <section className={cnCard('p-4 sm:p-5')}>
             <div className="flex items-start justify-between gap-2">

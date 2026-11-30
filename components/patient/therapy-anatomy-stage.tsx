@@ -468,6 +468,7 @@ export function TherapyAnatomyStage({
     <section
       ref={sectionRef}
       aria-label="Atlas anatomi interaktif"
+      data-tour="anatomy-atlas"
       onContextMenu={(event) => event.preventDefault()}
       className={cn(
         'relative overflow-hidden rounded-[28px]',
@@ -752,7 +753,7 @@ export function TherapyAnatomyStage({
         onSelectSystem={selectSystem}
         onToggleView={() => setView((current) => (current === 'anterior' ? 'posterior' : 'anterior'))}
       />
-      <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-1 rounded-full border border-border bg-popover p-1 shadow-sm">
+      <div data-tour="anatomy-controls" className="absolute bottom-4 right-4 z-20 flex flex-col gap-1 rounded-full border border-border bg-popover p-1 shadow-sm">
         <button
           type="button"
           aria-label="Reset tampilan"
