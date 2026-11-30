@@ -300,41 +300,46 @@ function PatientDashboardSkeleton() {
         </div>
 
         <aside className="min-w-0 space-y-4 lg:col-span-4">
-          {/* kartu overview dengan 10 slot bar kecil */}
+          {/* kartu Perkembangan Terapi: header, segmented tabs, chart */}
           <SkeletonPanel className="rounded-3xl p-4 sm:p-5">
-            <SkeletonBlock className="h-3 w-20 bg-stone-200/80" />
-            <SkeletonBlock className="mt-2 h-9 w-28 rounded-lg bg-stone-200" />
-            <div className="mt-4 grid h-16 grid-cols-10 items-stretch gap-1">
-              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => (
-                <SkeletonBlock key={item} className="h-full rounded-md bg-stone-200/60" />
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-2">
+                <SkeletonBlock className="h-3 w-36 bg-stone-200/80" />
+                <SkeletonBlock className="h-5 w-24 bg-stone-200/70" />
+              </div>
+              <div className="space-y-1.5">
+                <SkeletonBlock className="h-8 w-16 rounded-lg bg-stone-200" />
+                <SkeletonLine className="w-16 bg-stone-100" />
+              </div>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-1 rounded-full bg-stone-100 p-1">
+              {[0, 1, 2].map((item) => (
+                <SkeletonBlock key={item} className="h-8 rounded-full bg-stone-200/70" />
               ))}
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <div className="space-y-1.5">
-                <SkeletonBlock className="h-0.5 w-full rounded-full bg-stone-200" />
-                <SkeletonLine className="w-20 bg-stone-100" />
-              </div>
-              <div className="space-y-1.5">
-                <SkeletonBlock className="h-0.5 w-full rounded-full bg-stone-200" />
-                <SkeletonLine className="w-20 bg-stone-100" />
-              </div>
-            </div>
+            <SkeletonBlock className="mt-3 h-36 w-full rounded-2xl bg-stone-100" />
           </SkeletonPanel>
 
-          {/* rincian metrik */}
+          {/* kartu Kondisi Terkini: empat indikator */}
           <SkeletonPanel className="rounded-3xl p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <SkeletonBlock className="h-3 w-24 bg-stone-200/80" />
+              <SkeletonBlock className="h-3 w-28 bg-stone-200/80" />
               <SkeletonBlock className="h-5 w-24 rounded-full bg-stone-100" />
             </div>
-            <div className="mt-4 space-y-3">
+            <div className="mt-3 space-y-2.5">
               {[0, 1, 2, 3].map((item) => (
-                <div key={item} className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <SkeletonLine className="w-16 bg-stone-100" />
-                    <SkeletonBlock className="h-4 w-10 rounded-md bg-stone-200/80" />
+                <div
+                  key={item}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-3"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <SkeletonBlock className="h-9 w-9 shrink-0 rounded-full bg-stone-100" />
+                    <div className="space-y-1.5">
+                      <SkeletonLine className="w-24 bg-stone-200/70" />
+                      <SkeletonBlock className="h-4 w-14 rounded-full bg-stone-100" />
+                    </div>
                   </div>
-                  <SkeletonBlock className="h-1 w-full rounded-full bg-stone-100" />
+                  <SkeletonBlock className="h-6 w-12 rounded-md bg-stone-200/80" />
                 </div>
               ))}
             </div>
