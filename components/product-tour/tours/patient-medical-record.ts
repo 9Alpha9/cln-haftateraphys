@@ -5,11 +5,7 @@ export const patientMedicalRecordTour: ProductTourDefinition = {
   title: 'Panduan Rekam Medis',
   roles: ['USER'],
   match: (pathname) => pathname === '/dashboard/progress',
-  readyTargets: [
-    '[data-tour="medical-record-tabs"]',
-    '[data-tour="patient-identity"]',
-    '[data-tour="recovery-progress"]',
-  ],
+  readyTargets: ['[data-tour="medical-record-tabs"]'],
   steps: [
     {
       id: 'tabs',
@@ -17,6 +13,15 @@ export const patientMedicalRecordTour: ProductTourDefinition = {
       description:
         'Pindah antar bagian Ringkasan, Kunjungan, Diagnosis, Tindakan, dan Dokumen melalui navigasi ini.',
       target: '[data-tour="medical-record-tabs"]',
+      side: 'bottom',
+      align: 'center',
+    },
+    {
+      id: 'empty-record',
+      title: 'Rekam medis belum tersedia',
+      description:
+        'Jika belum ada evaluasi, ringkasan rekam medis akan tampil di sini setelah fisioterapis menyelesaikan dan membagikan catatan sesi.',
+      target: '[data-tour="medical-record-empty"]',
       side: 'bottom',
       align: 'center',
     },
