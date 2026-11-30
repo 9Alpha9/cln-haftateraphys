@@ -379,7 +379,7 @@ export function RecoveryWorkspace({
       </p>
 
       <Tabs value={workspaceTab} onValueChange={(value) => setWorkspaceTab(value as typeof workspaceTab)}>
-        <TabsList className="mt-2.5 flex w-full max-w-full gap-1 overflow-x-auto rounded-full bg-[var(--hafta-50)] p-1 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+        <TabsList className="mt-2.5 flex w-full max-w-full justify-center gap-1 overflow-x-auto rounded-full bg-[var(--hafta-50)] p-1 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible [&::-webkit-scrollbar]:hidden">
           {(
             [
               { key: 'grafik', label: 'Grafik', icon: ChartNoAxesCombined },

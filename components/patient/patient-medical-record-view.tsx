@@ -404,26 +404,28 @@ export function PatientMedicalRecordView({
     <div className="space-y-4 sm:space-y-5">
       {/* ── 3. TABS — global Tabs component (Radix) ── */}
       <Tabs value={activeTab} onValueChange={(value) => selectTab(value as TabKey)} className="py-2 sm:py-3">
-        <TabsList
-          aria-label="Bagian rekam medis"
-          className="mx-auto flex h-auto w-full max-w-full items-center justify-start gap-2 overflow-x-auto rounded-full border border-border/60 bg-muted/60 p-1 backdrop-blur-sm [scrollbar-width:none] sm:inline-flex sm:w-auto sm:max-w-full sm:flex-wrap sm:justify-center sm:overflow-visible [&::-webkit-scrollbar]:hidden"
-          style={{ touchAction: 'manipulation' }}
-        >
-          {TABS.map((tab) => (
-            <TabsTrigger
-              key={tab.key}
-              value={tab.key}
-              className={cn(
-                'min-h-9 shrink-0 cursor-pointer rounded-full px-4 text-[13px] font-medium transition-colors data-[state=active]:bg-hafta-org-400 data-[state=active]:text-white',
-                'inline-flex items-center gap-1.5',
-                activeTab === tab.key ? 'text-white' : 'text-stone-600 hover:text-foreground',
-              )}
-            >
-              <tab.icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-              {tab.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+        <div className="flex w-full justify-center">
+          <TabsList
+            aria-label="Bagian rekam medis"
+            className="flex h-auto w-full max-w-full items-center justify-start gap-2 overflow-x-auto rounded-full border border-border/60 bg-muted/60 p-1 backdrop-blur-sm [scrollbar-width:none] sm:inline-flex sm:w-auto sm:max-w-full sm:flex-wrap sm:justify-center sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+            style={{ touchAction: 'manipulation' }}
+          >
+            {TABS.map((tab) => (
+              <TabsTrigger
+                key={tab.key}
+                value={tab.key}
+                className={cn(
+                  'min-h-9 shrink-0 cursor-pointer rounded-full px-4 text-[13px] font-medium transition-colors data-[state=active]:bg-hafta-org-400 data-[state=active]:text-white',
+                  'inline-flex items-center gap-1.5',
+                  activeTab === tab.key ? 'text-white' : 'text-stone-600 hover:text-foreground',
+                )}
+              >
+                <tab.icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                {tab.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
       </Tabs>
 
       {/* ── 4. KONTEN ── */}
