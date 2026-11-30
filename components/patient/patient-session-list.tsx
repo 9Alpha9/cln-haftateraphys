@@ -43,24 +43,37 @@ function formatDate(value: Date | string) {
   });
 }
 
+/** Tanggal ringkas untuk mobile agar tetap sebaris dengan jam + status. */
+function formatCompactDate(value: Date | string) {
+  const date = typeof value === 'string' ? new Date(`${value.slice(0, 10)}T00:00:00`) : value;
+  return date.toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
 function SessionRow({ appointment }: { appointment: PatientPortalAppointment }) {
   const canPrint = appointment.status === 'SCHEDULED' || appointment.status === 'CONFIRMED';
   const [printOpen, setPrintOpen] = useState(false);
 
   return (
-    <li className="flex flex-col gap-2.5 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
-      <div className="min-w-0">
+    <li className="flex items-start justify-between gap-3 py-3.5 first:pt-0 last:pb-0 sm:items-center">
+      <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <p className="text-sm font-bold text-foreground">{formatDate(appointment.scheduledDate)}</p>
+          <p className="text-sm font-bold text-foreground">
+            <span className="sm:hidden">{formatCompactDate(appointment.scheduledDate)}</span>
+            <span className="hidden sm:inline">{formatDate(appointment.scheduledDate)}</span>
+          </p>
           <p className="text-xs text-muted-foreground">
             · {appointment.startTime.slice(0, 5)} WIB · {appointment.durationMinutes} menit
           </p>
         </div>
-        <p className="mt-0.5 text-xs text-muted-foreground">
+        <p className="mt-0.5 truncate text-xs text-muted-foreground">
           {appointment.therapistName ?? 'Fisioterapis Hafta'}
         </p>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-2">
         <span
           className={`inline-flex h-8 items-center rounded-full border px-3 text-[11px] font-semibold ${
             STATUS_STYLES[appointment.status] ?? 'border-border bg-muted text-muted-foreground'
@@ -72,7 +85,7 @@ function SessionRow({ appointment }: { appointment: PatientPortalAppointment }) 
           <button
             type="button"
             onClick={() => setPrintOpen(true)}
-            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[11px] font-semibold text-foreground transition-colors hover:bg-[var(--hafta-50)]"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-[10px] font-semibold text-foreground transition-colors hover:bg-[var(--hafta-50)] sm:h-9 sm:px-3 sm:text-[11px]"
           >
             <Printer className="h-3.5 w-3.5" />
             Cetak
