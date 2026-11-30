@@ -15,7 +15,7 @@ export function DashboardPageHeader({
   icon?: ReactNode;
 }) {
   return (
-    <header className="w-full border-b border-stone-200/90 pb-3 pt-3 sm:pb-5 sm:pt-4">
+    <header data-tour="page-header" className="w-full border-b border-stone-200/90 pb-3 pt-3 sm:pb-5 sm:pt-4">
       <Breadcrumb items={breadcrumbs} />
 
       <div className="mt-3 flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-center lg:justify-between">

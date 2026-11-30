@@ -2,11 +2,16 @@ import type { Role } from '@/lib/permissions/roles';
 import type { ProductTourDefinition, ProductTourId, TourStatus } from './product-tour.types';
 import { patientDashboardTour } from './tours/patient-dashboard';
 import { patientMedicalRecordTour } from './tours/patient-medical-record';
+import { patientPageTours } from './tours/patient-pages';
 
 /** Ubah versi ini untuk memperkenalkan ulang panduan setelah fitur baru. */
 export const PRODUCT_TOUR_VERSION = '1';
 
-const TOURS: ProductTourDefinition[] = [patientDashboardTour, patientMedicalRecordTour];
+const TOURS: ProductTourDefinition[] = [
+  patientDashboardTour,
+  patientMedicalRecordTour,
+  ...patientPageTours,
+];
 
 export function getProductTour(tourId: ProductTourId): ProductTourDefinition | null {
   return TOURS.find((tour) => tour.id === tourId) ?? null;
