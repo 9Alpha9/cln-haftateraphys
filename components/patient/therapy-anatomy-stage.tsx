@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { ChevronRight, FlipHorizontal2, Layers, Maximize2, Minimize2, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { AnatomySystemMenu } from '@/components/patient/anatomy-system-menu';
+import { useBodyScrollLock } from '@/components/ui/use-body-scroll-lock';
 import { HeartPulse } from '@/components/animate-ui/icons/heart-pulse';
 import { SkeletonBlock } from '@/components/dashboard/skeletons/skeleton-primitives';
 import { LifelineLoader } from '@/components/animate-ui/lifeline-loader';
@@ -90,6 +91,8 @@ export function TherapyAnatomyStage({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [cssExpanded, setCssExpanded] = useState(false);
+  const [expandedContainer, setExpandedContainer] = useState<HTMLElement | null>(null);
   const [fullscreenContainer, setFullscreenContainer] = useState<HTMLElement | null>(null);
   const [legendExpanded, setLegendExpanded] = useState(false);
   const [imageReady, setImageReady] = useState(0);
@@ -244,12 +247,25 @@ export function TherapyAnatomyStage({
     if (!section) return;
     if (document.fullscreenElement) {
       void document.exitFullscreen();
-    } else {
-      void section.requestFullscreen?.().catch(() => {
-        // Browser menolak (mis. iframe tanpa allow) — viewer tetap dipakai inline.
-      });
+      return;
     }
-  }, []);
+    if (cssExpanded) {
+      setCssExpanded(false);
+      setExpandedContainer(null);
+      return;
+    }
+    // iOS Safari dan beberapa WebView tidak mendukung Fullscreen API pada
+    // elemen non-video. Fallback ke overlay fixed agar tombol tetap bekerja.
+    if (typeof section.requestFullscreen === 'function') {
+      void section.requestFullscreen().catch(() => {
+        setCssExpanded(true);
+        setExpandedContainer(section);
+      });
+      return;
+    }
+    setCssExpanded(true);
+    setExpandedContainer(section);
+  }, [cssExpanded]);
 
   useEffect(() => {
     const onChange = () => {
@@ -260,6 +276,20 @@ export function TherapyAnatomyStage({
     document.addEventListener('fullscreenchange', onChange);
     return () => document.removeEventListener('fullscreenchange', onChange);
   }, []);
+
+  // Overlay fallback: kunci scroll halaman dan dukung tombol Escape.
+  useBodyScrollLock(cssExpanded);
+  useEffect(() => {
+    if (!cssExpanded) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setCssExpanded(false);
+        setExpandedContainer(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [cssExpanded]);
 
   /** Ganti sistem → tampakan yang tidak tersedia kembali ke anterior. */
   const selectSystem = (next: AnatomySystemKey) => {
@@ -430,7 +460,7 @@ export function TherapyAnatomyStage({
         }
       }
     }
-  }, [activeMarker, activeId, zoom, pan, size, isFullscreen]);
+  }, [activeMarker, activeId, zoom, pan, size, isFullscreen, cssExpanded]);
 
   const cursorClass = dragging ? 'cursor-grabbing' : 'cursor-grab';
 
@@ -441,7 +471,11 @@ export function TherapyAnatomyStage({
       onContextMenu={(event) => event.preventDefault()}
       className={cn(
         'relative overflow-hidden rounded-[28px]',
-        isFullscreen ? 'h-screen w-screen rounded-none bg-white' : 'min-h-[560px] sm:min-h-[640px]',
+        isFullscreen
+          ? 'h-screen w-screen rounded-none bg-white'
+          : cssExpanded
+            ? 'fixed inset-0 z-[80] h-[100dvh] w-screen rounded-none bg-white'
+            : 'min-h-[560px] sm:min-h-[640px]',
       )}
     >
       {/* ── kanvas: gambar di-render Canvas 2D, drag = pan, pinch = zoom ── */}
@@ -714,7 +748,7 @@ export function TherapyAnatomyStage({
       <AnatomySystemMenu
         system={system}
         view={view}
-        container={fullscreenContainer}
+        container={cssExpanded ? expandedContainer : fullscreenContainer}
         onSelectSystem={selectSystem}
         onToggleView={() => setView((current) => (current === 'anterior' ? 'posterior' : 'anterior'))}
       />
@@ -749,13 +783,13 @@ export function TherapyAnatomyStage({
         </button>
         <button
           type="button"
-          aria-label={isFullscreen ? 'Keluar layar penuh' : 'Layar penuh'}
-          title={isFullscreen ? 'Keluar layar penuh' : 'Layar penuh'}
-          aria-pressed={isFullscreen}
+          aria-label={isFullscreen || cssExpanded ? 'Keluar layar penuh' : 'Layar penuh'}
+          title={isFullscreen || cssExpanded ? 'Keluar layar penuh' : 'Layar penuh'}
+          aria-pressed={isFullscreen || cssExpanded}
           onClick={toggleFullscreen}
           className="tap-target flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
         >
-          {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+          {isFullscreen || cssExpanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
         </button>
       </div>
     </section>

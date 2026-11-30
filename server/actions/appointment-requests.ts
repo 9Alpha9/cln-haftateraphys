@@ -13,7 +13,7 @@ import { getIndonesianHolidays } from '@/server/queries/indonesian-holidays';
 import { getAvailabilityRules } from '@/server/queries/therapist-schedules';
 import { ensurePatientProfileForUser } from '@/server/queries/patient-portal';
 import { syncNextTherapyAt } from '@/server/queries/next-therapy-sync';
-import { isAppointmentStartPassed } from '@/server/appointment-status';
+import { isAppointmentStartPassed, isAppointmentRequestExpired } from '@/server/appointment-status';
 
 const ACTIVE_APPOINTMENT_STATUSES = ['SCHEDULED', 'CONFIRMED'] as const;
 const SLOT_MINUTES = 60;
@@ -423,6 +423,7 @@ export async function reviewPatientAppointmentRequest({
       durationMinutes: appointmentRequests.durationMinutes,
       status: appointmentRequests.status,
       rescheduleAppointmentId: appointmentRequests.rescheduleAppointmentId,
+      createdAt: appointmentRequests.createdAt,
     })
     .from(appointmentRequests)
     .innerJoin(patients, eq(appointmentRequests.patientId, patients.id))
@@ -431,6 +432,9 @@ export async function reviewPatientAppointmentRequest({
     .limit(1);
 
   if (!request || request.status !== 'PENDING') throw new Error('Pengajuan tidak ditemukan atau sudah diproses.');
+  if (isAppointmentRequestExpired(request.createdAt)) {
+    throw new Error('Pengajuan sudah kedaluwarsa setelah 24 jam. Minta pasien mengajukan jadwal baru.');
+  }
   if (role === 'THERAPIST' && request.therapistId !== session.user.id) throw new ForbiddenError();
 
   if (action === 'approve') {

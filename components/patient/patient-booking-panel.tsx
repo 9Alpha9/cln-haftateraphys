@@ -15,6 +15,8 @@ import {
   UserRound,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/toast';
+import { CountdownTimer } from '@/components/ui/countdown-timer';
+import { SLOT_HOLD_MS } from '@/lib/appointment-booking';
 import {
   requestPatientAppointment,
   reschedulePatientAppointment,
@@ -41,6 +43,10 @@ const MONTHS_SHORT = [
   'Nov',
   'Des',
 ];
+
+function createHoldExpiry() {
+  return Date.now() + SLOT_HOLD_MS;
+}
 
 function parseDateKey(key: string) {
   const datePart = key.slice(0, 10);
@@ -123,6 +129,8 @@ export function PatientBookingPanel({
   const [showAllTherapists, setShowAllTherapists] = useState(false);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  /** Hold pemilihan slot: batas waktu mengisi pengajuan (client-side). */
+  const [holdExpiresAt, setHoldExpiresAt] = useState<number | null>(null);
 
   const selectedTherapist =
     therapistOptions.find((therapist) => therapist.id === selectedTherapistId) ?? null;
@@ -192,11 +200,28 @@ export function PatientBookingPanel({
     setSelectedTherapistId(therapistId);
     setSelectedDate(null);
     setSelectedTime(null);
+    setHoldExpiresAt(null);
   }
 
   function selectDate(date: string) {
     setSelectedDate(date);
     setSelectedTime(null);
+    setHoldExpiresAt(null);
+  }
+
+  function selectTime(time: string) {
+    const key =
+      selectedTherapistId && selectedDate ? `${selectedTherapistId}:${selectedDate}:${time}` : null;
+    setSelectedTime(time);
+    setHoldExpiresAt(key ? createHoldExpiry() : null);
+  }
+
+  function handleHoldExpire() {
+    setHoldExpiresAt(null);
+    setSelectedDate(null);
+    setSelectedTime(null);
+    showToast('info', 'Waktu pengisian slot habis. Silakan pilih tanggal dan jam kembali.');
+    router.refresh();
   }
 
   function submitRequest() {
@@ -230,6 +255,7 @@ export function PatientBookingPanel({
 
         setSelectedDate(null);
         setSelectedTime(null);
+        setHoldExpiresAt(null);
         onRequestSubmitted?.();
         router.refresh();
       } catch (error) {
@@ -577,7 +603,7 @@ export function PatientBookingPanel({
                   }
                   title={group.available ? undefined : 'Jam ini sudah penuh'}
                   disabled={!group.available}
-                  onClick={() => setSelectedTime(group.time)}
+                  onClick={() => selectTime(group.time)}
                   className={cn(
                     'flex flex-col items-start gap-0.5 rounded-xl border px-3 py-2.5 text-left transition-colors focus-visible:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 ',
                     !group.available
@@ -615,6 +641,16 @@ export function PatientBookingPanel({
 
       {/* Ringkasan & aksi */}
       <div className="mt-5 rounded-2xl bg-[#FAFAF8] p-3.5">
+        {holdExpiresAt ? (
+          <div className="mb-2">
+            <CountdownTimer
+              expiresAt={holdExpiresAt}
+              label="Sisa waktu pengisian"
+              onExpire={handleHoldExpire}
+              tone="warning"
+            />
+          </div>
+        ) : null}
         {selectedTherapist && selectedDate && selectedTime ? (
           <p className="text-[11px] leading-relaxed text-muted-foreground" aria-live="polite">
             <span className="font-bold text-foreground">Jadwal pilihan:</span>{' '}

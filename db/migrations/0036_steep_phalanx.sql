@@ -1,0 +1,1 @@
+ALTER TYPE "public"."appointment_request_status" ADD VALUE 'EXPIRED';

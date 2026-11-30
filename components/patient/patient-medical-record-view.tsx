@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -13,7 +13,9 @@ import {
   Crosshair,
   Dumbbell,
   FileText,
+  FolderOpen,
   HeartPulse,
+  LayoutDashboard,
   Maximize2,
   NotebookPen,
   PenLine,
@@ -54,12 +56,12 @@ type TherapySession = RecoverySession;
 
 type TabKey = 'ringkasan' | 'kunjungan' | 'diagnosis' | 'tindakan' | 'dokumen';
 
-const TABS: { key: TabKey; label: string }[] = [
-  { key: 'ringkasan', label: 'Ringkasan' },
-  { key: 'kunjungan', label: 'Kunjungan' },
-  { key: 'diagnosis', label: 'Diagnosis' },
-  { key: 'tindakan', label: 'Tindakan' },
-  { key: 'dokumen', label: 'Dokumen' },
+const TABS: { key: TabKey; label: string; icon: typeof LayoutDashboard }[] = [
+  { key: 'ringkasan', label: 'Ringkasan', icon: LayoutDashboard },
+  { key: 'kunjungan', label: 'Kunjungan', icon: CalendarDays },
+  { key: 'diagnosis', label: 'Diagnosis', icon: Stethoscope },
+  { key: 'tindakan', label: 'Tindakan', icon: Dumbbell },
+  { key: 'dokumen', label: 'Dokumen', icon: FolderOpen },
 ];
 
 const GENDER_LABEL: Record<string, string> = {
@@ -164,6 +166,14 @@ export function PatientMedicalRecordView({
   const [docsPerPage, setDocsPerPage] = useState(6);
   const [diagnosisPage, setDiagnosisPage] = useState(1);
   const [tindakanPage, setTindakanPage] = useState(1);
+  // Animasi grafik/bar hanya berjalan sekali saat konten pertama kali muncul
+  // setelah skeleton. Refresh data atau pindah rekam tidak memutar ulang.
+  const [animateEntry, setAnimateEntry] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setAnimateEntry(false), 1600);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const selectedRecord = useMemo(
     () => records.find((record) => record.id === selectedRecordId) ?? records[0] ?? null,
@@ -360,9 +370,11 @@ export function PatientMedicalRecordView({
               value={tab.key}
               className={cn(
                 'min-h-9 shrink-0 cursor-pointer rounded-full px-4 text-[13px] font-medium transition-colors data-[state=active]:bg-hafta-org-400 data-[state=active]:text-white',
+                'inline-flex items-center gap-1.5',
                 activeTab === tab.key ? 'text-white' : 'text-stone-600 hover:text-foreground',
               )}
             >
+              <tab.icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
               {tab.label}
             </TabsTrigger>
           ))}
@@ -501,7 +513,7 @@ export function PatientMedicalRecordView({
                           strokeWidth="2"
                           strokeLinejoin="round"
                           strokeLinecap="round"
-                          initial={{ pathLength: 0, opacity: 0.5 }}
+                          initial={animateEntry ? { pathLength: 0, opacity: 0.5 } : false}
                           animate={{ pathLength: 1, opacity: 1 }}
                           transition={{ duration: 1.1, ease: 'easeOut', delay: 0.15 }}
                         />
@@ -621,7 +633,7 @@ export function PatientMedicalRecordView({
                         <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-stone-200/70">
                           <motion.span
                             className={cn('block h-full rounded-full', TONE_TRACK[tone.tone])}
-                            initial={{ width: 0 }}
+                            initial={animateEntry ? { width: 0 } : false}
                             animate={{ width: `${Math.max(4, value * 10)}%` }}
                             transition={{ duration: 0.9, ease: 'easeOut', delay: 0.2 }}
                           />

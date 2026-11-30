@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  APPOINTMENT_REQUEST_TTL_MS,
   NO_SHOW_GRACE_MS,
+  appointmentRequestExpiresAt,
   appointmentStartAt,
+  isAppointmentRequestExpired,
   isAppointmentStartPassed,
   isNoShowDue,
 } from '@/server/appointment-status';
@@ -11,12 +14,8 @@ const now = new Date(2026, 10, 25, 15, 0, 0);
 
 describe('appointment status rules', () => {
   it('menghitung jam mulai dari tanggal + jam (HH:MM maupun HH:MM:SS)', () => {
-    expect(appointmentStartAt('2026-11-25', '14:30').getTime()).toBe(
-      new Date(2026, 10, 25, 14, 30).getTime(),
-    );
-    expect(appointmentStartAt('2026-11-25', '14:30:00').getTime()).toBe(
-      new Date(2026, 10, 25, 14, 30).getTime(),
-    );
+    expect(appointmentStartAt('2026-11-25', '14:30').getTime()).toBe(new Date(2026, 10, 25, 14, 30).getTime());
+    expect(appointmentStartAt('2026-11-25', '14:30:00').getTime()).toBe(new Date(2026, 10, 25, 14, 30).getTime());
     expect(NO_SHOW_GRACE_MS).toBe(24 * 60 * 60 * 1000);
   });
 
@@ -40,5 +39,27 @@ describe('appointment status rules', () => {
   it('mengabaikan data tanggal/jam yang tidak valid tanpa melempar error', () => {
     expect(isAppointmentStartPassed('invalid', 'xx:yy', now)).toBe(false);
     expect(isNoShowDue('invalid', 'xx:yy', now)).toBe(false);
+  });
+});
+
+describe('appointment request expiry (24 jam)', () => {
+  it('memakai batas 24 jam sejak pengajuan dibuat', () => {
+    expect(APPOINTMENT_REQUEST_TTL_MS).toBe(24 * 60 * 60 * 1000);
+  });
+
+  it('menghitung timestamp kedaluwarsa dari createdAt', () => {
+    const createdAt = new Date(2026, 10, 25, 15, 0, 0);
+    expect(appointmentRequestExpiresAt(createdAt).getTime()).toBe(new Date(2026, 10, 26, 15, 0, 0).getTime());
+  });
+
+  it('hanya kedaluwarsa setelah tepat/melewati 24 jam', () => {
+    const createdAt = new Date(2026, 10, 25, 15, 0, 0);
+    expect(isAppointmentRequestExpired(createdAt, new Date(2026, 10, 26, 14, 59, 59))).toBe(false);
+    expect(isAppointmentRequestExpired(createdAt, new Date(2026, 10, 26, 15, 0, 0))).toBe(true);
+    expect(isAppointmentRequestExpired(createdAt, new Date(2026, 10, 26, 15, 0, 1))).toBe(true);
+  });
+
+  it('mengabaikan createdAt tidak valid tanpa melempar error', () => {
+    expect(isAppointmentRequestExpired('invalid', now)).toBe(false);
   });
 });

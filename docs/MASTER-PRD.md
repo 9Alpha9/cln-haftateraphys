@@ -491,6 +491,21 @@ Status implementasi v1:
 - Program tidak dapat ditutup selama masih ada appointment `SCHEDULED`/`CONFIRMED` pada tanggal hari ini atau setelahnya.
 - Penyelesaian sesi dan program wajib membuat audit event dan notifikasi pasien.
 
+### Appointment request approval
+
+- Pengajuan jadwal pasien (`appointment_requests`) berstatus `PENDING` harus
+  ditinjau terapis/admin paling lambat 24 jam setelah pengajuan dibuat.
+- Jika tidak ditinjau dalam 24 jam, sistem otomatis mengubah status menjadi
+  `EXPIRED`, mencatat audit `appointment.request.expire`, dan mengirim
+  notifikasi kepada pasien untuk mengajukan jadwal baru.
+- Terapis/admin tidak dapat menyetujui atau menolak pengajuan yang sudah
+  `EXPIRED`; server menolak aksi tersebut.
+- Portal pasien menampilkan hitung mundur sisa waktu ACC dan informasi langkah
+  lanjutan setelah pengajuan kedaluwarsa.
+- Pemilihan slot oleh pasien memiliki hold UI 10 menit untuk menyelesaikan
+  pengajuan. Hold bersifat client-side; validasi konflik tetap dilakukan di
+  server saat pengajuan dikirim dan saat disetujui.
+
 ## 12. Search and filtering
 
 Search harus server-side untuk dataset yang dapat berkembang.

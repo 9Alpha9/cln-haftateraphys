@@ -50,10 +50,12 @@ function SessionRow({ appointment }: { appointment: PatientPortalAppointment }) 
   return (
     <li className="flex flex-col gap-2.5 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
-        <p className="text-sm font-bold text-foreground">{formatDate(appointment.scheduledDate)}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">
-          {appointment.startTime} · {appointment.durationMinutes} menit
-        </p>
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <p className="text-sm font-bold text-foreground">{formatDate(appointment.scheduledDate)}</p>
+          <p className="text-xs text-muted-foreground">
+            · {appointment.startTime.slice(0, 5)} WIB · {appointment.durationMinutes} menit
+          </p>
+        </div>
         <p className="mt-0.5 text-xs text-muted-foreground">
           {appointment.therapistName ?? 'Fisioterapis Hafta'}
         </p>
