@@ -9,6 +9,7 @@ export const appointmentRequestStatusEnum = pgEnum('appointment_request_status',
   'APPROVED',
   'DECLINED',
   'CANCELLED',
+  'EXPIRED',
 ]);
 
 export const appointmentRequests = pgTable(

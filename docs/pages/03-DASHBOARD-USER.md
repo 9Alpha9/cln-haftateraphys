@@ -136,6 +136,18 @@ Rules:
   request is pending;
 - `Lihat Detail` opens a centred modal with the full schedule and a
   `Batalkan Pengajuan` action for pending requests;
+- saat pasien memilih terapis + tanggal + jam, tampil countdown 10 menit untuk
+  menyelesaikan pengajuan; jika habis, pilihan slot direset dan pasien diminta
+  memilih ulang;
+- pengajuan `PENDING` menampilkan hitung mundur 24 jam sampai batas ACC terapis;
+- pengajuan yang tidak di-ACC dalam 24 jam otomatis menjadi `EXPIRED`; portal
+  menampilkan penjelasan dan mengarahkan pasien mengajukan jadwal baru;
+- pemilihan terapis di drawer mobile memakai daftar horizontal yang dapat
+  digeser sehingga tidak memanjang satu kolom ke bawah;
+- riwayat sesi menampilkan tanggal dan jam pada baris yang sama di mobile;
+- pill tab rekam medis pasien memakai icon untuk memperjelas kategori;
+- modal mobile memakai tinggi tetap 85% layar agar tidak berubah mengikuti isi
+  konten.
 - the medical record block shows patient-visible evaluation cards or a clean
   empty state, with a link to all medical records.
 

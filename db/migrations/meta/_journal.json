@@ -253,6 +253,13 @@
       "when": 1795050497107,
       "tag": "0035_calm_famine",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796027878094,
+      "tag": "0036_steep_phalanx",
+      "breakpoints": true
     }
   ]
 }

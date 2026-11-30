@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
@@ -14,6 +14,8 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { GlobalModal } from '@/components/ui/global-modal';
+import { CountdownTimer } from '@/components/ui/countdown-timer';
+import { appointmentRequestExpiresAt } from '@/server/appointment-status';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { CountUp } from '@/components/ui/count-up';
@@ -93,9 +95,18 @@ export function PatientDashboardOverview({
   const [isRescheduling, setIsRescheduling] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
   const [cancelPending, startCancelTransition] = useTransition();
+  // Animasi masuk hanya sekali setelah skeleton selesai. Setelah itu bar
+  // langsung tampil final agar tidak memutar ulang animasi saat refresh data.
+  const [animateEntry, setAnimateEntry] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setAnimateEntry(false), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const today = toDateKey(new Date());
   const pendingRequest = requests.find((request) => request.status === 'PENDING') ?? null;
+  const latestExpiredRequest = requests.find((request) => request.status === 'EXPIRED') ?? null;
   const upcoming =
     appointments
       .filter(
@@ -247,13 +258,26 @@ export function PatientDashboardOverview({
       {/* ── 3a. JADWAL TERAPI (SMART STATE) ── */}
       <section aria-label="Jadwal terapi">
         {showBookingPanel ? (
-          <PatientBookingPanel
-            availability={availability}
-            mode={isRescheduling ? 'RESCHEDULE' : 'CREATE'}
-            rescheduleAppointment={isRescheduling ? upcoming : null}
-            onRescheduleCancel={() => setIsRescheduling(false)}
-            onRequestSubmitted={() => setIsRescheduling(false)}
-          />
+          <>
+            {latestExpiredRequest ? (
+              <div className="mb-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3">
+                <p className="text-xs font-bold text-red-800">Pengajuan sebelumnya kedaluwarsa</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-red-700">
+                  Pengajuan pada {formatLongDate(latestExpiredRequest.requestedDate)} pukul{' '}
+                  {latestExpiredRequest.startTime.slice(0, 5)} WIB tidak dikonfirmasi terapis dalam
+                  24 jam sehingga otomatis dibatalkan. Silakan pilih tanggal dan jam baru di bawah,
+                  lalu ajukan kembali.
+                </p>
+              </div>
+            ) : null}
+            <PatientBookingPanel
+              availability={availability}
+              mode={isRescheduling ? 'RESCHEDULE' : 'CREATE'}
+              rescheduleAppointment={isRescheduling ? upcoming : null}
+              onRescheduleCancel={() => setIsRescheduling(false)}
+              onRequestSubmitted={() => setIsRescheduling(false)}
+            />
+          </>
         ) : schedule ? (
           <article className={cnCard('p-4 sm:p-5')}>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
@@ -297,6 +321,17 @@ export function PatientDashboardOverview({
                 </div>
               ))}
             </dl>
+
+            {schedule.pending && schedule.request ? (
+              <div className="mt-3">
+                <CountdownTimer
+                  expiresAt={appointmentRequestExpiresAt(schedule.request.createdAt).getTime()}
+                  label="Sisa waktu konfirmasi terapis"
+                  tone="warning"
+                  onExpire={() => router.refresh()}
+                />
+              </div>
+            ) : null}
 
             <div className="mt-4 flex flex-col gap-2.5 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-col gap-1.5">
@@ -376,7 +411,7 @@ export function PatientDashboardOverview({
               {barSlots.map((slot, index) => (
                 <motion.span
                   key={slot.key}
-                  initial={{ opacity: 0.45, transform: 'scaleY(0.72)' }}
+                  initial={animateEntry ? { opacity: 0.45, transform: 'scaleY(0.72)' } : false}
                   animate={{ opacity: 1, transform: 'scaleY(1)' }}
                   transition={{ duration: 0.32, ease: 'easeOut', delay: index * 0.035 }}
                   className="origin-bottom rounded-md"
