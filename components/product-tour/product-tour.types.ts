@@ -1,6 +1,17 @@
 import type { Role } from '@/lib/permissions/roles';
 
-export type ProductTourId = 'patient-dashboard' | 'patient-medical-record';
+export type ProductTourId =
+  | 'patient-dashboard'
+  | 'patient-medical-record'
+  | 'patient-appointments'
+  | 'patient-exercises'
+  | 'patient-documents'
+  | 'patient-history'
+  | 'patient-profile'
+  | 'patient-sessions'
+  | 'patient-notifications'
+  | 'patient-consent'
+  | 'patient-intake';
 
 export type TourStatus = 'not-started' | 'completed' | 'skipped';
 

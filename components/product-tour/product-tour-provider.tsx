@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { driver, type Config, type DriveStep, type Driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import type { Role } from '@/lib/permissions/roles';
@@ -51,8 +51,6 @@ export function ProductTourProvider({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const tabParam = searchParams.get('tab');
   const [isTourActive, setIsTourActive] = useState(false);
   const [activeTour, setActiveTour] = useState<ProductTourId | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
@@ -244,10 +242,8 @@ export function ProductTourProvider({
   // Auto-start hanya sekali per kombinasi path/tour/versi. Menunggu hydration,
   // target tersedia, dan tidak ada modal/overlay yang sedang terbuka.
   useEffect(() => {
-    const medicalRecordTab = tabParam;
     const tourId = getTourIdForPath(pathname, role);
     if (!tourId) return;
-    if (tourId === 'patient-medical-record' && medicalRecordTab !== 'ringkasan') return;
     if (readTourStatus(statusKeyFor(tourId))) return;
     if (activeTourRef.current) return;
 
@@ -285,7 +281,7 @@ export function ProductTourProvider({
       cancelled = true;
       if (timer) window.clearTimeout(timer);
     };
-  }, [pathname, role, statusKeyFor, tabParam]);
+  }, [pathname, role, statusKeyFor]);
 
   // Bersihkan engine dan listener ketika provider unmount.
   useEffect(() => {

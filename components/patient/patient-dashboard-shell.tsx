@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import {
@@ -178,12 +178,8 @@ export function PatientDashboardShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { startTour } = useProductTour();
-  const currentTourId =
-    pathname === '/dashboard/progress' && searchParams.get('tab') !== 'ringkasan'
-      ? null
-      : getTourIdForPath(pathname, role);
+  const currentTourId = getTourIdForPath(pathname, role);
   const smallScreen = useSyncExternalStore(
     subscribeToSidebarBreakpoint,
     getSidebarBreakpointSnapshot,
@@ -689,6 +685,7 @@ export function PatientDashboardShell({
         {/* Content area */}
         <main
           data-role={role}
+          data-tour="dashboard-main"
           className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-10 overflow-x-clip"
         >
           {pathname !== '/dashboard' ? (

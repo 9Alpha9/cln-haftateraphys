@@ -1,7 +1,7 @@
 'use client';
 
 import { Compass } from 'lucide-react';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useProductTour } from './use-product-tour';
 import { getTourIdForPath } from './product-tour.config';
@@ -21,12 +21,8 @@ export function ProductTourTrigger({
   label?: string;
 }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const { startTour, isTourActive } = useProductTour();
-  const tourId =
-    pathname === '/dashboard/progress' && searchParams.get('tab') !== 'ringkasan'
-      ? null
-      : getTourIdForPath(pathname, role);
+  const tourId = getTourIdForPath(pathname, role);
   if (!tourId) return null;
 
   return (
