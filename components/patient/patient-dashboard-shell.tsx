@@ -51,6 +51,16 @@ const NAV_TOUR_TARGETS: Record<string, string> = {
   '/dashboard/history': 'nav-history',
 };
 
+const NAV_GROUP_TOUR_TARGETS: Record<string, string> = {
+  Menu: 'nav-group-menu',
+};
+
+const NAV_ITEM_TOUR_TARGETS: Record<string, string> = {
+  Jadwal: 'nav-jadwal',
+  Terapi: 'nav-group-terapi',
+  Akun: 'nav-group-akun',
+};
+
 function navTourTarget(href?: string) {
   return href ? NAV_TOUR_TARGETS[href] : undefined;
 }
@@ -322,7 +332,7 @@ export function PatientDashboardShell({
             if (visibleItems.length === 0) return null;
 
             return (
-              <div key={group.label} className="space-y-1" data-tour={group.label === 'Terapi' ? 'nav-group-terapi' : undefined}>
+              <div key={group.label} className="space-y-1" data-tour={NAV_GROUP_TOUR_TARGETS[group.label]}>
                 {!collapsed && (
                   <p className="mb-1.5 hidden px-3 font-mono text-[10px] font-bold uppercase tracking-widest text-white/60 md:block">
                     {group.label}
@@ -354,6 +364,7 @@ export function PatientDashboardShell({
                       return (
                         <li
                           key={key}
+                          data-tour={NAV_ITEM_TOUR_TARGETS[item.label]}
                           className="relative"
                           onMouseEnter={() => collapsed && setHoveredGroupId(key)}
                           onMouseLeave={() => collapsed && setHoveredGroupId(null)}
@@ -855,7 +866,7 @@ export function PatientDashboardShell({
           {navGroups
             .filter((group) => group.items.length > 0)
             .map((group) => (
-            <div key={group.label} data-tour={group.label === 'Terapi' ? 'nav-group-terapi' : undefined}>
+            <div key={group.label} data-tour={NAV_GROUP_TOUR_TARGETS[group.label]}>
               <p className="px-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white/60">
                 {group.label}
               </p>
@@ -866,7 +877,7 @@ export function PatientDashboardShell({
                     const key = item.href ?? item.label;
                     const open = mobileOpenId === key;
                     return (
-                      <li key={key}>
+                      <li key={key} data-tour={NAV_ITEM_TOUR_TARGETS[item.label]}>
                         <button
                           type="button"
                           aria-expanded={open}

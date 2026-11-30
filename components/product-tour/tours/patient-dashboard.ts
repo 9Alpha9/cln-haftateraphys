@@ -21,11 +21,29 @@ export const patientDashboardTour: ProductTourDefinition = {
       align: 'center',
     },
     {
-      id: 'navigation',
-      title: 'Navigasi utama',
+      id: 'sidebar',
+      title: 'Sidebar navigasi',
       description:
-        'Gunakan navigasi ini untuk berpindah antar bagian portal. Di ponsel, menu utama berada di bagian bawah layar.',
-      target: ['[data-tour="dashboard-sidebar"]', '[data-tour="dashboard-mobile-nav"]'],
+        'Di desktop, sidebar menjadi navigasi utama. Menu dikelompokkan menjadi Menu, Terapi, dan Akun agar mudah ditemukan.',
+      target: '[data-tour="dashboard-sidebar"]',
+      side: 'right',
+      align: 'start',
+    },
+    {
+      id: 'mobile-nav',
+      title: 'Navigasi bawah',
+      description:
+        'Di ponsel, gunakan navigasi bawah untuk Beranda, Jadwal, Progres, Catatan, dan Menu lainnya.',
+      target: '[data-tour="dashboard-mobile-nav"]',
+      side: 'top',
+      align: 'center',
+    },
+    {
+      id: 'menu-group',
+      title: 'Menu utama',
+      description:
+        'Kelompok Menu berisi Beranda dan Jadwal. Gunakan bagian ini untuk berpindah ke halaman utama portal dan pengelolaan jadwal.',
+      target: '[data-tour="nav-group-menu"]',
       side: 'right',
       align: 'start',
     },
@@ -38,37 +56,37 @@ export const patientDashboardTour: ProductTourDefinition = {
       align: 'start',
     },
     {
-      id: 'schedule',
-      title: 'Jadwal terapi Anda',
-      description:
-        'Bagian ini menampilkan jadwal berikutnya atau form untuk mengajukan jadwal terapi baru.',
-      target: '[data-tour="patient-schedule"]',
-      side: 'bottom',
-      align: 'start',
-    },
-    {
       id: 'appointments',
       title: 'Menu Jadwal',
       description:
         'Buka menu Jadwal untuk melihat kalender, daftar sesi, dan mengajukan perubahan jadwal.',
-      target: '[data-tour="nav-appointments"]',
+      target: ['[data-tour="nav-jadwal"]', '[data-tour="nav-appointments"]'],
       side: 'right',
       align: 'start',
     },
     {
       id: 'progress',
-      title: 'Rekam medis',
+      title: 'Progres dan rekam medis',
       description:
-        'Menu Rekam Medis berisi ringkasan evaluasi fisioterapis yang dibagikan kepada Anda.',
+        'Menu Progres membuka rekam medis dan ringkasan evaluasi fisioterapis yang dibagikan kepada Anda.',
       target: '[data-tour="nav-progress"]',
       side: 'right',
       align: 'start',
     },
     {
+      id: 'history',
+      title: 'Catatan kunjungan',
+      description:
+        'Menu Catatan berisi riwayat kunjungan dan sesi terapi yang pernah Anda jalani.',
+      target: '[data-tour="nav-history"]',
+      side: 'top',
+      align: 'center',
+    },
+    {
       id: 'therapy-group',
       title: 'Menu Terapi',
       description:
-        'Di dalam menu Terapi terdapat Rekam Medis, Latihan Saya, Dokumen, dan Riwayat kunjungan.',
+        'Kelompok Terapi berisi Rekam Medis, Latihan Saya, Dokumen, dan Riwayat kunjungan.',
       target: '[data-tour="nav-group-terapi"]',
       side: 'right',
       align: 'start',
@@ -90,12 +108,30 @@ export const patientDashboardTour: ProductTourDefinition = {
       align: 'start',
     },
     {
+      id: 'account-group',
+      title: 'Menu Akun',
+      description:
+        'Kelompok Akun berisi Data Saya, Perangkat & Sesi, Notifikasi, dan Consent & Privasi.',
+      target: '[data-tour="nav-group-akun"]',
+      side: 'right',
+      align: 'start',
+    },
+    {
       id: 'overview',
       title: 'Ringkasan perkembangan',
       description:
         'Kartu ini merangkum hasil evaluasi terbaru. Angka dan grafik membantu memantau perkembangan, bukan menggantikan konsultasi klinis.',
       target: '[data-tour="patient-overview"]',
       side: 'left',
+      align: 'start',
+    },
+    {
+      id: 'schedule',
+      title: 'Jadwal terapi Anda',
+      description:
+        'Bagian ini menampilkan jadwal berikutnya atau form untuk mengajukan jadwal terapi baru.',
+      target: '[data-tour="patient-schedule"]',
+      side: 'top',
       align: 'start',
     },
     {
