@@ -26,7 +26,7 @@ import {
 import { GlobalModal } from '@/components/ui/global-modal';
 import { CountUp } from '@/components/ui/count-up';
 import { GlobalSlideOver } from '@/components/ui/global-slide-over';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { MedicalRecordPrintDialog } from '@/components/pdf/medical-record-print-dialog';
 import { PaginationBar } from '@/components/ui/pagination-bar';
@@ -51,6 +51,7 @@ import { cn } from '@/lib/utils';
 import type { PatientMedicalRecordSummary, TherapyProgressView } from '@/server/queries/therapy-progress';
 import type { HomeProgramView } from '@/server/queries/home-programs';
 import type { TreatmentPlanView } from '@/server/queries/treatment-plans';
+import type { PatientPortalAppointment } from '@/server/queries/patient-portal';
 
 type TherapySession = RecoverySession;
 
@@ -82,6 +83,15 @@ const CASE_STATUS_LABEL: Record<string, string> = {
   DISCHARGED: 'Selesai terapi',
   ON_HOLD: 'Ditunda',
   ARCHIVED: 'Diarsipkan',
+};
+
+const APPOINTMENT_STATUS_LABEL: Record<string, string> = {
+  SCHEDULED: 'Terjadwal',
+  CONFIRMED: 'Terkonfirmasi',
+  COMPLETED: 'Selesai',
+  CANCELLED: 'Dibatalkan',
+  RESCHEDULED: 'Dijadwalkan ulang',
+  NO_SHOW: 'Tidak hadir',
 };
 
 const labelGender = (value: string | null | undefined) => (value ? (GENDER_LABEL[value.toUpperCase()] ?? value) : '-');
@@ -128,11 +138,13 @@ export function PatientMedicalRecordView({
   records,
   homeProgram = null,
   treatmentPlan = null,
+  upcomingAppointments = [],
 }: {
   patient: PatientMedicalRecordSummary | null;
   records: TherapyProgressView[];
   homeProgram?: HomeProgramView | null;
   treatmentPlan?: TreatmentPlanView | null;
+  upcomingAppointments?: PatientPortalAppointment[];
 }) {
   // Tab di-derive dari URL (?tab=…) + override lokal, bukan disinkronkan lewat
   // effect — server dan client render sama dari awal (bebas hydration mismatch)
@@ -144,6 +156,10 @@ export function PatientMedicalRecordView({
     tabOverride ?? (urlTab && TABS.some((tab) => tab.key === urlTab) ? (urlTab as TabKey) : 'ringkasan');
 
   function selectTab(tab: TabKey) {
+    // Internal tab navigation tidak boleh memutar ulang entrance animation
+    // (CountUp/sparkline) pada kunjungan berikutnya. Heart animation tidak
+    // disentuh karena berada di viewer Atlas dengan lifecycle terpisah.
+    setAnimateEntry(false);
     setTabOverride(tab);
     const params = new URLSearchParams(window.location.search);
     params.set('tab', tab);
@@ -156,6 +172,8 @@ export function PatientMedicalRecordView({
   const [programOpen, setProgramOpen] = useState(false);
   /** Workspace Perjalanan Pemulihan diperluas lewat modal global. */
   const [workspaceExpanded, setWorkspaceExpanded] = useState(false);
+  /** Modal jadwal terapi dari kartu fisioterapis. */
+  const [scheduleOpen, setScheduleOpen] = useState(false);
   /** Penanda atlas yang diaktifkan dari daftar area keluhan (kolom kanan). */
   const [focusRegionId, setFocusRegionId] = useState<string | null>(null);
   /** Id penanda aktif saat ini — sinkron dengan viewer (highlight daftar area). */
@@ -270,10 +288,13 @@ export function PatientMedicalRecordView({
   }, [chronological, sessions, selectedRecord]);
 
   /** Satu sumber aksi untuk grafik, kalender, dan daftar kunjungan. */
-  const openSession = useCallback((record: TherapyProgressView) => {
-    setSelectedRecordId(record.id);
-    setDetailRecord(record);
-  }, []);
+  const openSession = useCallback(
+    (record: TherapyProgressView) => {
+      setSelectedRecordId(record.id);
+      setDetailRecord(record);
+    },
+    [setDetailRecord, setSelectedRecordId],
+  );
 
   const latestRecord = records[0] ?? null;
   const firstRecord = sessions[0]?.base ?? chronological[0] ?? null;
@@ -288,6 +309,27 @@ export function PatientMedicalRecordView({
     if (nextSchedule.source === 'PENDING_REQUEST') return `${time} · Menunggu konfirmasi`;
     return `${time} · Terjadwal`;
   })();
+
+  /** Jadwal aktif mendatang untuk modal "Lihat Jadwal" (aktual dari portal). */
+  const upcomingScheduleList = useMemo(() => {
+    const now = new Date();
+    const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+      now.getDate(),
+    ).padStart(2, '0')}`;
+    return upcomingAppointments
+      .filter(
+        (appointment) =>
+          ['SCHEDULED', 'CONFIRMED'].includes(appointment.status) &&
+          appointment.scheduledDate.slice(0, 10) >= todayKey,
+      )
+      .sort((a, b) =>
+        `${a.scheduledDate.slice(0, 10)}${a.startTime}`.localeCompare(
+          `${b.scheduledDate.slice(0, 10)}${b.startTime}`,
+        ),
+      );
+  }, [upcomingAppointments]);
+  const hasPendingNextSchedule =
+    nextSchedule?.source === 'PENDING_REQUEST' || nextSchedule?.source === 'PENDING_RESCHEDULE';
 
   // Nilai terbaru per kunjungan (amandemen sudah menggantikan rekam lamanya).
   const visitRecords = useMemo(() => sessions.map((session) => session.latest), [sessions]);
@@ -309,9 +351,12 @@ export function PatientMedicalRecordView({
   const bodyTone = selectedRecord ? metricTone('pain', Number(selectedRecord.painScore ?? 0)).tone : 'watch';
 
   /** Pemilihan sesi dari workspace Perjalanan Pemulihan (grafik/kalender/perkembangan). */
-  const selectRecordById = useCallback((recordId: string) => {
-    setSelectedRecordId(recordId);
-  }, []);
+  const selectRecordById = useCallback(
+    (recordId: string) => {
+      setSelectedRecordId(recordId);
+    },
+    [setSelectedRecordId],
+  );
 
   /** Id penanda atlas — format sama dengan viewer (`key:sisi`). */
   const regionMarkerId = (region: DetectedRegion) => `${region.key}:${region.side ?? '-'}`;
@@ -502,7 +547,7 @@ export function PatientMedicalRecordView({
                       </div>
                       <div className="relative mt-2 flex items-baseline gap-1">
                         <span className={cn('text-2xl font-bold tabular-nums', palette.value)}>
-                          <CountUp value={value} />
+                          <CountUp value={value} animate={animateEntry} />
                         </span>
                         <span className={cn('text-[10px] font-medium', palette.suffix)}>/10</span>
                       </div>
@@ -556,13 +601,16 @@ export function PatientMedicalRecordView({
                       </p>
                       <p className="text-xs text-muted-foreground">Fisioterapis</p>
                     </div>
-                    <Link
-                      href="/dashboard/appointments"
-                      className={cn(buttonVariants({ variant: 'outline', size: 'xs' }), 'shrink-0 gap-1.5')}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="xs"
+                      onClick={() => setScheduleOpen(true)}
+                      className="shrink-0 gap-1.5"
                     >
                       <CalendarDays aria-hidden="true" className="h-3.5 w-3.5" />
                       Lihat Jadwal
-                    </Link>
+                    </Button>
                   </div>
                 </div>
               </section>
@@ -604,7 +652,7 @@ export function PatientMedicalRecordView({
                           </dt>
                           <dd className="flex min-w-0 flex-wrap items-baseline justify-end gap-1">
                             <span className="text-lg font-bold leading-none tabular-nums text-foreground">
-                              <CountUp value={value} />
+                              <CountUp value={value} animate={animateEntry} />
                             </span>
                             <span className="text-[10px] text-muted-foreground">/10</span>
                             {change ? (
@@ -615,7 +663,7 @@ export function PatientMedicalRecordView({
                                 )}
                               >
                                 {change.value > 0 ? '+' : '−'}
-                                <CountUp value={Math.abs(change.value)} />
+                                <CountUp value={Math.abs(change.value)} animate={animateEntry} />
                               </span>
                             ) : (
                               <span className="text-[10px] text-muted-foreground">tetap</span>
@@ -698,7 +746,7 @@ export function PatientMedicalRecordView({
                     <p className={cn('mt-1.5 font-semibold tabular-nums text-foreground', stat.valueClass)}>
                       {'numeric' in stat && typeof stat.numeric === 'number' ? (
                         <>
-                          <CountUp value={stat.numeric} />
+                          <CountUp value={stat.numeric} animate={animateEntry} />
                           {'suffix' in stat ? stat.suffix : null}
                         </>
                       ) : (
@@ -905,6 +953,129 @@ export function PatientMedicalRecordView({
               homeProgram={homeProgram}
               onProgramOpen={() => setProgramOpen(true)}
             />
+          </GlobalModal>
+          <GlobalModal
+            isOpen={scheduleOpen}
+            onClose={() => setScheduleOpen(false)}
+            size="md"
+            icon={<CalendarDays className="h-4 w-4" />}
+            title="Jadwal Terapi"
+            subtitle="Jadwal kunjungan fisioterapi pasien."
+            footer={
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setScheduleOpen(false)}
+                className="w-full sm:w-auto"
+              >
+                Tutup
+              </Button>
+            }
+          >
+            <div className="space-y-4">
+              {hasPendingNextSchedule && nextSchedule ? (
+                <div className="rounded-2xl border border-[var(--hafta-org-200)] bg-[var(--hafta-org-50)] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-bold text-foreground">
+                      {nextSchedule.source === 'PENDING_RESCHEDULE'
+                        ? 'Pengajuan ubah jadwal'
+                        : 'Pengajuan jadwal baru'}
+                    </p>
+                    <span className="inline-flex items-center rounded-full border border-[var(--hafta-org-300)] bg-card px-2.5 py-0.5 text-[10px] font-semibold text-[var(--hafta-org-700)]">
+                      {nextSchedule.statusLabel}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm font-bold text-foreground">
+                    {longDate(nextSchedule.dateAt)} · {nextSchedule.timeText} WIB
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {nextSchedule.therapistName ?? patient?.therapistName ?? 'Fisioterapis Hafta'}
+                  </p>
+                  {nextSchedule.previousDateAt ? (
+                    <p className="mt-1 text-[11px] text-muted-foreground">
+                      Jadwal semula: {longDate(nextSchedule.previousDateAt)}
+                      {nextSchedule.previousTimeText ? ` · ${nextSchedule.previousTimeText} WIB` : ''}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {upcomingScheduleList.length > 0 ? (
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Jadwal Mendatang
+                  </p>
+                  <ul className="mt-2 divide-y divide-border/70 rounded-2xl border border-border bg-card">
+                    {upcomingScheduleList.map((appointment) => {
+                      const isConfirmed = appointment.status === 'CONFIRMED';
+                      return (
+                        <li
+                          key={appointment.id}
+                          className="flex flex-wrap items-start justify-between gap-2 px-4 py-3"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-sm font-bold text-foreground">
+                              {longDate(new Date(`${appointment.scheduledDate.slice(0, 10)}T00:00:00`))}
+                            </p>
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              {appointment.startTime.slice(0, 5)} WIB · {appointment.durationMinutes} menit
+                            </p>
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              {appointment.therapistName ?? 'Fisioterapis Hafta'}
+                            </p>
+                          </div>
+                          <span
+                            className={cn(
+                              'shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold',
+                              isConfirmed
+                                ? 'border-[var(--hafta-grn-200)] bg-[var(--hafta-grn-50)] text-[var(--hafta-grn-700)]'
+                                : 'border-[var(--hafta-org-200)] bg-[var(--hafta-org-50)] text-[var(--hafta-org-700)]',
+                            )}
+                          >
+                            {APPOINTMENT_STATUS_LABEL[appointment.status] ?? appointment.status}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ) : null}
+
+              {!hasPendingNextSchedule && upcomingScheduleList.length === 0 && nextSchedule ? (
+                <div className="rounded-2xl border border-border bg-card p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-bold text-foreground">Jadwal berikutnya</p>
+                    <span className="inline-flex items-center rounded-full border border-[var(--hafta-grn-200)] bg-[var(--hafta-grn-50)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--hafta-grn-700)]">
+                      {nextSchedule.statusLabel}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm font-bold text-foreground">
+                    {longDate(nextSchedule.dateAt)} · {nextSchedule.timeText} WIB
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {nextSchedule.therapistName ?? patient?.therapistName ?? 'Fisioterapis Hafta'}
+                  </p>
+                </div>
+              ) : null}
+
+              {!nextSchedule && upcomingScheduleList.length === 0 ? (
+                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-10 text-center">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--hafta-50)] text-[var(--hafta-700)]">
+                    <CalendarDays aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <p className="mt-3 text-sm font-semibold text-foreground">Belum ada jadwal berikutnya.</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    Silakan ajukan jadwal melalui menu Jadwal Terapi.
+                  </p>
+                </div>
+              ) : null}
+
+              {patient?.therapyFrequencyText ? (
+                <p className="rounded-xl bg-[var(--hafta-50)] px-3 py-2 text-[11px] text-muted-foreground">
+                  Frekuensi terapi: <span className="font-semibold text-foreground">{patient.therapyFrequencyText}</span>
+                </p>
+              ) : null}
+            </div>
           </GlobalModal>
           {patient?.therapistNote ? (
             <section className="hafta-card p-4 sm:p-5">

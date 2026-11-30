@@ -14,15 +14,27 @@ import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number
  * Animasi dekoratif lain (bell, heart-pulse, lifeline) tetap boleh looping;
  * aturan one-shot ini khusus konten yang dimuat setelah skeleton.
  */
-export function CountUp({ value, decimals = 0, className }: { value: number; decimals?: number; className?: string }) {
+export function CountUp({
+  value,
+  decimals = 0,
+  className,
+  animate = true,
+}: {
+  value: number;
+  decimals?: number;
+  className?: string;
+  /** Set false untuk menampilkan nilai final tanpa memutar animasi masuk. */
+  animate?: boolean;
+}) {
   const target = Number.isFinite(value) ? value : 0;
   const [hasAnimated, setHasAnimated] = useState(false);
+  const shouldAnimate = animate && !hasAnimated;
 
   return (
     <SlidingNumber
       number={target}
-      fromNumber={hasAnimated ? undefined : 0}
-      initiallyStable={hasAnimated}
+      fromNumber={shouldAnimate ? 0 : undefined}
+      initiallyStable={!shouldAnimate}
       decimalPlaces={decimals}
       inView
       inViewOnce
@@ -30,7 +42,7 @@ export function CountUp({ value, decimals = 0, className }: { value: number; dec
       className={className}
       transition={{ stiffness: 70, damping: 20, mass: 1 }}
       onNumberChange={(next) => {
-        if (hasAnimated) return;
+        if (!shouldAnimate) return;
         // Toleransi kecil karena spring berhenti mendekati nilai target.
         if (Math.abs(next - target) <= 0.5) {
           setHasAnimated(true);
