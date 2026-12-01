@@ -2,34 +2,33 @@ import type { ProductTourDefinition } from '../product-tour.types';
 
 export const patientMedicalRecordTour: ProductTourDefinition = {
   id: 'patient-medical-record',
-  title: 'Panduan Rekam Medis',
+  title: 'Panduan Catatan Terapi',
   roles: ['USER'],
   match: (pathname) => pathname === '/dashboard/progress',
   readyTargets: ['[data-tour="medical-record-tabs"]'],
   steps: [
     {
       id: 'tabs',
-      title: 'Bagian rekam medis',
+      title: 'Bagian catatan terapi',
       description:
-        'Pindah antar bagian Ringkasan, Kunjungan, Diagnosis, Tindakan, dan Dokumen melalui navigasi ini.',
+        'Pindah antar bagian Ringkasan, Kunjungan, Diagnosis, Tindakan, dan Dokumen lewat menu ini.',
       target: '[data-tour="medical-record-tabs"]',
       side: 'bottom',
       align: 'center',
     },
     {
       id: 'empty-record',
-      title: 'Rekam medis belum tersedia',
+      title: 'Catatan terapi belum tersedia',
       description:
-        'Jika belum ada evaluasi, ringkasan rekam medis akan tampil di sini setelah fisioterapis menyelesaikan dan membagikan catatan sesi.',
+        'Kalau belum ada hasil pemeriksaan, ringkasan catatan terapi akan muncul di sini setelah fisioterapis menyelesaikan dan membagikan catatan sesi.',
       target: '[data-tour="medical-record-empty"]',
       side: 'bottom',
       align: 'center',
     },
     {
       id: 'identity',
-      title: 'Identitas pasien',
-      description:
-        'Kartu ini menampilkan identitas dasar dan fisioterapis yang menangani Anda.',
+      title: 'Data pasien',
+      description: 'Kartu ini berisi data dasar Anda dan nama fisioterapis yang menangani.',
       target: '[data-tour="patient-identity"]',
       side: 'bottom',
       align: 'start',
@@ -38,34 +37,34 @@ export const patientMedicalRecordTour: ProductTourDefinition = {
       id: 'clinical-metrics',
       title: 'Nyeri dan rentang gerak',
       description:
-        'Nilai nyeri dan rentang gerak berasal dari evaluasi sesi terapi. Gunakan sebagai gambaran perkembangan, bukan diagnosis mandiri.',
+        'Nilai nyeri dan rentang gerak diambil dari pemeriksaan tiap sesi. Angka ini hanya gambaran perkembangan, bukan pengganti pemeriksaan langsung oleh fisioterapis.',
       target: '[data-tour="clinical-metrics"]',
       side: 'bottom',
       align: 'start',
     },
     {
       id: 'atlas',
-      title: 'Atlas anatomi',
+      title: 'Gambar anatomi tubuh',
       description:
-        'Atlas menampilkan area tubuh yang tercatat pada diagnosis sesi terpilih. Anda dapat memperbesar dan menggeser tampilan.',
+        'Gambar ini menunjukkan bagian tubuh yang tercatat pada hasil pemeriksaan sesi yang dipilih. Anda bisa memperbesar dan menggeser gambar.',
       target: '[data-tour="anatomy-atlas"]',
       side: 'left',
       align: 'center',
     },
     {
       id: 'atlas-system',
-      title: 'Pilih sistem anatomi',
+      title: 'Pilih jenis gambar',
       description:
-        'Gunakan tombol ini untuk mengganti tampilan otot, tulang, saraf, atau sendi.',
+        'Gunakan tombol ini untuk mengganti gambar otot, tulang, saraf, atau sendi.',
       target: '[data-tour="anatomy-system-selector"]',
       side: 'right',
       align: 'center',
     },
     {
       id: 'atlas-controls',
-      title: 'Kontrol atlas',
+      title: 'Tombol gambar tubuh',
       description:
-        'Gunakan kontrol ini untuk memperbesar, memperkecil, mengatur ulang tampilan, atau membuka layar penuh.',
+        'Pakai tombol ini untuk memperbesar, memperkecil, mengembalikan tampilan, atau membuka layar penuh.',
       target: '[data-tour="anatomy-controls"]',
       side: 'left',
       align: 'end',
@@ -74,16 +73,15 @@ export const patientMedicalRecordTour: ProductTourDefinition = {
       id: 'schedule',
       title: 'Lihat jadwal',
       description:
-        'Tombol ini membuka rincian jadwal terapi tanpa meninggalkan halaman rekam medis.',
+        'Tombol ini membuka rincian jadwal terapi tanpa pindah ke halaman lain.',
       target: '[data-tour="schedule-button"]',
       side: 'bottom',
       align: 'end',
     },
     {
       id: 'diagnosis',
-      title: 'Diagnosis terkini',
-      description:
-        'Ringkasan diagnosis dari evaluasi terbaru ditampilkan di bagian ini.',
+      title: 'Hasil pemeriksaan terbaru',
+      description: 'Ringkasan hasil pemeriksaan terbaru ada di bagian ini.',
       target: '[data-tour="diagnosis-terkini"]',
       side: 'top',
       align: 'start',
@@ -92,7 +90,7 @@ export const patientMedicalRecordTour: ProductTourDefinition = {
       id: 'complaints',
       title: 'Area keluhan',
       description:
-        'Daftar ini menunjukkan area tubuh yang tercatat pada sesi terpilih. Ketuk area untuk menyorotnya di Atlas.',
+        'Daftar ini menunjukkan bagian tubuh yang tercatat pada sesi yang dipilih. Ketuk salah satu untuk melihatnya di gambar anatomi.',
       target: '[data-tour="area-keluhan"]',
       side: 'top',
       align: 'start',
@@ -101,7 +99,7 @@ export const patientMedicalRecordTour: ProductTourDefinition = {
       id: 'recovery',
       title: 'Perjalanan pemulihan',
       description:
-        'Pantau grafik, kalender, dan perkembangan antar sesi. Perluas bagian ini untuk melihat detail yang lebih lengkap.',
+        'Pantau grafik, kalender, dan perkembangan antar sesi. Buka bagian ini untuk melihat rincian yang lebih lengkap.',
       target: '[data-tour="recovery-progress"]',
       side: 'top',
       align: 'start',
