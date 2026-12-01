@@ -99,6 +99,8 @@ Canonical visual direction is defined by `docs/DESIGN-SYSTEM.md` and `docs/DESIG
 - Semua pemilihan nilai pada form wajib memakai `components/ui/app-select.tsx` (dibangun di atas `components/ui/select.tsx`, shadcn/ui Base UI `Select`) atau `components/ui/select.tsx` primitifnya. Jangan memakai `<select>` native atau menu aksi untuk pemilihan nilai form.
 - Semua panel mengambang (popover/kalender) wajib memakai `components/ui/popover.tsx` (shadcn/ui Base UI `Popover`). `components/ui/date-picker.tsx` tetap menjadi satu-satunya implementasi date picker global.
 - Kebijakan positioning overlay terpusat di `components/ui/overlay-positioning.ts` (sisi dipilih sekali via `resolvePreferredSide`, `collisionAvoidance` dari `OVERLAY_COLLISION_AVOIDANCE`, layer z-index, collision padding responsif). Dilarang menulis koordinat layar hardcode atau membuat positioning engine sendiri.
+- Kontrak perilaku overlay (strict anchor attachment, zero relative movement, collision, animasi, portal, regresi) WAJIB mengikuti `docs/DROPDOWN-STANDARD.md`. Golden Reference: dropdown akun Top Navigation commit `6c6f2a8` — perilaku tersebut tidak boleh mengalami regresi.
+- Setiap perubahan komponen overlay global wajib menjalankan regression browser: `pnpm test:e2e:overlays` (Playwright + Chrome terpasang).
 
 - Jika baris kode dilakukan perubahan jangan merubah baris kode yang sudah dibenarkan.
 
