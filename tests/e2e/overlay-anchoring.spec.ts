@@ -117,6 +117,31 @@ test.describe('overlay anchoring contract', () => {
 
     const samples: Array<{ scrollY: number; gap: number; right: number; side: string | null }> = [];
 
+    // Regresi yang harus dicegah: panel ikut tertinggal/meleset saat trigger
+    // sticky (header topbar) dan halaman di-scroll. Diperiksa pada frame yang
+    // sama dengan scroll (sebelum engine positioning repositioning).
+    const sameTick = await page.evaluate(() => {
+      const popup = document.querySelector('[data-slot="dropdown-menu-content"]');
+      const trigger = [...document.querySelectorAll('button')].find(
+        (b) => b.getAttribute('aria-label') === 'Menu akun',
+      );
+      if (!popup || !trigger) return null;
+      const readGap = () => {
+        const p = popup.getBoundingClientRect();
+        const t = trigger.getBoundingClientRect();
+        return Number((p.top - t.bottom).toFixed(2));
+      };
+      const before = readGap();
+      window.scrollBy(0, 240);
+      const after = readGap();
+      return { before, after };
+    });
+    expect(sameTick, 'dropdown topnav harus terukur').not.toBeNull();
+    expect(
+      Math.abs(sameTick!.after - sameTick!.before),
+      'dropdown topnav tidak boleh meleset relatif terhadap trigger pada frame scroll yang sama',
+    ).toBeLessThanOrEqual(SUBPIXEL_TOLERANCE);
+
     for (const delta of [30, 60, 120, 200, -100, -60, 40]) {
       await page.mouse.wheel(0, delta);
       await page.waitForTimeout(120);

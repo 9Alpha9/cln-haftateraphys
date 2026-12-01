@@ -6,8 +6,15 @@ import * as React from 'react';
  * Kebijakan positioning terpusat untuk overlay mengambang (Menu, Popover, Select)
  * yang dibangun di atas shadcn/ui Base UI.
  *
- * Engine floating Base UI tetap yang menghitung posisi; modul ini hanya
- * menyatukan safe-area viewport, layer z-index, dan kebijakan collision.
+ * Modul ini adalah SATU-SATUNYA sumber kebenaran mekanisme positioning:
+ * - konteks anchor (elemen trigger + layer overlay),
+ * - pemilihan sisi penempatan,
+ * - strategi posisi (absolute/fixed) sesuai konteks anchor,
+ * - collision avoidance,
+ * - layer z-index dan collision padding responsif.
+ *
+ * Semua komponen global (dropdown-menu, popover, select) memakai hook di sini,
+ * sehingga tidak ada implementasi positioning yang terduplikasi.
  */
 
 /** Tinggi topbar aplikasi (68px) + jarak aman 8px. */
@@ -39,8 +46,6 @@ export const OVERLAY_Z_INDEX = {
  */
 export const OVERLAY_SURFACE_ATTRIBUTE = 'data-overlay-surface';
 
-export const overlaySurfaceProps = { [OVERLAY_SURFACE_ATTRIBUTE]: '' } as const;
-
 /**
  * Kebijakan collision resmi Base UI untuk seluruh overlay aplikasi.
  *
@@ -71,6 +76,9 @@ export type CollisionPadding = {
 };
 
 export type OverlaySide = 'top' | 'right' | 'bottom' | 'left';
+
+/** Sisi yang boleh diminta consumer (mengikuti tipe `side` Base UI). */
+export type OverlaySidePreference = OverlaySide | 'inline-start' | 'inline-end';
 
 export function isOverlaySide(value: string | null | undefined): value is OverlaySide {
   return value === 'top' || value === 'right' || value === 'bottom' || value === 'left';
@@ -114,23 +122,86 @@ export function resolvePreferredSide(
 }
 
 /**
- * State bersama untuk satu root overlay (Menu/Popover):
+ * Deteksi apakah anchor berada di dalam konteks `sticky`/`fixed`.
+ *
+ * Anchor di dalam elemen sticky/fixed (mis. header topbar yang sticky)
+ * TIDAK berubah koordinat viewport-nya saat halaman di-scroll. Dengan
+ * `positionMethod: 'absolute'` koordinat dokumennya berubah → panel wajib
+ * dihitung ulang tiap frame scroll, dan latensi engine terlihat sebagai
+ * panel yang meleset dari trigger. Dengan `positionMethod: 'fixed'` koordinat
+ * viewport anchor tetap → panel tidak perlu dihitung ulang sama sekali dan
+ * menempel sempurna.
+ *
+ * Anchor di aliran dokumen biasa (form, tabel, kalender) kebalikannya: koordinat
+ * dokumennya tetap saat scroll, sehingga `absolute` (default Base UI) sudah
+ * benar dan tidak perlu koreksi per frame.
+ */
+export function isAnchorInStickyContext(anchor: HTMLElement | null): boolean {
+  if (!anchor || typeof window === 'undefined') return false;
+
+  let node: HTMLElement | null = anchor;
+  while (node && node !== document.body) {
+    const position = window.getComputedStyle(node).position;
+    if (position === 'sticky' || position === 'fixed') return true;
+    node = node.parentElement;
+  }
+  return false;
+}
+
+/**
+ * State bersama untuk satu root overlay (Menu/Popover/Select):
  * elemen anchor + apakah trigger berada di dalam surface overlay.
  */
+/**
+ * Strategi posisi Base UI untuk sebuah anchor.
+ *
+ * - Anchor di aliran dokumen → `absolute`: koordinat dokumen anchor tidak
+ *   berubah saat scroll, jadi panel tidak perlu dihitung ulang (nol drift).
+ * - Anchor di dalam ancestor `sticky`/`fixed` → `fixed`: koordinat viewport
+ *   anchor tetap, jadi panel juga tidak perlu dihitung ulang (nol drift).
+ */
+export function resolvePositionMethod(anchorInStickyContext: boolean): 'absolute' | 'fixed' {
+  return anchorInStickyContext ? 'fixed' : 'absolute';
+}
+
 export type OverlayAnchorControls = {
   setAnchor: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
   setInsideOverlay: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-export function useOverlayAnchor() {
+const OverlayAnchorStateContext = React.createContext<{
+  anchor: HTMLElement | null;
+  insideOverlay: boolean;
+}>({ anchor: null, insideOverlay: false });
+
+const OverlayAnchorControlsContext = React.createContext<OverlayAnchorControls | null>(null);
+
+/**
+ * Provider tunggal untuk anchor + layer overlay. Dipakai bersama oleh
+ * dropdown-menu, popover, dan select agar tidak ada konteks positioning
+ * yang terduplikasi.
+ */
+export function OverlayAnchorProvider({ children }: { children: React.ReactNode }) {
   const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
   const [insideOverlay, setInsideOverlay] = React.useState(false);
   const controls = React.useMemo<OverlayAnchorControls>(
     () => ({ setAnchor, setInsideOverlay }),
     [],
   );
+  const state = React.useMemo(() => ({ anchor, insideOverlay }), [anchor, insideOverlay]);
 
-  return { anchor, insideOverlay, controls };
+  return (
+    <OverlayAnchorControlsContext.Provider value={controls}>
+      <OverlayAnchorStateContext.Provider value={state}>
+        {children}
+      </OverlayAnchorStateContext.Provider>
+    </OverlayAnchorControlsContext.Provider>
+  );
+}
+
+/** Elemen anchor + status layer overlay dari provider global. */
+export function useOverlayAnchorState() {
+  return React.useContext(OverlayAnchorStateContext);
 }
 
 function setRefValue<T>(ref: React.Ref<T> | undefined, value: T | null) {
@@ -139,14 +210,13 @@ function setRefValue<T>(ref: React.Ref<T> | undefined, value: T | null) {
 }
 
 /**
- * Ref callback trigger: melaporkan elemen anchor + layer overlay ke root,
- * lalu meneruskan ref milik consumer. Identitasnya stabil agar tidak terjadi
- * detach/attach ref berulang.
+ * Ref callback trigger: melaporkan elemen anchor + layer overlay ke provider
+ * global, lalu meneruskan ref milik consumer. Identitasnya stabil agar tidak
+ * terjadi detach/attach ref berulang.
  */
-export function useOverlayTriggerRef(
-  controls: OverlayAnchorControls | null,
-  ref: React.Ref<HTMLButtonElement> | undefined,
-) {
+export function useOverlayTriggerRef(ref: React.Ref<HTMLButtonElement> | undefined) {
+  const controls = React.useContext(OverlayAnchorControlsContext);
+
   return React.useCallback(
     (node: HTMLButtonElement | null) => {
       if (node && controls) {
@@ -157,6 +227,62 @@ export function useOverlayTriggerRef(
     },
     [controls, ref],
   );
+}
+
+export type OverlayLayer = 'dropdown' | 'popover';
+
+export type OverlayPositioning = {
+  /** Sisi penempatan (dipilih sekali saat panel dibuka). */
+  side: OverlaySidePreference;
+  /** Strategi posisi Base UI: 'absolute' atau 'fixed'. */
+  positionMethod: 'absolute' | 'fixed';
+  /** Padding collision final (setelah reservasi sisi terkunci). */
+  collisionPadding: CollisionPadding;
+  /** Layer z-index final. */
+  zIndex: number;
+};
+
+/**
+ * Mekanisme positioning kanonik untuk seluruh overlay global.
+ *
+ * Mengembalikan konfigurasi yang siap dipakai Positioner Base UI:
+ * - `side` dipilih sekali dari geometri anchor (tidak pernah flip saat scroll),
+ * - `positionMethod` mengikuti konteks anchor (lihat `isAnchorInStickyContext`),
+ * - `collisionPadding` responsif + reservasi supaya sisi tidak berubah,
+ * - `zIndex` mengikuti layer aplikasi.
+ */
+export function useOverlayPositioning(options: {
+  /** Layer default komponen global. */
+  layer: OverlayLayer;
+  /** Padding collision dari consumer (opsional). */
+  collisionPadding?: number | Partial<Record<OverlaySide, number>>;
+  /** Sisi yang diminta consumer (dipakai apa adanya bila diberikan). */
+  requestedSide?: OverlaySidePreference | null;
+  /** Jarak trigger→panel. */
+  sideOffset: number;
+  /** Top padding default untuk collision (topbar vs popover). */
+  defaultTopPadding: number;
+}): OverlayPositioning {
+  const { layer, collisionPadding, requestedSide, sideOffset, defaultTopPadding } = options;
+  const responsivePadding = useResponsiveCollisionPadding(defaultTopPadding);
+  const { anchor, insideOverlay } = useOverlayAnchorState();
+  const padding = normalizeCollisionPadding(collisionPadding, responsivePadding);
+
+  // Sisi dipilih sekali (ketika anchor sudah terbaca) lalu dipakai tetap.
+  const [preferredSide, setPreferredSide] = React.useState<OverlaySide | null>(null);
+  if (!requestedSide && !preferredSide && anchor) {
+    setPreferredSide(resolvePreferredSide(anchor, padding, sideOffset));
+  }
+  const side: OverlaySidePreference = requestedSide ?? preferredSide ?? 'bottom';
+
+  const positionMethod = resolvePositionMethod(isAnchorInStickyContext(anchor));
+
+  return {
+    side,
+    positionMethod,
+    collisionPadding: padding,
+    zIndex: insideOverlay ? OVERLAY_Z_INDEX.insideOverlay : OVERLAY_Z_INDEX[layer],
+  };
 }
 
 /**

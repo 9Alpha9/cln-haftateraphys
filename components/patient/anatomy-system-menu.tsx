@@ -61,7 +61,7 @@ export function AnatomySystemMenu({
           side="right"
           align="start"
           sideOffset={8}
-          className="max-h-[min(280px,var(--radix-dropdown-menu-content-available-height))] w-auto min-w-[168px] max-w-[240px] overflow-y-auto border-border/70 bg-popover/85 p-1.5 backdrop-blur-md"
+          className="max-h-[min(280px,var(--available-height))] w-auto min-w-[168px] max-w-[240px] overflow-y-auto border-border/70 bg-popover/85 p-1.5 backdrop-blur-md"
         >
           <DropdownMenuRadioGroup
             value={system}

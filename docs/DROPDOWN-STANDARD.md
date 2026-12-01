@@ -9,40 +9,28 @@ berkembang, tetapi **kontrak di bawah tidak boleh mengalami regresi**.
 
 ---
 
-## 1. Golden Reference (dinyatakan benar oleh pemilik proyek)
+## 1. Golden Reference (dipilih pemilik proyek, 2026-12-01)
 
-| Item | Nilai |
-| --- | --- |
-| Repository | `9Alpha9/cln-haftateraphys` |
-| Commit | `6c6f2a874985d0d27e31a71b56eaa8107f43450d` |
-| Halaman | Dashboard Top Navigation → dropdown akun |
-| File referensi | `components/ui/topbar-account-menu.tsx`, `components/ui/dropdown-menu.tsx`, `components/ui/overlay-positioning.ts`, `components/patient/patient-dashboard-shell.tsx` |
+> **GOLDEN REFERENCE = APPROVED CURRENT CALENDAR AND INPUT SELECT.**
+> **TOP NAVIGATION: MUST CONFORM TO GOLDEN REFERENCE.**
 
-Perilaku historis yang menjadi standar:
+| Komponen | Status | Sumber |
+| --- | --- | --- |
+| Calendar / DatePicker (`components/ui/date-picker.tsx` + `components/ui/popover.tsx`) | **100% APPROVED** | state lokal workspace (commit `91efac8` + perbaikan positioning 2026-12-01) |
+| Input Select (`components/ui/app-select.tsx` + `components/ui/select.tsx`) | **APPROVED** | state lokal workspace (commit `91efac8`) |
+| Top Navigation Dropdown (`components/ui/topbar-account-menu.tsx`) | **HARUS MENGIKUTI GOLDEN REFERENCE** | sebelumnya Radix (`6c6f2a8`) — kini Base UI dengan mekanisme yang sama |
 
-- Root `DropdownMenu` dengan `modal={false}` (scroll halaman tidak dikunci).
-- Trigger native (satu elemen `<button>`), bukan nested button.
-- `align="end"`, `sideOffset={8}`, layer `z-[60]` di atas topbar (`z-[55]`).
-- `updatePositionStrategy="always"` (posisi diperbarui tiap frame scroll).
-- Collision padding responsif dari `overlay-positioning.ts`
-  (topbar 76px, bottom-nav mobile 80px / desktop 16px, tepi 12px).
-- Animasi **opacity-only** (`fade-in-0`/`fade-out-0`, `duration-100`); tidak ada
-  slide/scale pada layer positioning.
-- Panel di-portal ke `document.body`; posisi dihitung engine floating.
+Snapshot historis commit `6c6f2a8` (dropdown akun versi Radix) **bukan** lagi acuan
+posisi; ia hanya catatan perilaku lama (opacity-only, `modal={false}`,
+`align="end"`, `sideOffset={8}`, layer `z-[60]`).
 
-Bukti baseline (terukur, Chromium, trigger sticky):
+### Perilaku yang disetujui (harus dipertahankan)
 
-| Scroll | Side | Gap | Δright | Visible |
-| --- | --- | --- | --- | --- |
-| 30 | bottom | 8.00 | 0 | ya |
-| 90 | bottom | 8.00 | 0 | ya |
-| 210 | bottom | 8.00 | 0 | ya |
-| 410 | bottom | 8.00 | 0 | ya |
-| 310 (balik) | bottom | 8.00 | 0 | ya |
-
-Karena trigger sticky, panel tidak bergerak relatif trigger sama sekali.
-
----
+- Panel melekat pada trigger, tidak pernah berpindah sisi saat scroll.
+- Jarak trigger→panel konstan; alignment horizontal konstan.
+- Panel tidak pernah menyusut jadi sliver atau melompat saat scroll.
+- Bila ruang tidak cukup, panel disembunyikan (bukan digeser independen).
+- Nilai terpilih, form submission, fokus, dan keyboard tetap utuh.
 
 ## 2. Fondasi resmi
 
@@ -59,7 +47,7 @@ Karena trigger sticky, panel tidak bergerak relatif trigger sama sekali.
 | Pemilihan nilai pada form | `components/ui/app-select.tsx` (di atas `components/ui/select.tsx`) |
 | Panel interaktif (kalender, konten bebas) | `components/ui/popover.tsx` |
 | Pemilih tanggal | `components/ui/date-picker.tsx` |
-| Kebijakan positioning bersama | `components/ui/overlay-positioning.ts` |
+| Kebijakan positioning bersama | `components/ui/overlay-positioning.tsx` |
 
 Aturan pemilihan:
 
@@ -67,6 +55,10 @@ Aturan pemilihan:
 - Select **bukan** untuk menu aksi.
 - Popover untuk konten interaktif, bukan daftar aksi.
 - Jangan memaksa seluruh overlay menjadi DropdownMenu.
+
+Semua primitive (Menu, Popover, Select) memakai **mekanisme positioning yang
+sama** dari `components/ui/overlay-positioning.tsx` — bukan implementasi
+positioning terpisah per komponen.
 
 ## 4. Kontrak: Strict Anchor Attachment
 
@@ -102,21 +94,48 @@ Implementasi saat ini:
 | Select | idem DropdownMenu, `alignItemWithTrigger={false}` |
 | Popover/DatePicker | sisi dikunci, panel disembunyikan tepat saat engine mulai memotong tinggi panel (`useOverlayClamped`) |
 
-## 6. Kebijakan collision
+## 6. Mekanisme positioning kanonik (satu implementasi)
 
-`OVERLAY_COLLISION_AVOIDANCE` (di `overlay-positioning.ts`):
+Semua overlay global memakai **satu** mekanisme di
+`components/ui/overlay-positioning.tsx` (file kanonik):
+
+| API | Fungsi |
+| --- | --- |
+| `OverlayAnchorProvider` | konteks anchor + layer overlay (dipakai bersama oleh menu, popover, select) |
+| `useOverlayTriggerRef()` | ref callback trigger → melaporkan elemen anchor |
+| `useOverlayPositioning()` | **satu-satunya** sumber konfigurasi Positioner: sisi, strategi posisi, collision padding, z-index |
+| `useOverlayClamped()` | deteksi panel yang terpotong engine (untuk menyembunyikan, bukan mengecilkan) |
+| `resolvePreferredSide()` | memilih sisi sekali dari geometri anchor |
+
+Konfigurasi yang dipakai Positioner Base UI:
 
 ```ts
-{ side: 'none', align: 'shift', fallbackAxisSide: 'none' }
+{
+  side,                    // dipilih sekali; tidak pernah flip saat scroll
+  positionMethod,          // 'absolute' atau 'fixed' (lihat di bawah)
+  collisionPadding,        // responsif + reservasi sisi terkunci
+  collisionAvoidance: { side: 'none', align: 'shift', fallbackAxisSide: 'none' },
+}
 ```
 
-- `side: 'none'` → panel tidak pernah flip saat scroll (sisi dipilih sekali
-  lewat `resolvePreferredSide()` dari geometri anchor).
-- `align: 'shift'` → hanya koreksi sumbu alignment; sekaligus mengaktifkan
-  `size()` Base UI sehingga `--available-height` tersedia.
-- `fallbackAxisSide: 'none'` → tidak ada fallback ke sisi lain.
+### `positionMethod`: mengikuti konteks anchor
 
-Jangan mengubah konfigurasi ini tanpa regression test browser.
+| Konteks anchor | Strategi | Alasan |
+| --- | --- | --- |
+| Anchor di aliran dokumen (form, tabel, kalender) | `absolute` (default Base UI) | koordinat dokumen anchor tidak berubah saat scroll → panel tidak perlu dihitung ulang → nol drift |
+| Anchor di dalam ancestor `sticky`/`fixed` (header topbar, sidebar) | `fixed` | koordinat viewport anchor tetap → panel tidak perlu dihitung ulang → nol drift |
+
+Deteksi dilakukan sekali saat panel dibuka dari geometri anchor asli
+(`isAnchorInStickyContext`), bukan dari koordinat layar hardcode.
+
+### Kebijakan collision
+
+`OVERLAY_COLLISION_AVOIDANCE` = `{ side: 'none', align: 'shift', fallbackAxisSide: 'none' }`
+
+- `side: 'none'` → panel tidak pernah berpindah sisi saat scroll.
+- `align: 'shift'` → koreksi hanya pada sumbu alignment; sekaligus mengaktifkan
+  middleware `size()` Base UI (`--available-height`).
+- `fallbackAxisSide: 'none'` → tidak ada fallback ke sisi lain.
 
 ## 7. Kebijakan animasi
 
@@ -180,24 +199,42 @@ pnpm test:e2e:overlays
 - Manual scroll correction, `setInterval`, timeout, rAF loop positioning.
 - Menggeser panel secara independen agar tetap terlihat.
 - Menambahkan workaround positioning lokal di halaman.
+- Menyalin mekanisme positioning ke komponen lain (harus pakai
+  `useOverlayPositioning()` dari `components/ui/overlay-positioning.tsx`).
 - Mengubah perilaku positioning yang sudah lulus Golden Reference tanpa
   regression test dan alasan teknis tertulis.
 
 ## 13. Bukti verifikasi (2026-12-01, Chromium)
 
-Top Navigation (Golden Reference): gap 8.00, Δright 0, side konstan, visible
-sepanjang scroll (tabel §1).
+### Golden Reference — Calendar (approved, tidak berubah)
 
-Tanggal Lahir (USER → Akun → Data Saya), 1440×800, 20px/step:
+1440×800, 20px/step, popover terbuka:
 
 | Scroll | Side | Visible | Tinggi | Gap | dx |
 | --- | --- | --- | --- | --- | --- |
-| 20 | top | ya | 364 | 7.95 | 0 |
-| 80 | top | ya | 364 | 7.95 | 0 |
-| 120 | top | ya | 364 | 7.95 | 0 |
-| 140 | top | tidak | 354 | 8 | 0 |
-| 200 | top | tidak | 294 | 8 | 0 |
-| 320 | top | tidak | 174 | 8 | 0 |
+| 0 | top | ya | 364 | 7.95 | 0 |
+| 100 | top | ya | 364 | 7.95 | 0 |
+| 220 | top | ya | 364 | 7.95 | 0 |
 
-Panel tidak pernah berpindah sisi, jarak relatif konstan, dan disembunyikan
-tepat ketika ruang di sisi penempatan tidak lagi cukup untuk panel utuh.
+### Golden Reference — Input Select (approved, tidak berubah)
+
+| Viewport | Strategi | Side | Gap | Lebar panel = trigger | dx |
+| --- | --- | --- | --- | --- | --- |
+| 1440×900 | absolute | top | 6.47 | 465 = 465 | 0 |
+| 768×1024 | absolute | top | 7.83 | 280 = 280 | 0 |
+| 390×844 | absolute | top | 8 | 328 = 328 | 0 |
+
+### Top Navigation — regresi yang diperbaiki
+
+Penyebab: trigger topbar berada di header `sticky`. Dengan `positionMethod: 'absolute'`
+koordinat dokumen anchor berubah tiap scroll → panel wajib dihitung ulang →
+latensi engine terlihat sebagai panel meleset.
+
+Pengukuran *frame yang sama* dengan scroll 300px (sebelum perbaikan):
+
+| | sebelum | sesudah |
+| --- | --- | --- |
+| Strategi posisi | absolute | fixed |
+| Gap pada frame yang sama dengan scroll | **−292px** (panel meleset 292px) | **8px** (tidak bergerak) |
+| Gap setelah engine repositioning | 8 | 8 |
+

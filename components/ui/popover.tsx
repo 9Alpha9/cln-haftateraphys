@@ -6,14 +6,11 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import { cn } from '@/lib/utils';
 import {
   OVERLAY_COLLISION_AVOIDANCE,
-  normalizeCollisionPadding,
-  resolvePreferredSide,
-  useOverlayAnchor,
+  OverlayAnchorProvider,
+  useOverlayAnchorState,
   useOverlayClamped,
+  useOverlayPositioning,
   useOverlayTriggerRef,
-  useResponsiveCollisionPadding,
-  type CollisionPadding,
-  type OverlayAnchorControls,
   type OverlaySide,
 } from '@/components/ui/overlay-positioning';
 
@@ -27,28 +24,16 @@ import {
  * anchor tidak lagi terlihat (`data-anchor-hidden`).
  */
 
-const OverlayControlsContext = React.createContext<OverlayAnchorControls | null>(null);
-const OverlayStateContext = React.createContext<{ anchor: HTMLElement | null; insideOverlay: boolean }>({
-  anchor: null,
-  insideOverlay: false,
-});
-
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  const { anchor, insideOverlay, controls } = useOverlayAnchor();
-  const state = React.useMemo(() => ({ anchor, insideOverlay }), [anchor, insideOverlay]);
-
   return (
-    <OverlayControlsContext.Provider value={controls}>
-      <OverlayStateContext.Provider value={state}>
-        <PopoverPrimitive.Root data-slot="popover" {...props} />
-      </OverlayStateContext.Provider>
-    </OverlayControlsContext.Provider>
+    <OverlayAnchorProvider>
+      <PopoverPrimitive.Root data-slot="popover" {...props} />
+    </OverlayAnchorProvider>
   );
 }
 
 function PopoverTrigger({ ref, ...props }: PopoverPrimitive.Trigger.Props) {
-  const controls = React.useContext(OverlayControlsContext);
-  const handleRef = useOverlayTriggerRef(controls, ref);
+  const handleRef = useOverlayTriggerRef(ref);
 
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" ref={handleRef} {...props} />;
 }
@@ -74,18 +59,17 @@ function PopoverContent({
   container,
   ...props
 }: PopoverContentProps) {
-  const responsivePadding = useResponsiveCollisionPadding(12);
-  const { anchor, insideOverlay } = React.useContext(OverlayStateContext);
-  const padding: CollisionPadding = normalizeCollisionPadding(collisionPadding, responsivePadding);
+  const { anchor } = useOverlayAnchorState();
+  const positioning = useOverlayPositioning({
+    layer: 'popover',
+    collisionPadding,
+    requestedSide: side ?? null,
+    sideOffset: typeof sideOffset === 'number' ? sideOffset : 0,
+    defaultTopPadding: 12,
+  });
   const [popupElement, setPopupElement] = React.useState<HTMLDivElement | null>(null);
-
-  // Sisi dipilih sekali (saat anchor sudah terbaca) lalu dipakai tetap.
-  const [preferredSide, setPreferredSide] = React.useState<OverlaySide | null>(null);
-  if (!side && !preferredSide && anchor) {
-    const offset = typeof sideOffset === 'number' ? sideOffset : 0;
-    setPreferredSide(resolvePreferredSide(anchor, padding, offset));
-  }
-  const resolvedSide = side ?? preferredSide ?? 'bottom';
+  const resolvedSide = positioning.side;
+  const padding = positioning.collisionPadding;
 
   /**
    * Panel hanya tampil selama tidak dipotong oleh `size()` Base UI. Sinyal
@@ -122,13 +106,14 @@ function PopoverContent({
         align={align}
         alignOffset={alignOffset}
         sideOffset={sideOffset}
+        positionMethod={positioning.positionMethod}
         collisionPadding={padding}
         collisionAvoidance={OVERLAY_COLLISION_AVOIDANCE}
         className={cn(
           'isolate z-[70] outline-none data-[anchor-hidden]:invisible',
-          insideOverlay && 'z-[90]',
           !hasRoom && 'invisible pointer-events-none',
         )}
+        style={{ zIndex: positioning.zIndex }}
       >
         <PopoverPrimitive.Popup
           ref={setPopupElement}
