@@ -104,6 +104,7 @@ export function AppSelect({
             className="isolate z-[70] outline-none"
             align={align === 'right' ? 'end' : 'start'}
             side="bottom"
+            alignItemWithTrigger={false}
             sideOffset={6}
             collisionPadding={collisionPadding}
           >
