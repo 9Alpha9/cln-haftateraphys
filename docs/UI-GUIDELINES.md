@@ -216,6 +216,10 @@ Satu pintu untuk semua panel mengambang. Jangan membuat popup/menu sendiri.
   di atas primitif `DropdownMenu` global (bukan library lain).
 - Kalender/tanggal memakai `components/ui/date-picker.tsx` (Radix `Popover`
   global), bukan panel kalender buatan sendiri.
+- Panel wajib terlihat menempel ke kontrolnya: lebar kartu mengikuti lebar
+  trigger (`w-[var(--radix-popover-trigger-width)]`, minimal selebar konten)
+  dan `updatePositionStrategy="always"` dipertahankan. Isi kalender tetap
+  dipusatkan dengan batas lebar agar grid tidak melar di kolom lebar.
 - Konten panel selalu di-portal dengan wrapper `position: fixed` yang dilacak
   engine floating Radix. Jangan menambahkan `transform`/`scale`/`translate`
   pada konten panel: itu memutus perhitungan posisi dan membuat panel

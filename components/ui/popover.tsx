@@ -75,6 +75,7 @@ const PopoverContent = React.forwardRef<
         ref={ref}
         align={align}
         sideOffset={sideOffset}
+        updatePositionStrategy="always"
         collisionPadding={collisionPadding ?? responsivePadding}
         style={layer?.insideOverlay ? { ...style, zIndex: OVERLAY_Z_INDEX.insideOverlay } : style}
         className={cn(
