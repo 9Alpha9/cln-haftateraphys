@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  OVERLAY_COLLISION_AVOIDANCE,
   isOverlaySide,
   normalizeCollisionPadding,
   resolvePreferredSide,
@@ -121,5 +122,16 @@ describe('isOverlaySide', () => {
     expect(isOverlaySide('center')).toBe(false);
     expect(isOverlaySide(null)).toBe(false);
     expect(isOverlaySide(undefined)).toBe(false);
+  });
+});
+
+describe('OVERLAY_COLLISION_AVOIDANCE', () => {
+  it('mengunci sisi penempatan agar panel tidak flip saat scroll', () => {
+    expect(OVERLAY_COLLISION_AVOIDANCE.side).toBe('none');
+    expect(OVERLAY_COLLISION_AVOIDANCE.fallbackAxisSide).toBe('none');
+  });
+
+  it('menjaga koreksi hanya pada sumbu alignment (size clamp tetap aktif)', () => {
+    expect(OVERLAY_COLLISION_AVOIDANCE.align).toBe('shift');
   });
 });

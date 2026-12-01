@@ -3,9 +3,11 @@
 import * as React from 'react';
 
 /**
- * Kebijakan positioning terpusat untuk overlay mengambang (DropdownMenu, Popover, AppSelect).
- * Tidak menggantikan floating engine Radix UI / Base UI — hanya menyatukan
- * safe-area viewport, z-index layer, dan responsivitas mobile vs desktop.
+ * Kebijakan positioning terpusat untuk overlay mengambang (Menu, Popover, Select)
+ * yang dibangun di atas shadcn/ui Base UI.
+ *
+ * Engine floating Base UI tetap yang menghitung posisi; modul ini hanya
+ * menyatukan safe-area viewport, layer z-index, dan kebijakan collision.
  */
 
 /** Tinggi topbar aplikasi (68px) + jarak aman 8px. */
@@ -26,30 +28,40 @@ export const OVERLAY_Z_INDEX = {
   /**
    * Layer konten dropdown/popover yang dibuka DARI DALAM overlay
    * (drawer z-60+, dialog z-80). Tanpa ini panel mengambang akan tertimbun
-   * di belakang panel overlay dan terbaca sebagai "dropdown tidak menempel".
+   * di belakang panel overlay.
    */
   insideOverlay: 90,
 } as const;
 
 /**
- * Penanda elemen panel overlay (drawer, dialog, modal, sheet). Dipakai
- * `resolveOverlayAwareZIndex` sebagai acuan: trigger yang berada di dalam
- * surface ini akan memunculkan kontennya di layer `insideOverlay`.
+ * Penanda elemen panel overlay (drawer, dialog, modal, sheet). Trigger yang
+ * berada di dalam surface ini memunculkan kontennya di layer `insideOverlay`.
  */
 export const OVERLAY_SURFACE_ATTRIBUTE = 'data-overlay-surface';
 
 export const overlaySurfaceProps = { [OVERLAY_SURFACE_ATTRIBUTE]: '' } as const;
 
 /**
- * Menentukan apakah konten mengambang perlu dinaikkan ke layer overlay.
- * Dipanggil saat trigger dibuka (event handler) sehingga selalu sinkron
- * dengan DOM yang benar-benar dirender.
+ * Kebijakan collision resmi Base UI untuk seluruh overlay aplikasi.
+ *
+ * - `side: 'none'` — sisi penempatan TIDAK boleh berubah saat scroll. Sisi
+ *   dipilih sekali ketika panel dibuka lewat `resolvePreferredSide()`.
+ * - `align: 'shift'` — hanya koreksi pada sumbu alignment (horizontal untuk
+ *   panel atas/bawah) agar panel tidak keluar tepi; sekaligus mengaktifkan
+ *   middleware `size()` Base UI sehingga `--available-height/width` tersedia
+ *   untuk membatasi tinggi panel (internal scroll) alih-alih meluber.
+ * - `fallbackAxisSide: 'none'` — jangan pernah fallback ke sisi lain.
  */
+export const OVERLAY_COLLISION_AVOIDANCE = {
+  side: 'none',
+  align: 'shift',
+  fallbackAxisSide: 'none',
+} as const;
+
 export function isTriggerInsideOverlay(trigger: Element | null): boolean {
   if (!trigger) return false;
   return trigger.closest(`[${OVERLAY_SURFACE_ATTRIBUTE}]`) !== null;
 }
-
 
 export type CollisionPadding = {
   top: number;
@@ -82,10 +94,10 @@ export function normalizeCollisionPadding(
 }
 
 /**
- * Sisi penempatan awal dipilih dari geometri anchor yang sebenarnya, sekali
- * saat panel dibuka. Sisi dengan ruang lebih besar menang (seri → bawah),
- * sama seperti keputusan `flip` engine — tetapi hasilnya dipakai sebagai
- * preferensi tetap supaya panel tidak berpindah sisi saat scroll.
+ * Memilih sisi penempatan awal dari geometri anchor yang sebenarnya.
+ *
+ * Dipakai sekali saat panel dibuka, karena `collisionAvoidance.side` diset
+ * `'none'` (anti-flip). Sisi dengan ruang lebih besar menang; seri → bawah.
  */
 export function resolvePreferredSide(
   anchor: HTMLElement | null,
@@ -102,8 +114,55 @@ export function resolvePreferredSide(
 }
 
 /**
- * Tinggi render panel mengambang (dari DOM, bukan dihitung sendiri).
- * Dipakai untuk menentukan kapan panel tidak lagi muat utuh di sisinya.
+ * State bersama untuk satu root overlay (Menu/Popover):
+ * elemen anchor + apakah trigger berada di dalam surface overlay.
+ */
+export type OverlayAnchorControls = {
+  setAnchor: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
+  setInsideOverlay: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+export function useOverlayAnchor() {
+  const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
+  const [insideOverlay, setInsideOverlay] = React.useState(false);
+  const controls = React.useMemo<OverlayAnchorControls>(
+    () => ({ setAnchor, setInsideOverlay }),
+    [],
+  );
+
+  return { anchor, insideOverlay, controls };
+}
+
+function setRefValue<T>(ref: React.Ref<T> | undefined, value: T | null) {
+  if (typeof ref === 'function') ref(value);
+  else if (ref) (ref as React.RefObject<T | null>).current = value;
+}
+
+/**
+ * Ref callback trigger: melaporkan elemen anchor + layer overlay ke root,
+ * lalu meneruskan ref milik consumer. Identitasnya stabil agar tidak terjadi
+ * detach/attach ref berulang.
+ */
+export function useOverlayTriggerRef(
+  controls: OverlayAnchorControls | null,
+  ref: React.Ref<HTMLButtonElement> | undefined,
+) {
+  return React.useCallback(
+    (node: HTMLButtonElement | null) => {
+      if (node && controls) {
+        controls.setAnchor((current) => (current === node ? current : node));
+        controls.setInsideOverlay(isTriggerInsideOverlay(node));
+      }
+      setRefValue(ref, node);
+    },
+    [controls, ref],
+  );
+}
+
+/**
+ * Tinggi alami panel mengambang (dari DOM, bukan dihitung sendiri).
+ * `scrollHeight` dipakai supaya nilai tetap "tinggi penuh" walaupun engine
+ * sedang membatasi tinggi panel lewat `--available-height`.
  */
 export function usePanelHeight(content: HTMLElement | null): number {
   const [height, setHeight] = React.useState(0);
@@ -112,7 +171,8 @@ export function usePanelHeight(content: HTMLElement | null): number {
     if (!content) return;
 
     const read = () => {
-      const next = Math.round(content.getBoundingClientRect().height);
+      const natural = Math.max(content.getBoundingClientRect().height, content.scrollHeight);
+      const next = Math.round(natural);
       setHeight((current) => (current === next ? current : next));
     };
 
@@ -130,22 +190,20 @@ export function usePanelHeight(content: HTMLElement | null): number {
 /**
  * Menentukan apakah panel masih punya ruang utuh di sisi penempatannya.
  *
- * Selama panel muat penuh, engine tidak perlu menggeser (shift), mengecilkan
- * (size), atau memindahkan sisi (flip) — jadi posisi relatif terhadap trigger
- * tetap konstan selama scroll. Begitu ruang menyusut melewati tinggi panel,
- * panel disembunyikan supaya tidak mengecil, tidak melompat sisi, dan tidak
- * tertinggal sendirian di layar.
+ * Selama muat penuh, engine tidak perlu mengecilkan panel (size clamp) atau
+ * memindahkan sisi (flip). Begitu ruang menyusut melewati tinggi panel, panel
+ * disembunyikan supaya tidak mengecil jadi sliver dan tidak tertinggal.
  *
  * Memakai IntersectionObserver dengan `rootMargin` (bukan scroll listener)
  * dan geometri anchor/panel aktual — tanpa koordinat layar hardcode.
  */
-export function usePanelClearance(options: {
+export function useOverlayRoom(options: {
   anchor: HTMLElement | null;
   side: OverlaySide | null;
   panelHeight: number;
   sideOffset: number;
   padding: CollisionPadding;
-  /** Panel lebih tinggi dari ruang yang ada sejak dibuka → biarkan engine membatasi ukuran. */
+  /** Panel memang lebih tinggi dari ruang yang ada sejak dibuka → biarkan engine membatasi ukuran. */
   enabled: boolean;
 }): boolean {
   const { anchor, side, panelHeight, sideOffset, padding, enabled } = options;
@@ -165,8 +223,8 @@ export function usePanelClearance(options: {
     // IntersectionObserver berhenti beririsan ketika SISI TERJAUH trigger
     // melewati batas (bukan saat titik terdekatnya). Satu tinggi trigger
     // ditambahkan sebagai jarak aman agar panel sudah tersembunyi sebelum
-    // engine sempat mengecilkan/memindahkan sisi (callback observer datang
-    // satu frame setelah scroll).
+    // engine sempat mengecilkan panel (callback observer datang satu frame
+    // setelah scroll).
     const margin = Math.round(required + edgePadding + rect.height * 2);
     const rootMargin =
       side === 'top'
@@ -185,8 +243,6 @@ export function usePanelClearance(options: {
     return () => observer.disconnect();
   }, [anchor, side, panelHeight, sideOffset, padding.top, padding.bottom, enabled]);
 
-  // Saat `enabled` false (panel memang lebih tinggi dari ruang yang ada sejak
-  // dibuka) panel tetap tampil dan ukurannya dibatasi engine.
   return enabled ? hasRoom : true;
 }
 
@@ -220,8 +276,7 @@ function getServerSnapshot() {
 
 /**
  * Mengembalikan collisionPadding yang menyesuaikan viewport mobile vs desktop
- * secara sinkron saat mount (tanpa state flip pasca-render) sehingga desktop
- * tidak terkena padding bottom-nav mobile 80px.
+ * secara sinkron saat mount (tanpa state flip pasca-render).
  */
 export function useResponsiveCollisionPadding(top: number = TOPBAR_SAFE_AREA_PX): CollisionPadding {
   const isMobile = React.useSyncExternalStore(

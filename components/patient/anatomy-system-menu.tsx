@@ -51,7 +51,7 @@ export function AnatomySystemMenu({
         <DropdownMenuTrigger
           aria-label={`Sistem anatomi: ${systemEntry?.label ?? ''}`}
           title={`Sistem anatomi: ${systemEntry?.label ?? ''}`}
-          className="tap-target inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 data-[state=open]:bg-accent"
+          className="tap-target inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 data-popup-open:bg-accent"
         >
           <Layers aria-hidden="true" className="h-4 w-4" />
         </DropdownMenuTrigger>
@@ -71,7 +71,7 @@ export function AnatomySystemMenu({
               <DropdownMenuRadioItem
                 key={item.key}
                 value={item.key}
-                className="flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-xl py-2 pl-3 pr-8 text-xs font-semibold text-foreground transition-colors focus:bg-accent data-[state=checked]:bg-accent [&_[data-slot=dropdown-menu-radio-item-indicator]_svg]:size-3.5 [&_[data-slot=dropdown-menu-radio-item-indicator]_svg]:text-[var(--hafta-300)]"
+                className="flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-xl py-2 pl-3 pr-8 text-xs font-semibold text-foreground transition-colors focus:bg-accent data-checked:bg-accent [&_[data-slot=dropdown-menu-radio-item-indicator]_svg]:size-3.5 [&_[data-slot=dropdown-menu-radio-item-indicator]_svg]:text-[var(--hafta-300)]"
               >
                 <NextImage
                   src={SYSTEM_THUMBNAIL[item.key]}

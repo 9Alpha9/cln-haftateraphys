@@ -95,7 +95,11 @@ Canonical visual direction is defined by `docs/DESIGN-SYSTEM.md` and `docs/DESIG
 - Validation schema berada di `lib/validators` atau dekat domain jika benar-benar feature-specific.
 - Jangan membuat `page.tsx` atau component raksasa yang memuat seluruh logic feature.
 - Jangan membuat duplicate component jika komponen yang sesuai sudah ada.
-- Semua dropdown menu wajib menggunakan komponen global shadcn/ui di `components/ui/dropdown-menu.tsx` (`DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuRadioGroup`, `DropdownMenuSubContent`, dll.). Dilarang membuat custom dropdown atau mengimpor `@radix-ui/react-dropdown-menu` secara langsung di komponen fitur/halaman.
+- Semua dropdown menu wajib menggunakan komponen global shadcn/ui varian **Base UI** di `components/ui/dropdown-menu.tsx` (`DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuRadioGroup`, `DropdownMenuSubContent`, dll.). Dilarang membuat custom dropdown, dilarang mengimpor `@base-ui/react/menu`/`@radix-ui/react-dropdown-menu` secara langsung di komponen fitur/halaman, dan dilarang menyimpan implementasi dropdown duplikat.
+- Semua pemilihan nilai pada form wajib memakai `components/ui/app-select.tsx` (dibangun di atas `components/ui/select.tsx`, shadcn/ui Base UI `Select`) atau `components/ui/select.tsx` primitifnya. Jangan memakai `<select>` native atau menu aksi untuk pemilihan nilai form.
+- Semua panel mengambang (popover/kalender) wajib memakai `components/ui/popover.tsx` (shadcn/ui Base UI `Popover`). `components/ui/date-picker.tsx` tetap menjadi satu-satunya implementasi date picker global.
+- Kebijakan positioning overlay terpusat di `components/ui/overlay-positioning.ts` (sisi dipilih sekali via `resolvePreferredSide`, `collisionAvoidance` dari `OVERLAY_COLLISION_AVOIDANCE`, layer z-index, collision padding responsif). Dilarang menulis koordinat layar hardcode atau membuat positioning engine sendiri.
+
 - Jika baris kode dilakukan perubahan jangan merubah baris kode yang sudah dibenarkan.
 
 ## 6. Coding rules

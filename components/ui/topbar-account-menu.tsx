@@ -9,6 +9,7 @@
 
 import * as React from 'react';
 import { Compass, LogOut, UserRound } from 'lucide-react';
+import { OVERLAY_Z_INDEX } from '@/components/ui/overlay-positioning';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,7 +42,7 @@ export function TopbarAccountMenu({
     <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
         aria-label="Menu akun"
-        className="hidden cursor-pointer items-center gap-2.5 rounded-xl p-1.5 transition-colors hover:bg-[var(--hafta-50)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hafta-org-200)] md:flex data-[state=open]:bg-[var(--hafta-50)]"
+        className="hidden cursor-pointer items-center gap-2.5 rounded-xl p-1.5 transition-colors hover:bg-[var(--hafta-50)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hafta-org-200)] md:flex data-popup-open:bg-[var(--hafta-50)]"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--hafta-org-50)] text-sm font-bold text-[var(--hafta-org-900)]">
           {avatarUrl ? (
@@ -60,7 +61,8 @@ export function TopbarAccountMenu({
       <DropdownMenuContent
         align="end"
         sideOffset={8}
-        className="z-[60] w-56 p-1.5 shadow-[0_12px_32px_rgba(24,23,0,0.14)]"
+        zIndex={OVERLAY_Z_INDEX.topbarDropdown}
+        className="w-56 p-1.5 shadow-[0_12px_32px_rgba(24,23,0,0.14)]"
       >
         <div className="px-3 py-2">
           <p className="truncate text-sm font-semibold text-[#111827]">{userName || 'Pasien'}</p>
@@ -73,7 +75,7 @@ export function TopbarAccountMenu({
 
         {onStartTour ? (
           <DropdownMenuItem
-            onSelect={onStartTour}
+            onClick={onStartTour}
             className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl px-3 text-xs font-medium text-muted-foreground"
           >
             <Compass className="h-3.5 w-3.5 shrink-0" />
@@ -82,7 +84,7 @@ export function TopbarAccountMenu({
         ) : null}
 
         <DropdownMenuItem
-          onSelect={onProfile}
+          onClick={onProfile}
           className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl px-3 text-xs font-medium text-muted-foreground"
         >
           <UserRound className="h-3.5 w-3.5 shrink-0" />
@@ -93,7 +95,7 @@ export function TopbarAccountMenu({
 
         <DropdownMenuItem
           variant="destructive"
-          onSelect={onLogout}
+          onClick={onLogout}
           className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl px-3 text-xs font-medium text-red-600 focus:bg-red-50 focus:text-red-600"
         >
           <LogOut className="h-3.5 w-3.5 shrink-0" />

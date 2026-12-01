@@ -6,7 +6,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select } from '@/components/ui/select';
+import { AppSelect } from '@/components/ui/app-select';
 import { DatePicker } from '@/components/ui/date-picker';
 import { createInternalCalendarEvent } from '@/server/actions/internal-calendar-events';
 
@@ -53,12 +53,18 @@ export function InternalCalendarEventForm() {
         </div>
         <div className="space-y-2">
           <Label htmlFor="eventType">Tipe</Label>
-          <Select id="eventType" name="eventType" defaultValue="INTERNAL_EVENT" disabled={pending}>
-            <option value="CLINIC_CLOSURE">Libur Klinik</option>
-            <option value="TRAINING">Pelatihan</option>
-            <option value="INTERNAL_EVENT">Kegiatan Internal</option>
-            <option value="IMPORTANT_NOTICE">Pengumuman Penting</option>
-          </Select>
+          <AppSelect
+            id="eventType"
+            name="eventType"
+            defaultValue="INTERNAL_EVENT"
+            disabled={pending}
+            options={[
+              { value: 'CLINIC_CLOSURE', label: 'Libur Klinik' },
+              { value: 'TRAINING', label: 'Pelatihan' },
+              { value: 'INTERNAL_EVENT', label: 'Kegiatan Internal' },
+              { value: 'IMPORTANT_NOTICE', label: 'Pengumuman Penting' },
+            ]}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="scheduledDate">Tanggal</Label>
@@ -74,27 +80,33 @@ export function InternalCalendarEventForm() {
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2">
             <Label htmlFor="startTime">Mulai</Label>
-            <Select id="startTime" name="startTime" disabled={pending}>
-              <option value="">Pilih jam</option>
-              {Array.from({ length: 24 }).map((_, h) => 
-                [0, 30].map(m => {
+            <AppSelect
+              id="startTime"
+              name="startTime"
+              disabled={pending}
+              placeholder="Pilih jam"
+              options={Array.from({ length: 24 }).flatMap((_, h) =>
+                [0, 30].map((m) => {
                   const value = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-                  return <option key={`start-${value}`} value={value}>{value}</option>;
-                })
+                  return { value, label: value };
+                }),
               )}
-            </Select>
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="endTime">Selesai</Label>
-            <Select id="endTime" name="endTime" disabled={pending}>
-              <option value="">Pilih jam</option>
-              {Array.from({ length: 24 }).map((_, h) => 
-                [0, 30].map(m => {
+            <AppSelect
+              id="endTime"
+              name="endTime"
+              disabled={pending}
+              placeholder="Pilih jam"
+              options={Array.from({ length: 24 }).flatMap((_, h) =>
+                [0, 30].map((m) => {
                   const value = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-                  return <option key={`end-${value}`} value={value}>{value}</option>;
-                })
+                  return { value, label: value };
+                }),
               )}
-            </Select>
+            />
           </div>
         </div>
       </div>

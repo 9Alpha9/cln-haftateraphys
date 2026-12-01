@@ -6,7 +6,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select } from '@/components/ui/select';
+import { AppSelect } from '@/components/ui/app-select';
 import { useToast } from '@/components/ui/toast';
 import { createUser } from '@/server/actions/create-user';
 
@@ -136,13 +136,14 @@ export function CreateUserForm({ canCreateStaffAccounts }: { canCreateStaffAccou
         {canCreateStaffAccounts ? (
           <div className="space-y-2">
             <Label htmlFor="role">Role</Label>
-            <Select id="role" name="role" required defaultValue="USER" disabled={pending}>
-              {STAFF_ROLES.map((role) => (
-                <option key={role.value} value={role.value}>
-                  {role.label}
-                </option>
-              ))}
-            </Select>
+            <AppSelect
+              id="role"
+              name="role"
+              required
+              defaultValue="USER"
+              disabled={pending}
+              options={STAFF_ROLES}
+            />
           </div>
         ) : (
           <input type="hidden" name="role" value="USER" />

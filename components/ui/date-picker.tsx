@@ -158,34 +158,36 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
           }
         }}
       >
-        <PopoverTrigger asChild>
-          <button
-            type="button"
-            disabled={disabled}
-            className={cn(
-              'flex h-11 w-full items-center gap-2 rounded-xl border border-stone-200/90 bg-background px-3 py-2 text-left text-sm transition-colors outline-none cursor-pointer',
-              'hover:border-stone-300 focus:border-[#181700] focus:outline-none focus:ring-4 focus:ring-[var(--hafta-org-200)]/35',
-              'disabled:cursor-not-allowed disabled:opacity-50',
-              !value && 'text-muted-foreground',
-              className,
-            )}
-          >
-            {/* Nilai form tetap terkirim seperti input tersembunyi sebelumnya. */}
-            <input
-              ref={ref}
-              type="hidden"
-              id={id}
-              name={name}
-              value={value ?? ''}
-              required={required}
-              readOnly
+        <PopoverTrigger
+          render={
+            <button
+              type="button"
+              disabled={disabled}
+              className={cn(
+                'flex h-11 w-full items-center gap-2 rounded-xl border border-stone-200/90 bg-background px-3 py-2 text-left text-sm transition-colors outline-none cursor-pointer',
+                'hover:border-stone-300 focus:border-[#181700] focus:outline-none focus:ring-4 focus:ring-[var(--hafta-org-200)]/35',
+                'disabled:cursor-not-allowed disabled:opacity-50',
+                !value && 'text-muted-foreground',
+                className,
+              )}
             />
-            <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
-            <span className="flex-1 truncate">{value ? formatDisplay(selectedDate) : placeholder}</span>
-          </button>
+          }
+        >
+          {/* Nilai form tetap terkirim seperti input tersembunyi sebelumnya. */}
+          <input
+            ref={ref}
+            type="hidden"
+            id={id}
+            name={name}
+            value={value ?? ''}
+            required={required}
+            readOnly
+          />
+          <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
+          <span className="flex-1 truncate">{value ? formatDisplay(selectedDate) : placeholder}</span>
         </PopoverTrigger>
         <PopoverContent
-          className="w-[var(--radix-popover-trigger-width)] min-w-[17.5rem] max-w-[calc(100vw-1.5rem)] p-0"
+          className="w-(--anchor-width) min-w-[17.5rem] max-w-[calc(100vw-1.5rem)] p-0"
           align="start"
           sideOffset={8}
           collisionPadding={collisionPadding}

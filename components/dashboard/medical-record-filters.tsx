@@ -4,7 +4,7 @@ import { useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Select } from '@/components/ui/select';
+import { AppSelect } from '@/components/ui/app-select';
 import { FilterPendingBar, SmartFilterMenu } from '@/components/ui/smart-filter-menu';
 
 export function MedicalRecordFilters({
@@ -57,16 +57,30 @@ export function MedicalRecordFilters({
           className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 disabled:opacity-50"
         />
       </div>
-      <Select name="status" defaultValue={initialStatus} disabled={pending}>
-        <option value="">Semua Status</option>
-        <option value="DRAFT">Draft</option>
-        <option value="FINALIZED">Final</option>
-      </Select>
-      <Select name="visible" defaultValue={initialVisible} disabled={pending}>
-        <option value="">Semua Akses</option>
-        <option value="true">Pasien</option>
-        <option value="false">Internal</option>
-      </Select>
+      <AppSelect
+        name="status"
+        defaultValue={initialStatus}
+        disabled={pending}
+        aria-label="Status rekam medis"
+        triggerClassName="h-10 rounded-xl text-sm"
+        options={[
+          { value: '', label: 'Semua Status' },
+          { value: 'DRAFT', label: 'Draft' },
+          { value: 'FINALIZED', label: 'Final' },
+        ]}
+      />
+      <AppSelect
+        name="visible"
+        defaultValue={initialVisible}
+        disabled={pending}
+        aria-label="Akses rekam medis"
+        triggerClassName="h-10 rounded-xl text-sm"
+        options={[
+          { value: '', label: 'Semua Akses' },
+          { value: 'true', label: 'Pasien' },
+          { value: 'false', label: 'Internal' },
+        ]}
+      />
       <Button type="submit" disabled={pending} className="min-w-[5rem]">
         {pending ? (
           <svg className="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">

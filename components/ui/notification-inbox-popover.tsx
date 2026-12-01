@@ -102,15 +102,15 @@ function NotificationInboxPopover() {
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button size="icon" variant="outline" className="relative" aria-label="Open notifications">
-          <Bell size={16} strokeWidth={2} aria-hidden="true" />
-          {unreadCount > 0 && (
-            <Badge className="absolute -top-2 left-full min-w-5 -translate-x-1/2 px-1">
-              {unreadCount > 99 ? "99+" : unreadCount}
-            </Badge>
-          )}
-        </Button>
+      <PopoverTrigger
+        render={<Button size="icon" variant="outline" className="relative" aria-label="Open notifications" />}
+      >
+        <Bell size={16} strokeWidth={2} aria-hidden="true" />
+        {unreadCount > 0 && (
+          <Badge className="absolute -top-2 left-full min-w-5 -translate-x-1/2 px-1">
+            {unreadCount > 99 ? "99+" : unreadCount}
+          </Badge>
+        )}
       </PopoverTrigger>
       <PopoverContent className="w-[380px] p-0">
         {/* Header with Tabs + Mark All */}
