@@ -4,6 +4,7 @@ import * as React from 'react';
 import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
+import { getAnchoredPlacement, useResponsiveCollisionPadding } from '@/components/ui/overlay-positioning';
 import { getHoliday, type HolidayType } from '@/lib/holidays-indonesia';
 
 const MONTH_NAMES = [
@@ -73,15 +74,18 @@ type DatePickerProps = {
   maxDate?: string;
 };
 
-/** Jarak aman dari tepi bawah viewport agar tidak menutupi bottom navigation mobile. */
-const BOTTOM_SAFE_GAP = 96;
-
 const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
   (
     { value, onChange, disabled, required, placeholder = 'Pilih tanggal', id, name, className, minDate, disablePast, maxDate },
     ref,
   ) => {
     const [open, setOpen] = React.useState(false);
+    const triggerRef = React.useRef<HTMLButtonElement>(null);
+    const collisionPadding = useResponsiveCollisionPadding();
+    const [placement, setPlacement] = React.useState<ReturnType<typeof getAnchoredPlacement>>({
+      side: 'bottom',
+      align: 'start',
+    });
     const [view, setView] = React.useState<'days' | 'months' | 'years'>('days');
     const selectedDate = parseDate(value);
     const [viewDate, setViewDate] = React.useState<Date>(selectedDate ?? new Date());
@@ -144,6 +148,22 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
         onOpenChange={(next) => {
           setOpen(next);
           if (next) {
+            const trigger = triggerRef.current;
+            if (trigger) {
+              const viewport = window.visualViewport;
+              const left = viewport?.offsetLeft ?? 0;
+              const top = viewport?.offsetTop ?? 0;
+              setPlacement(getAnchoredPlacement(
+                trigger.getBoundingClientRect(),
+                {
+                  top,
+                  left,
+                  right: left + (viewport?.width ?? document.documentElement.clientWidth),
+                  bottom: top + (viewport?.height ?? document.documentElement.clientHeight),
+                },
+                collisionPadding,
+              ));
+            }
             const nextView = selectedDate ?? new Date();
             setViewDate(nextView);
             setYearPageStart(nextView.getFullYear() - 5);
@@ -151,20 +171,20 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
           }
         }}
       >
-        <PopoverTrigger asChild>
-          <div className="relative">
-            <input
-              ref={ref}
-              type="hidden"
-              id={id}
-              name={name}
-              value={value ?? ''}
-              required={required}
-            />
+        <div className="relative">
+          <input
+            ref={ref}
+            type="hidden"
+            name={name}
+            value={value ?? ''}
+            required={required}
+          />
+          <PopoverTrigger asChild>
             <button
+              ref={triggerRef}
+              id={id}
               type="button"
               disabled={disabled}
-              onClick={() => !disabled && setOpen(true)}
               className={cn(
                 'flex h-11 w-full items-center gap-2 rounded-xl border border-stone-200/90 bg-background px-3 py-2 text-left text-sm transition-colors outline-none cursor-pointer',
                 'hover:border-stone-300 focus:border-[#181700] focus:outline-none focus:ring-4 focus:ring-[var(--hafta-org-200)]/35',
@@ -176,14 +196,16 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
               <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
               <span className="flex-1 truncate">{value ? formatDisplay(selectedDate) : placeholder}</span>
             </button>
-          </div>
-        </PopoverTrigger>
+          </PopoverTrigger>
+        </div>
         <PopoverContent
-          className="w-[17.5rem] max-w-[calc(100vw-1.5rem)] p-0"
-          align="start"
+          className="w-[17.5rem] min-w-0 max-w-[var(--radix-popover-content-available-width)] p-0"
+          side={placement.side}
+          align={placement.align}
           sideOffset={8}
-          collisionPadding={{ top: 12, right: 12, bottom: BOTTOM_SAFE_GAP, left: 12 }}
-          sticky="always"
+          collisionPadding={collisionPadding}
+          avoidCollisions={false}
+          hideWhenDetached
         >
           <div className="p-3">
             {/* Header — navigasi bulan/tahun memakai kontrol internal, bukan select bawaan sistem */}
