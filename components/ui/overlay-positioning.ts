@@ -44,6 +44,29 @@ export function getResponsiveCollisionPadding(
   };
 }
 
+type AnchorBounds = Pick<DOMRectReadOnly, 'top' | 'right' | 'bottom' | 'left'>;
+
+/**
+ * Choose the placement once per open using the live anchor and viewport.
+ * Radix still owns the coordinates, tracking, sizing, and focus lifecycle.
+ * Keeping this choice for the open session prevents collision-driven flips.
+ */
+export function getAnchoredPlacement(
+  anchor: AnchorBounds,
+  viewport: AnchorBounds,
+  padding: CollisionPadding,
+): { side: 'top' | 'bottom'; align: 'start' | 'end' } {
+  const above = anchor.top - viewport.top - padding.top;
+  const below = viewport.bottom - padding.bottom - anchor.bottom;
+  const towardRight = viewport.right - padding.right - anchor.left;
+  const towardLeft = anchor.right - viewport.left - padding.left;
+
+  return {
+    side: below >= above ? 'bottom' : 'top',
+    align: towardRight >= towardLeft ? 'start' : 'end',
+  };
+}
+
 const MOBILE_MQ = '(max-width: 767px)';
 
 function subscribeMediaQuery(callback: () => void) {
