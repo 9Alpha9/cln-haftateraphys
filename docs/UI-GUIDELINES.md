@@ -232,8 +232,18 @@ Satu pintu untuk semua panel mengambang. Jangan membuat popup/menu sendiri.
 - Layer otomatis: trigger yang berada di dalam drawer/dialog/modal/sheet
   (`data-overlay-surface`) menaikkan kontennya ke `OVERLAY_Z_INDEX.insideOverlay`.
   Untuk overlay baru, tambahkan `data-overlay-surface` pada panel-nya.
-- Verifikasi manual sebelum merge: buka panel, scroll halaman, panel harus
-  tetap menempel pada trigger tanpa jeda/lompatan.
+- Sisi penempatan STABIL selama scroll: `PopoverContent`/`DropdownMenuContent`
+  memilih sisi sekali dari geometri anchor (`resolvePreferredSide`) lalu memakai
+  sisi itu. Jangan mengandalkan flip engine saat scroll — panel akan terlihat
+  melompat ke sisi seberang ketika ruang menyusut.
+- Panel hanya tampil selama masih muat utuh di sisinya. `usePanelClearance`
+  (IntersectionObserver + `usePanelHeight`, tanpa scroll listener) menyembunyikan
+  panel ketika ruang tidak lagi cukup, supaya panel tidak mengecil (jitter),
+  tidak berpindah sisi, dan tidak tertinggal sendirian saat trigger keluar layar.
+  Konsekuensi yang diterima: panel hilang lebih awal, bukan melompat/menyusut.
+- Verifikasi manual sebelum merge (wajib): buka panel, scroll perlahan + cepat +
+  balik arah, panel harus tetap menempel pada trigger dengan jarak konstan dan
+  tidak berpindah sisi selama masih terlihat.
 
 
 ## 15. Accessibility
