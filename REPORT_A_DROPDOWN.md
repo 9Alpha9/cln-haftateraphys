@@ -399,6 +399,63 @@ bekerja, hidden input form tetap terkirim.
   regression otomatis berfokus pada logika penempatan; verifikasi visual
   dilakukan manual terukur.
 
+## Golden Reference & regression 2026-12-01 (final)
+
+### Golden Reference terverifikasi
+
+- Commit: `6c6f2a874985d0d27e31a71b56eaa8107f43450d`
+- Halaman: Dashboard Top Navigation → dropdown akun.
+- File: `topbar-account-menu.tsx`, `dropdown-menu.tsx`, `overlay-positioning.ts`,
+  `patient-dashboard-shell.tsx` (dibaca via `git show`, tanpa checkout/reset).
+- Perilaku historis: `modal={false}`, trigger native, `align="end"`,
+  `sideOffset={8}`, `updatePositionStrategy="always"`, collision padding
+  responsif, animasi opacity-only, layer `z-[60]`, portal ke body.
+
+Baseline terukur (Chromium, trigger sticky): gap **8.00px**, Δright **0**,
+side `bottom` konstan, panel tetap terlihat pada scroll 30 → 410 → balik 310.
+
+### Perubahan pada iterasi final
+
+- `useOverlayRoom` (IntersectionObserver + margin heuristik) **dihapus**.
+- Diganti `useOverlayClamped`: panel disembunyikan tepat ketika engine Base UI
+  mulai memotong tinggi panel (`scrollHeight > clientHeight`). Tanpa angka
+  margin, tanpa scroll listener, tanpa koordinat layar.
+- Sisa workaround positioning Radix (padding lock, clearance margin) sudah
+  tidak ada di source.
+
+### Bukti pengukuran (final)
+
+| Skenario | Hasil |
+| --- | --- |
+| Topbar menu, scroll 30/60/120/200/balik | gap 8.00, Δright 0, side bottom, visible |
+| Kalender, 20px/step | visible saat h=364 penuh; hidden tepat saat mulai clamp (h=354) |
+| Kalender, balik scroll | muncul lagi dengan tinggi penuh (≥300) |
+| Pilih 12 Des 2026 | trigger terisi, popover tertutup, hidden input `2026-12-12` |
+| Select jenis kelamin | ArrowDown membuka, ArrowDown+Enter memilih, panel tertutup |
+
+### Automated regression (Playwright + Chrome terpasang)
+
+`playwright.config.ts` (channel: `chrome`, karena Playwright tidak menyediakan
+binary Chromium untuk macOS 13) + `tests/e2e/overlay-anchoring.spec.ts`.
+
+```text
+pnpm test:e2e:overlays
+✓ topbar account menu tetap melekat saat scroll (Golden Reference)
+✓ kalender tanggal lahir tidak bergerak relatif terhadap trigger
+✓ pemilihan tanggal tetap berfungsi setelah migrasi
+✓ select jenis kelamin: keyboard, pilihan, dan form value
+4 passed
+```
+
+Test mengukur `getBoundingClientRect()` per langkah scroll, menolak perubahan
+sisi saat panel terlihat, menolak gap/alignment di luar toleransi subpixel
+(0.75px), dan menolak panel mengecil (<300px) selagi masih terlihat.
+
+### Gate
+
+`tsc --noEmit` ✅ · ESLint file terkait ✅ · `vitest` 130/130 ✅ ·
+`pnpm test:e2e:overlays` 4/4 ✅ · `pnpm build` ✅.
+
 ## REPORT B — DRAWER
 
 ## Confirmed Drawer Closing Animation Bugs Fixed:

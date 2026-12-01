@@ -6,13 +6,11 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import { cn } from '@/lib/utils';
 import {
   OVERLAY_COLLISION_AVOIDANCE,
-  isOverlaySide,
   normalizeCollisionPadding,
   resolvePreferredSide,
   useOverlayAnchor,
-  useOverlayRoom,
+  useOverlayClamped,
   useOverlayTriggerRef,
-  usePanelHeight,
   useResponsiveCollisionPadding,
   type CollisionPadding,
   type OverlayAnchorControls,
@@ -90,32 +88,32 @@ function PopoverContent({
   const resolvedSide = side ?? preferredSide ?? 'bottom';
 
   /**
-   * Panel hanya tampil selama masih muat utuh di sisinya. Tanpa aturan ini,
-   * `size()` Base UI akan terus mengecilkan panel (sampai sliver) ketika
-   * trigger mendekati tepi viewport. Kalau panel memang lebih tinggi dari
-   * ruang sejak dibuka, engine tetap yang membatasi ukurannya.
+   * Panel hanya tampil selama tidak dipotong oleh `size()` Base UI. Sinyal
+   * "dipotong" datang dari DOM panel (scrollHeight > tinggi render), jadi
+   * panel disembunyikan tepat saat ruang di sisinya tidak lagi cukup — bukan
+   * mengecil jadi sliver dan bukan pindah sisi.
+   *
+   * Jika panel memang lebih tinggi dari ruang sejak dibuka (viewport sangat
+   * pendek), panel tetap tampil dengan tinggi dibatasi engine + internal scroll.
    */
-  const panelHeight = usePanelHeight(popupElement);
+  const clamped = useOverlayClamped(popupElement);
   const [fitsAtOpen, setFitsAtOpen] = React.useState<boolean | null>(null);
-  if (fitsAtOpen === null && anchor && panelHeight > 0) {
+  if (fitsAtOpen === null && anchor && popupElement) {
     const rect = anchor.getBoundingClientRect();
     const offset = typeof sideOffset === 'number' ? sideOffset : 0;
+    const naturalHeight = Math.max(popupElement.scrollHeight, popupElement.getBoundingClientRect().height);
     const space =
       resolvedSide === 'top'
         ? rect.top - padding.top
         : resolvedSide === 'bottom'
           ? window.innerHeight - padding.bottom - rect.bottom
           : 0;
-    setFitsAtOpen(panelHeight + offset <= space);
+    setFitsAtOpen(naturalHeight + offset <= space);
   }
-  const hasRoom = useOverlayRoom({
-    anchor,
-    side: isOverlaySide(resolvedSide) ? resolvedSide : null,
-    panelHeight,
-    sideOffset: typeof sideOffset === 'number' ? sideOffset : 0,
-    padding,
-    enabled: fitsAtOpen !== false,
-  });
+  // Sembunyikan hanya jika panel sempat muat penuh lalu terpotong oleh engine.
+  // Saat `fitsAtOpen` belum diketahui / memang tidak muat sejak dibuka, panel
+  // tetap tampil (engine membatasi tinggi + internal scroll).
+  const hasRoom = !clamped || fitsAtOpen !== true;
 
   return (
     <PopoverPrimitive.Portal container={container}>

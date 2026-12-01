@@ -160,20 +160,24 @@ export function useOverlayTriggerRef(
 }
 
 /**
- * Tinggi alami panel mengambang (dari DOM, bukan dihitung sendiri).
- * `scrollHeight` dipakai supaya nilai tetap "tinggi penuh" walaupun engine
- * sedang membatasi tinggi panel lewat `--available-height`.
+ * Mendeteksi apakah engine sedang membatasi tinggi panel (size clamp).
+ *
+ * Base UI menulis `--available-height` dan memotong panel ketika ruang di sisi
+ * penempatan tidak cukup. Panel yang terpotong tidak lagi "melekat utuh" pada
+ * trigger, jadi popover menyembunyikan diri alih-alih mengecil jadi sliver.
+ *
+ * Sinyal diambil dari DOM panel sendiri (`scrollHeight` vs tinggi render),
+ * bukan dari koordinat layar atau perhitungan posisi buatan.
  */
-export function usePanelHeight(content: HTMLElement | null): number {
-  const [height, setHeight] = React.useState(0);
+export function useOverlayClamped(content: HTMLElement | null, tolerance = 2): boolean {
+  const [clamped, setClamped] = React.useState(false);
 
   React.useEffect(() => {
     if (!content) return;
 
     const read = () => {
-      const natural = Math.max(content.getBoundingClientRect().height, content.scrollHeight);
-      const next = Math.round(natural);
-      setHeight((current) => (current === next ? current : next));
+      const next = content.scrollHeight - content.clientHeight > tolerance;
+      setClamped((current) => (current === next ? current : next));
     };
 
     read();
@@ -182,68 +186,9 @@ export function usePanelHeight(content: HTMLElement | null): number {
     const observer = new ResizeObserver(read);
     observer.observe(content);
     return () => observer.disconnect();
-  }, [content]);
+  }, [content, tolerance]);
 
-  return height;
-}
-
-/**
- * Menentukan apakah panel masih punya ruang utuh di sisi penempatannya.
- *
- * Selama muat penuh, engine tidak perlu mengecilkan panel (size clamp) atau
- * memindahkan sisi (flip). Begitu ruang menyusut melewati tinggi panel, panel
- * disembunyikan supaya tidak mengecil jadi sliver dan tidak tertinggal.
- *
- * Memakai IntersectionObserver dengan `rootMargin` (bukan scroll listener)
- * dan geometri anchor/panel aktual — tanpa koordinat layar hardcode.
- */
-export function useOverlayRoom(options: {
-  anchor: HTMLElement | null;
-  side: OverlaySide | null;
-  panelHeight: number;
-  sideOffset: number;
-  padding: CollisionPadding;
-  /** Panel memang lebih tinggi dari ruang yang ada sejak dibuka → biarkan engine membatasi ukuran. */
-  enabled: boolean;
-}): boolean {
-  const { anchor, side, panelHeight, sideOffset, padding, enabled } = options;
-  const [hasRoom, setHasRoom] = React.useState(true);
-
-  React.useEffect(() => {
-    if (!enabled) return;
-    if (!anchor || !side || panelHeight <= 0) return;
-    if (typeof IntersectionObserver === 'undefined') return;
-
-    const rect = anchor.getBoundingClientRect();
-    const edgePadding = side === 'top' ? padding.top : side === 'bottom' ? padding.bottom : 0;
-    const required = panelHeight + sideOffset;
-
-    // Margin mengikuti titik saat panel TIDAK lagi muat utuh di sisinya:
-    // ruang yang dibutuhkan panel + padding chrome + tinggi trigger, karena
-    // IntersectionObserver berhenti beririsan ketika SISI TERJAUH trigger
-    // melewati batas (bukan saat titik terdekatnya). Satu tinggi trigger
-    // ditambahkan sebagai jarak aman agar panel sudah tersembunyi sebelum
-    // engine sempat mengecilkan panel (callback observer datang satu frame
-    // setelah scroll).
-    const margin = Math.round(required + edgePadding + rect.height * 2);
-    const rootMargin =
-      side === 'top'
-        ? `-${margin}px 0px 0px 0px`
-        : side === 'bottom'
-          ? `0px 0px -${margin}px 0px`
-          : side === 'left'
-            ? `0px 0px 0px -${margin}px`
-            : `0px -${margin}px 0px 0px`;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setHasRoom(entry.isIntersecting),
-      { threshold: 0, rootMargin },
-    );
-    observer.observe(anchor);
-    return () => observer.disconnect();
-  }, [anchor, side, panelHeight, sideOffset, padding.top, padding.bottom, enabled]);
-
-  return enabled ? hasRoom : true;
+  return clamped;
 }
 
 export function getResponsiveCollisionPadding(
