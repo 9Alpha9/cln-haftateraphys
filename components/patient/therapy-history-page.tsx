@@ -159,7 +159,7 @@ export function TherapyHistoryPage({
                 if (e.key === 'Enter') setPage(1);
               }}
               placeholder="Cari riwayat rekam medis..."
-              className="h-10 w-full rounded-full border border-border bg-card pl-10 pr-10 text-xs text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35 sm:text-[13px]"
+              className="h-10 w-full rounded-full border border-border bg-card pl-10 pr-10 text-xs text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-input-focus focus:ring-4 focus:ring-input-ring sm:text-[13px]"
             />
             {search ? (
               <button

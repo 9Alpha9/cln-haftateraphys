@@ -19,6 +19,7 @@ import { useToast } from '@/components/ui/toast';
 import { saveHomeProgram } from '@/server/actions/home-programs';
 import type { HomeProgramView } from '@/server/queries/home-programs';
 import { cn } from '@/lib/utils';
+import { Textarea } from '@/components/ui/textarea';
 
 type ItemDraft = {
   key: string;
@@ -413,13 +414,13 @@ function HomeProgramForm({
                 placeholder="Nama latihan"
                 required
               />
-              <textarea
+              <Textarea
                 value={item.instruction}
                 onChange={(e) => updateItem(item.key, 'instruction', e.target.value)}
                 rows={2}
                 placeholder="Instruksi gerakan yang harus dilakukan pasien"
                 required
-                className="w-full resize-y rounded-xl border border-border bg-card px-3 py-2.5 text-sm leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-100)]"
+                className="w-full resize-y rounded-xl bg-card px-3 py-2.5 text-sm leading-relaxed"
               />
 
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

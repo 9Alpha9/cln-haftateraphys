@@ -56,7 +56,7 @@ export function ChangePasswordForm() {
       <div className="space-y-3">
         <span className="text-sm font-medium">Kata sandi saat ini</span>
         <div className="relative">
-          <input
+          <Input
             type={showCurrent ? 'text' : 'password'}
             autoComplete="current-password"
             placeholder="Masukkan kata sandi Anda saat ini"
@@ -64,7 +64,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setCurrentPassword(e.target.value)}
             disabled={pending}
             required
-            className="flex h-10 w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-[var(--hafta-950)] focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 pr-10"
+            className="h-10 pr-10"
           />
           <button
             type="button"
@@ -79,7 +79,7 @@ export function ChangePasswordForm() {
       <div className="space-y-3">
         <span className="text-sm font-medium">Kata sandi baru</span>
         <div className="relative">
-          <input
+          <Input
             type={showNew ? 'text' : 'password'}
             autoComplete="new-password"
             placeholder="Buat kata sandi baru yang kuat"
@@ -87,7 +87,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setNewPassword(e.target.value)}
             disabled={pending}
             required
-            className="flex h-10 w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-[var(--hafta-950)] focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 pr-10"
+            className="h-10 pr-10"
           />
           <button
             type="button"
@@ -102,7 +102,7 @@ export function ChangePasswordForm() {
       <div className="space-y-3">
         <span className="text-sm font-medium">Konfirmasi kata sandi baru</span>
         <div className="relative">
-          <input
+          <Input
             type={showConfirm ? 'text' : 'password'}
             autoComplete="new-password"
             placeholder="Ulangi kata sandi baru untuk konfirmasi"
@@ -110,7 +110,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             disabled={pending}
             required
-            className="flex h-10 w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-[var(--hafta-950)] focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 pr-10"
+            className="h-10 pr-10"
           />
           <button
             type="button"

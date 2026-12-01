@@ -9,6 +9,7 @@ import { appointmentRequestExpiresAt } from '@/server/appointment-status';
 import { useToast } from '@/components/ui/toast';
 import { reviewPatientAppointmentRequest } from '@/server/actions/appointment-requests';
 import type { PendingAppointmentRequest } from '@/server/queries/patient-portal';
+import { Textarea } from '@/components/ui/textarea';
 
 function formatDate(value: string) {
   return new Date(`${value.slice(0, 10)}T00:00:00`).toLocaleDateString('id-ID', {
@@ -229,12 +230,12 @@ export function AppointmentRequestQueue({ requests }: { requests: PendingAppoint
 
             <label className="block">
               <span className="text-xs font-semibold text-foreground">Catatan untuk pasien (opsional)</span>
-              <textarea
+              <Textarea
                 value={reviewNote}
                 onChange={(event) => setReviewNote(event.target.value)}
                 rows={3}
                 placeholder="Contoh: jadwal disetujui, mohon datang 10 menit lebih awal."
-                className="mt-1.5 w-full resize-none rounded-2xl border border-border bg-card px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-[var(--hafta-org-300)] focus:ring-2 focus:ring-[var(--hafta-org-100)]/60"
+                className="mt-1.5 w-full resize-none rounded-2xl bg-card px-3.5 py-2.5 text-sm"
               />
             </label>
           </div>

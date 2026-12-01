@@ -6,6 +6,7 @@ import { CheckCircle2, Loader2 } from 'lucide-react';
 import { GlobalSlideOver } from '@/components/ui/global-slide-over';
 import { useToast } from '@/components/ui/toast';
 import { completeTherapyProgram } from '@/server/actions/therapy-completion';
+import { Textarea } from '@/components/ui/textarea';
 
 export function CompleteProgramButton({
   patientId,
@@ -108,7 +109,7 @@ export function CompleteProgramButton({
           </div>
           <label className="block">
             <span className="text-xs font-semibold text-foreground">Ringkasan penutupan terapi</span>
-            <textarea
+            <Textarea
               value={summary}
               onChange={(event) => setSummary(event.target.value)}
               rows={5}
@@ -117,7 +118,7 @@ export function CompleteProgramButton({
               maxLength={2000}
               disabled={pending}
               placeholder="Contoh: Target mobilitas tercapai, pasien mandiri menjalankan latihan rumah, program ditutup dengan edukasi pemeliharaan."
-              className="mt-1.5 w-full resize-none rounded-2xl border border-border bg-card px-3.5 py-3 text-sm leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[var(--hafta-org-300)] focus:ring-2 focus:ring-[var(--hafta-org-100)]/60 disabled:opacity-60"
+              className="mt-1.5 w-full resize-none rounded-2xl bg-card px-3.5 py-3 text-sm leading-relaxed placeholder:text-muted-foreground focus:border-[var(--hafta-org-300)]  disabled:opacity-60"
             />
           </label>
           <p className="text-[11px] text-muted-foreground">Minimal 10 karakter. {summary.trim().length}/2000</p>

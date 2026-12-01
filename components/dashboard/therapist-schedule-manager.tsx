@@ -17,6 +17,7 @@ import {
   saveTherapistWeeklySchedule,
 } from '@/server/actions/therapist-schedules';
 import type { TherapistScheduleOverview } from '@/server/queries/therapist-schedules';
+import { Input } from '@/components/ui/input';
 
 type DraftEntry = {
   key: string;
@@ -267,18 +268,18 @@ export function TherapistScheduleEditor({
                   <div className="mt-2.5 space-y-2">
                     {dayEntries.map((entry) => (
                       <div key={entry.key} className="flex flex-wrap items-center gap-2">
-                        <input
+                        <Input
                           type="time"
                           value={entry.startTime}
                           onChange={(event) => updateBlock(entry.key, { startTime: event.target.value })}
-                          className="h-10 rounded-xl border border-border px-3 text-xs font-semibold text-foreground outline-none focus:outline-none focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35"
+                          className="h-10 px-3 text-xs font-semibold"
                         />
                         <span className="text-xs text-muted-foreground">s.d.</span>
-                        <input
+                        <Input
                           type="time"
                           value={entry.endTime}
                           onChange={(event) => updateBlock(entry.key, { endTime: event.target.value })}
-                          className="h-10 rounded-xl border border-border px-3 text-xs font-semibold text-foreground outline-none focus:outline-none focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35"
+                          className="h-10 px-3 text-xs font-semibold"
                         />
                         <button
                           type="button"
@@ -322,7 +323,7 @@ export function TherapistScheduleEditor({
                 }}
                 placeholder="Pilih tanggal mulai"
                 disablePast
-                className="mt-1 h-10 w-full rounded-xl border border-border bg-card text-sm text-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35"
+                className="mt-1 h-10 w-full bg-card"
               />
           </label>
           <label className="block">
@@ -331,17 +332,17 @@ export function TherapistScheduleEditor({
                 value={timeOffEnd}
                 onChange={(value) => setTimeOffEnd(timeOffStart && value < timeOffStart ? timeOffStart : value)}
                 placeholder="Pilih tanggal selesai"
-                className="mt-1 h-10 w-full rounded-xl border-border bg-card text-sm text-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35"
+                className="mt-1 h-10 w-full bg-card"
               />
           </label>
           <label className="block">
             <span className="text-[11px] font-semibold text-muted-foreground">Keterangan (opsional)</span>
-              <input
+              <Input
                 type="text"
                 value={timeOffReason}
                 onChange={(event) => setTimeOffReason(event.target.value)}
                 placeholder="Contoh: cuti tahunan"
-                className="mt-1 h-10 w-full rounded-xl border border-border px-3 text-sm text-foreground outline-none focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35"
+                className="mt-1 h-10 w-full px-3"
               />
           </label>
           <button

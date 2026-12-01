@@ -204,6 +204,15 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* ── Kontrak state form control (single source of truth) ──
+     Golden Reference: Data Saya → Kontak Darurat → Hubungan.
+     - border default  : HAFTA 200 (sama dengan --input)
+     - border active   : HAFTA 300 (oranye)
+     - focus ring      : HAFTA 100 (oranye lembut) */
+  --color-input-focus: var(--hafta-300);
+  --color-input-ring: var(--hafta-100);
+  --color-input-hover: var(--hafta-300);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
