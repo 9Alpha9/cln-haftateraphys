@@ -205,6 +205,33 @@ Use motion sparingly.
 - respect `prefers-reduced-motion`;
 - no excessive parallax in patient dashboard.
 
+## 14A. Floating overlay (dropdown, select, popover, kalender)
+
+Satu pintu untuk semua panel mengambang. Jangan membuat popup/menu sendiri.
+
+- Dropdown aksi/navigasi WAJIB memakai `components/ui/dropdown-menu.tsx`.
+  Dilarang mengimpor `@radix-ui/react-dropdown-menu`, `@base-ui/react/menu`,
+  atau membuat panel `absolute` hasil `useState` sendiri.
+- Select/pilihan opsi memakai `components/ui/app-select.tsx`, yang dibangun
+  di atas primitif `DropdownMenu` global (bukan library lain).
+- Kalender/tanggal memakai `components/ui/date-picker.tsx` (Radix `Popover`
+  global), bukan panel kalender buatan sendiri.
+- Konten panel selalu di-portal dengan wrapper `position: fixed` yang dilacak
+  engine floating Radix. Jangan menambahkan `transform`/`scale`/`translate`
+  pada konten panel: itu memutus perhitungan posisi dan membuat panel
+  "berpindah" saat halaman di-scroll.
+- Jangan menambahkan prop positioning non-Radix (mis. `sticky`) ke
+  `DropdownMenuContent`/`PopoverContent`; gunakan `collisionPadding` dari
+  `components/ui/overlay-positioning.ts`.
+- Non-modal: membuka dropdown/select tidak boleh mengunci scroll halaman
+  (`modal={false}`, bawaan komponen global).
+- Layer otomatis: trigger yang berada di dalam drawer/dialog/modal/sheet
+  (`data-overlay-surface`) menaikkan kontennya ke `OVERLAY_Z_INDEX.insideOverlay`.
+  Untuk overlay baru, tambahkan `data-overlay-surface` pada panel-nya.
+- Verifikasi manual sebelum merge: buka panel, scroll halaman, panel harus
+  tetap menempel pada trigger tanpa jeda/lompatan.
+
+
 ## 15. Accessibility
 
 - native labels;

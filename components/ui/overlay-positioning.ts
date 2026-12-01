@@ -23,7 +23,33 @@ export const OVERLAY_Z_INDEX = {
   dropdown: 54,
   topbarDropdown: 60,
   popover: 70,
+  /**
+   * Layer konten dropdown/popover yang dibuka DARI DALAM overlay
+   * (drawer z-60+, dialog z-80). Tanpa ini panel mengambang akan tertimbun
+   * di belakang panel overlay dan terbaca sebagai "dropdown tidak menempel".
+   */
+  insideOverlay: 90,
 } as const;
+
+/**
+ * Penanda elemen panel overlay (drawer, dialog, modal, sheet). Dipakai
+ * `resolveOverlayAwareZIndex` sebagai acuan: trigger yang berada di dalam
+ * surface ini akan memunculkan kontennya di layer `insideOverlay`.
+ */
+export const OVERLAY_SURFACE_ATTRIBUTE = 'data-overlay-surface';
+
+export const overlaySurfaceProps = { [OVERLAY_SURFACE_ATTRIBUTE]: '' } as const;
+
+/**
+ * Menentukan apakah konten mengambang perlu dinaikkan ke layer overlay.
+ * Dipanggil saat trigger dibuka (event handler) sehingga selalu sinkron
+ * dengan DOM yang benar-benar dirender.
+ */
+export function isTriggerInsideOverlay(trigger: Element | null): boolean {
+  if (!trigger) return false;
+  return trigger.closest(`[${OVERLAY_SURFACE_ATTRIBUTE}]`) !== null;
+}
+
 
 export type CollisionPadding = {
   top: number;
