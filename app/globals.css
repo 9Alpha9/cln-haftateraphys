@@ -375,8 +375,8 @@
  * lebar default 15px. Properti standar hanya dipakai Firefox lewat @supports.
  */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track,
@@ -385,25 +385,38 @@
 }
 
 /*
- * `border` transparan + `background-clip: padding-box` membuat thumb tampak
- * lebih kecil dan menjorok ke dalam, sehingga tidak menyentuh/keluar dari sudut
- * melengkung container.
+ * `border` transparan + `background-clip: content-box` membuat thumb terlihat
+ * sebagai pil kecil yang MENJOROK KE DALAM (2px dari tepi container), sehingga
+ * tidak pernah menyentuh/mel keluar dari sudut melengkung container.
  */
 ::-webkit-scrollbar-thumb {
-  background-color: #d6d3d1;
-  border: 1.5px solid transparent;
+  background-color: var(--hafta-200);
+  border: 2px solid transparent;
   border-radius: 9999px;
-  background-clip: padding-box;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #a8a29e;
+  background-color: var(--hafta-300);
 }
 
 @supports (-moz-appearance: none) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: #d6d3d1 transparent;
+    scrollbar-color: var(--hafta-200) transparent;
+  }
+}
+
+/*
+ * Container scrollable dengan sudut melengkung: thumb scrollbar wajib tetap di
+ * dalam kotak. `scrollbar-gutter: stable` (Firefox) memaksa scrollbar klasik
+ * yang dipotong radius container, bukan overlay yang menindih sudut.
+ */
+@utility hafta-scrollbar-inset {
+  overscroll-behavior: contain;
+
+  @supports (-moz-appearance: none) {
+    scrollbar-gutter: stable;
   }
 }
 

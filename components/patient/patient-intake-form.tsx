@@ -94,7 +94,7 @@ function TextField({
           disabled={disabled}
           placeholder={placeholder}
           className={cn(
-            "flex w-full resize-y overflow-y-auto min-h-[5.5rem] max-h-[24rem] rounded-2xl border border-border bg-[var(--background)] px-4 py-3 text-sm sm:text-base leading-relaxed text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-[var(--hafta-org-400)] focus-visible:ring-4 focus-visible:ring-[var(--hafta-org-400)]/20 disabled:cursor-not-allowed disabled:opacity-60 transition-all scrollbar-thin",
+            "hafta-scrollbar-inset flex w-full resize-y overflow-y-auto min-h-[5.5rem] max-h-[24rem] rounded-2xl border border-border bg-[var(--background)] px-4 py-3 text-sm sm:text-base leading-relaxed text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-input-focus focus-visible:ring-4 focus-visible:ring-input-ring disabled:cursor-not-allowed disabled:opacity-60 transition-all scrollbar-thin",
             className
           )}
           {...field}

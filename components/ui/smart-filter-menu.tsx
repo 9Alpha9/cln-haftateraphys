@@ -100,7 +100,7 @@ export function SmartFilterMenu({
           panelClassName,
         )}
       >
-        <div className="flex max-h-full flex-col gap-1 overflow-y-auto overscroll-contain pr-1">
+        <div className="hafta-scrollbar-inset flex max-h-full flex-col gap-1 overflow-y-auto pr-1">
           {content}
         </div>
       </DropdownMenuContent>
