@@ -185,12 +185,17 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
           </button>
         </PopoverTrigger>
         <PopoverContent
-          className="w-[17.5rem] max-w-[calc(100vw-1.5rem)] p-0"
+          className="w-[var(--radix-popover-trigger-width)] min-w-[17.5rem] max-w-[calc(100vw-1.5rem)] p-0"
           align="start"
           sideOffset={8}
           collisionPadding={collisionPadding}
         >
-          <div className="p-3">
+          {/*
+            Kartu popover selebar field pemicu (menempel sempurna ke input),
+            tetapi isi kalender dibatasi ~19rem dan ditengahkan supaya proporsi
+            grid tanggal tidak melar di kolom form yang lebar.
+          */}
+          <div className="mx-auto w-full max-w-[19rem] p-3">
             {/* Header — navigasi bulan/tahun memakai kontrol internal, bukan select bawaan sistem */}
             <div className="flex items-center justify-between gap-1">
               <button

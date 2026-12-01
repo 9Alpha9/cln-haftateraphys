@@ -129,6 +129,43 @@ konten menempel ke trigger saat scroll.
 - None - all dropdowns now use consistent global component with proper positioning
   (lihat audit 2026-12-01 di bagian atas untuk perbaikan anchor/scroll terbaru).
 
+## Audit 2026-12-01 (lanjutan) — kalender profil masih terlihat "melayang"
+
+### Temuan
+
+Pengukuran ulang di `/dashboard/profile` (viewport 390/1024/1440/1920):
+
+- Panel kalender memang sudah **tidak bergeser** saat scroll (selisih
+  `trigger.top - panel.bottom` konstan 8px di 481 frame + scroll wheel nyata),
+  tetapi **kotaknya tidak sejajar dengan input**: `DatePicker` memakai lebar
+  tetap `w-[17.5rem]` (280px) sementara field `Pilih tanggal` berukuran
+  465px (desktop 1920) / 328px (mobile) dan rata kiri. Sisa 185px field di
+  kanan membuat panel terbaca sebagai kartu mengambang, bukan bagian dari field.
+- `PopoverContent` global memakai strategi posisi bawaan Radix
+  (`optimized`), berbeda dari `DropdownMenuContent` yang memakai
+  `updatePositionStrategy="always"` — sumber potensi jeda 1 frame pada
+  scrolling momentum/beberapa engine.
+
+### Perbaikan
+
+- `DatePicker`: lebar panel = lebar trigger (`w-[var(--radix-popover-trigger-width)]`,
+  minimal `17.5rem`), sehingga tepi kiri/kanan kartu persis mengikuti input.
+  Isi kalender dibatasi `max-w-[19rem]` dan ditengahkan agar proporsi grid
+  tanggal tidak melar pada kolom form yang lebar.
+- `PopoverContent` global: `updatePositionStrategy="always"` (paritas dengan
+  dropdown).
+
+### Verifikasi
+
+| Uji | Hasil |
+| --- | --- |
+| Scroll halaman saat kalender terbuka (481 frame, wheel nyata) | celah konstan 8px, `maxDelta` 0 |
+| Tepi panel vs tepi input @1920 | kiri 1354 = 1354, kanan 1819 = 1819 |
+| Tepi panel vs tepi input @390 (mobile) | 31–359 = 31–359, buka di bawah, celah 8px |
+| @1024 (kolom 248px) | panel 280px (minimum baca kalender), selaras kiri |
+| Ganti ke tampilan bulan/tahun | tepi kiri/kanan tetap, sisi yang menempel ke trigger tidak bergeser (bottom 571 → 570) |
+| Panel lebih tinggi dari ruang bawah | flip otomatis ke atas field dengan celah 8px (perilaku standar popover) |
+
 ## REPORT B — DRAWER
 
 ## Confirmed Drawer Closing Animation Bugs Fixed:
