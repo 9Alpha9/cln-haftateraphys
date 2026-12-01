@@ -286,6 +286,119 @@ tidak terpasang); verifikasi browser dilakukan manual + terukur (tabel di atas).
   statis (inventaris di atas) + komponen global yang sama dipakai lintas role.
 - WebKit/Firefox tidak tersedia di environment ini (hanya Chromium).
 
+## Migrasi 2026-12-01 — shadcn/ui Base UI sebagai fondasi dropdown
+
+### Arsitektur sebelum migrasi
+
+| Komponen global | Implementasi lama |
+| --- | --- |
+| `dropdown-menu.tsx` | Radix `@radix-ui/react-dropdown-menu` + patch positioning (flip/clamp) |
+| `popover.tsx` | Radix `@radix-ui/react-popover` + `useOverlayRoom`/`usePanelHeight` |
+| `app-select.tsx` | dropdown menu Radix yang dipakai sebagai select |
+| `select.tsx` | `<select>` native (bukan komponen shadcn) |
+| `date-picker.tsx` | Radix Popover + grid kalender HAFTA |
+
+Kebijakan positioning sebelumnya adalah tambalan di atas engine Radix
+(`lockPlacementCollisionPadding`, `usePanelClearance`) karena Radix tidak
+menyediakan opsi mematikan `flip`.
+
+### Dependency (sesudah migrasi)
+
+| Paket | Versi |
+| --- | --- |
+| `@base-ui/react` | 1.7.0 (terpasang) |
+| `shadcn` (CLI registry) | 4.16.2 / CLI 4.23.1 |
+| `components.json` style | `base-nova` |
+| `@radix-ui/react-dropdown-menu` | **dihapus** |
+| `@radix-ui/react-popover` | **dihapus** |
+| `@radix-ui/react-tabs` | tetap (masih dipakai `tabs.tsx`) |
+
+### File global yang diganti (nama & export dipertahankan)
+
+- `components/ui/dropdown-menu.tsx` → `Menu.Root/Trigger/Portal/Positioner/Popup`,
+  `Group`, `GroupLabel`, `Item`, `CheckboxItem`, `RadioGroup`, `RadioItem`,
+  `Separator`, `SubmenuRoot`, `SubmenuTrigger`, `SubmenuContent`.
+- `components/ui/popover.tsx` → `Popover.Root/Trigger/Portal/Positioner/Popup`.
+- `components/ui/select.tsx` → `Select.Root/Trigger/Value/Icon/Portal/Positioner/Popup/List/Item/ItemText/ItemIndicator/Group/GroupLabel/Separator/ScrollUpArrow/ScrollDownArrow`.
+- `components/ui/app-select.tsx` → dibangun ulang di atas `select.tsx` (API sama:
+  `options`, `groups`, `value`, `defaultValue`, `onChange`, `name`, `required`,
+  `disabled`, `size`, `align`, `emptyMessage`, `menuClassName`, + `triggerClassName`).
+- `components/ui/date-picker.tsx` → memakai Popover Base UI (`render` trigger),
+  kalender HAFTA dipertahankan (holiday, locale ID, month/year drill-down).
+- `components/ui/overlay-positioning.ts` → `resolvePreferredSide`,
+  `OVERLAY_COLLISION_AVOIDANCE`, `useOverlayRoom`, `usePanelHeight`,
+  `useOverlayAnchor`, `useOverlayTriggerRef`, layer z-index, collision padding.
+
+### Consumer yang dimigrasikan
+
+- `topbar-account-menu` (`onSelect`→`onClick`, `data-state`→`data-popup-open`,
+  layer `zIndex={OVERLAY_Z_INDEX.topbarDropdown}`).
+- `anatomy-system-menu` (`data-popup-open`, `data-checked`).
+- `notification-inbox-popover` (`asChild`→`render`).
+- `date-picker` (`asChild`→`render`, `--radix-popover-trigger-width`→`--anchor-width`).
+- `create-user-form`, `internal-calendar-event-form`, `medical-record-filters`,
+  `user-role-selector` (native `<select>` → `AppSelect`).
+- Consumer lain (`smart-filter-menu`, `pagination-bar`, `sidebar-account-menu`,
+  `appointment-card`, `patient-table-actions`, seluruh pemakai `AppSelect`)
+  tetap kompatibel tanpa perubahan kontrak.
+
+### Positioning policy final
+
+1. `resolvePreferredSide()` memilih sisi sekali dari geometri anchor aktual.
+2. `collisionAvoidance = { side: 'none', align: 'shift', fallbackAxisSide: 'none' }`
+   → sisi tidak pernah berpindah saat scroll; `align: 'shift'` mengaktifkan
+   `size()` Base UI (`--available-height`) sehingga tinggi panel dibatasi.
+3. `useOverlayRoom()` (IntersectionObserver + tinggi panel aktual) menyembunyikan
+   panel sebelum `size()` mengecilkannya jadi sliver.
+4. `data-anchor-hidden` (Base UI) menyembunyikan panel saat anchor tidak tampak.
+5. Portal + `positionMethod: 'absolute'` (default Base UI) → panel bergerak
+   bersama dokumen saat scroll tanpa koreksi JS per frame.
+
+### Root cause aktual (dari source dependency)
+
+- Radix: `flip()` + `size()` dievaluasi ulang setiap update scroll → panel
+  berpindah sisi dan tingginya ikut menyusut.
+- Base UI (default `side: 'flip'`): perilaku serupa; karena itu sisi dikunci
+  lewat `collisionAvoidance.side = 'none'` + pemilihan sisi manual sekali.
+
+### Bukti pengukuran (Chromium, wheel nyata)
+
+Kalender `Tanggal Lahir`, 1440×800, scroll 40px/step:
+
+| y | side | visible | tinggi | gap | dx |
+| --- | --- | --- | --- | --- | --- |
+| 40 | top | ya | 364 | 7.95 | 0 |
+| 80 | top | ya | 364 | 7.95 | 0 |
+| 120 | top | tidak | 364 | 7.95 | 0 |
+| 200 | top | tidak | 294 | 8 | 0 |
+| 480 | top | tidak | 14 | 8 | 0 |
+| 520 | top | tidak | 364 | 7.95 | 0 |
+
+Tidak ada perubahan sisi (`top` konstan), `gap` konstan 7.95–8px, `dx` 0.
+Saat scroll balik ke y=60 panel muncul lagi dengan tinggi penuh.
+
+Menu akun: `side=bottom`, z=60, 3 item, tinggi 214.
+Filter menu: `side=bottom`, tinggi 145, klik item menutup panel.
+`AppSelect`: panel selebar trigger (327px), 3 opsi, keyboard ArrowDown/Enter
+bekerja, hidden input form tetap terkirim.
+
+### Gate
+
+`tsc --noEmit` ✅ · ESLint file terkait ✅ · `vitest` 130/130 ✅ ·
+`pnpm build` ✅ (dua kali: sebelum & sesudah `pnpm remove`).
+
+### Batasan
+
+- Cross-role runtime ADMIN/THERAPIST/SUPER_ADMIN tetap tidak bisa dijalankan di
+  sesi browser ini (sesi milik akun pasien dummy pengguna); komponen global yang
+  dipakai identik dan typecheck/build mencakup semua consumer.
+- Kalender tetap grid HAFTA (bukan `react-day-picker` shadcn Calendar) agar
+  indikator hari libur, locale ID, drill-down bulan/tahun, dan visual HAFTA
+  tidak hilang; popover/positioning-nya sudah Base UI resmi.
+- Repo belum memiliki browser test runner (Playwright/Puppeteer), sehingga
+  regression otomatis berfokus pada logika penempatan; verifikasi visual
+  dilakukan manual terukur.
+
 ## REPORT B — DRAWER
 
 ## Confirmed Drawer Closing Animation Bugs Fixed:

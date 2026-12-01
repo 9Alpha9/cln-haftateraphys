@@ -207,44 +207,42 @@ Use motion sparingly.
 
 ## 14A. Floating overlay (dropdown, select, popover, kalender)
 
-Satu pintu untuk semua panel mengambang. Jangan membuat popup/menu sendiri.
+Fondasi resmi: **shadcn/ui varian Base UI** (`@base-ui/react`). Satu pintu untuk
+semua panel mengambang; jangan membuat popup/menu/select sendiri.
 
-- Dropdown aksi/navigasi WAJIB memakai `components/ui/dropdown-menu.tsx`.
-  Dilarang mengimpor `@radix-ui/react-dropdown-menu`, `@base-ui/react/menu`,
-  atau membuat panel `absolute` hasil `useState` sendiri.
-- Select/pilihan opsi memakai `components/ui/app-select.tsx`, yang dibangun
-  di atas primitif `DropdownMenu` global (bukan library lain).
-- Kalender/tanggal memakai `components/ui/date-picker.tsx` (Radix `Popover`
-  global), bukan panel kalender buatan sendiri.
-- Panel wajib terlihat menempel ke kontrolnya: lebar kartu mengikuti lebar
-  trigger (`w-[var(--radix-popover-trigger-width)]`, minimal selebar konten)
-  dan `updatePositionStrategy="always"` dipertahankan. Isi kalender tetap
-  dipusatkan dengan batas lebar agar grid tidak melar di kolom lebar.
-- Konten panel selalu di-portal dengan wrapper `position: fixed` yang dilacak
-  engine floating Radix. Jangan menambahkan `transform`/`scale`/`translate`
-  pada konten panel: itu memutus perhitungan posisi dan membuat panel
-  "berpindah" saat halaman di-scroll.
-- Jangan menambahkan prop positioning non-Radix (mis. `sticky`) ke
-  `DropdownMenuContent`/`PopoverContent`; gunakan `collisionPadding` dari
-  `components/ui/overlay-positioning.ts`.
-- Non-modal: membuka dropdown/select tidak boleh mengunci scroll halaman
-  (`modal={false}`, bawaan komponen global).
-- Layer otomatis: trigger yang berada di dalam drawer/dialog/modal/sheet
-  (`data-overlay-surface`) menaikkan kontennya ke `OVERLAY_Z_INDEX.insideOverlay`.
-  Untuk overlay baru, tambahkan `data-overlay-surface` pada panel-nya.
-- Sisi penempatan STABIL selama scroll: `PopoverContent`/`DropdownMenuContent`
-  memilih sisi sekali dari geometri anchor (`resolvePreferredSide`) lalu memakai
-  sisi itu. Jangan mengandalkan flip engine saat scroll — panel akan terlihat
-  melompat ke sisi seberang ketika ruang menyusut.
-- Panel hanya tampil selama masih muat utuh di sisinya. `usePanelClearance`
-  (IntersectionObserver + `usePanelHeight`, tanpa scroll listener) menyembunyikan
-  panel ketika ruang tidak lagi cukup, supaya panel tidak mengecil (jitter),
-  tidak berpindah sisi, dan tidak tertinggal sendirian saat trigger keluar layar.
-  Konsekuensi yang diterima: panel hilang lebih awal, bukan melompat/menyusut.
+- Dropdown aksi/navigasi WAJIB memakai `components/ui/dropdown-menu.tsx`
+  (`Menu.Root` → `Trigger` → `Portal` → `Positioner` → `Popup`).
+  Dilarang mengimpor `@base-ui/react/menu` / `@radix-ui/react-dropdown-menu`
+  langsung di komponen fitur, dan dilarang menyimpan dropdown duplikat.
+- Pemilihan nilai form memakai `components/ui/app-select.tsx` yang dibangun di
+  atas `components/ui/select.tsx` (`@base-ui/react/select`, varian resmi).
+  Default `alignItemWithTrigger={false}` agar panel berada di luar trigger.
+  `name`/`value`/`defaultValue`/`required`/`disabled` tetap ditangani engine.
+- Popover/kalender memakai `components/ui/popover.tsx` (Base UI `Popover`).
+  `components/ui/date-picker.tsx` tetap satu-satunya date picker global
+  (Popover → konten kalender HAFTA).
+- Trigger Base UI memakai `render={<element />}` (bukan `asChild` Radix).
+  Item menu memakai `onClick` (bukan `onSelect` Radix). State CSS Base UI:
+  `data-open`/`data-closed`, `data-popup-open`, `data-checked`, `data-disabled`,
+  `data-anchor-hidden`.
+- Positioning terpusat di `components/ui/overlay-positioning.ts`:
+  - `resolvePreferredSide()` memilih sisi sekali dari geometri anchor aktual;
+  - `OVERLAY_COLLISION_AVOIDANCE` (`side: 'none'`, `align: 'shift'`,
+    `fallbackAxisSide: 'none'`) mengunci sisi agar panel tidak flip saat scroll,
+    sambil tetap mengaktifkan `size()` Base UI (`--available-height`);
+  - `useOverlayRoom()` menyembunyikan panel saat ruang tidak lagi cukup
+    (mencegah panel mengecil jadi sliver / tertinggal);
+  - `data-anchor-hidden` (Base UI) menyembunyikan panel saat anchor tidak tampak.
+- Panel di-portal; jangan memberi `transform`/`transition-all` pada Positioner.
+  Animasi hanya opacity pada Popup (`data-open:fade-in-0`).
+- Non-modal: membuka dropdown/select/popover tidak mengunci scroll halaman
+  (`modal={false}` untuk Menu).
+- Layer otomatis: trigger di dalam drawer/dialog/modal/sheet
+  (`data-overlay-surface`) menaikkan panel ke `OVERLAY_Z_INDEX.insideOverlay`.
+  Untuk overlay baru, tambahkan `data-overlay-surface` pada panelnya.
 - Verifikasi manual sebelum merge (wajib): buka panel, scroll perlahan + cepat +
-  balik arah, panel harus tetap menempel pada trigger dengan jarak konstan dan
-  tidak berpindah sisi selama masih terlihat.
-
+  balik arah, panel harus tetap menempel dengan jarak konstan, sisi tidak
+  berubah, tidak ada jitter, dan panel hilang rapi saat ruang habis.
 
 ## 15. Accessibility
 

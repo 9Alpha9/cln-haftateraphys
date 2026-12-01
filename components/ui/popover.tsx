@@ -1,213 +1,149 @@
-"use client";
+'use client';
 
-import * as PopoverPrimitive from "@radix-ui/react-popover";
-import * as React from "react";
+import * as React from 'react';
+import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 import {
-  OVERLAY_Z_INDEX,
-  isTriggerInsideOverlay,
+  OVERLAY_COLLISION_AVOIDANCE,
+  isOverlaySide,
   normalizeCollisionPadding,
-  usePanelClearance,
-  usePanelHeight,
   resolvePreferredSide,
+  useOverlayAnchor,
+  useOverlayRoom,
+  useOverlayTriggerRef,
+  usePanelHeight,
   useResponsiveCollisionPadding,
+  type CollisionPadding,
+  type OverlayAnchorControls,
   type OverlaySide,
-} from "@/components/ui/overlay-positioning";
+} from '@/components/ui/overlay-positioning';
 
 /**
- * Dua konteks dengan tugas berbeda:
+ * Popover global — shadcn/ui varian **Base UI** (`@base-ui/react/popover`).
  *
- * - `PopoverControlsContext` stabil (tidak pernah berubah identitas) dan
- *   dipakai trigger untuk melaporkan elemen anchor + layer overlay.
- * - `PopoverStateContext` berisi nilai terkini (elemen anchor + layer) sehingga
- *   konten popover ikut re-render saat anchor sudah terpasang.
- *
- * Dipisah agar ref callback trigger tidak berubah identitas pada setiap
- * perubahan state (bisa memicu detach/attach ref berulang).
+ * Dipakai untuk panel interaktif (kalender/tanggal) yang bukan menu aksi.
+ * Positioning mengikuti kebijakan yang sama dengan DropdownMenu:
+ * sisi dipilih sekali lalu dikunci (`collisionAvoidance.side = 'none'`),
+ * ukuran dibatasi `--available-height`, dan panel disembunyikan otomatis saat
+ * anchor tidak lagi terlihat (`data-anchor-hidden`).
  */
-type PopoverControls = {
-  setAnchor: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
-  setInsideOverlay: React.Dispatch<React.SetStateAction<boolean>>;
-};
 
-type PopoverState = {
-  anchor: HTMLElement | null;
-  insideOverlay: boolean;
-};
+const OverlayControlsContext = React.createContext<OverlayAnchorControls | null>(null);
+const OverlayStateContext = React.createContext<{ anchor: HTMLElement | null; insideOverlay: boolean }>({
+  anchor: null,
+  insideOverlay: false,
+});
 
-const PopoverControlsContext = React.createContext<PopoverControls | null>(null);
-const PopoverStateContext = React.createContext<PopoverState>({ anchor: null, insideOverlay: false });
-
-function setRefValue<T>(ref: React.Ref<T> | undefined, value: T | null) {
-  if (typeof ref === "function") ref(value);
-  else if (ref) (ref as React.RefObject<T | null>).current = value;
-}
-
-/**
- * Root popover global: satu kebijakan untuk layer overlay, anchor tracking,
- * dan stabilitas sisi penempatan.
- */
-function Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
-  const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
-  const [insideOverlay, setInsideOverlay] = React.useState(false);
-  const controls = React.useMemo<PopoverControls>(() => ({ setAnchor, setInsideOverlay }), []);
-  const state = React.useMemo<PopoverState>(() => ({ anchor, insideOverlay }), [anchor, insideOverlay]);
+function Popover({ ...props }: PopoverPrimitive.Root.Props) {
+  const { anchor, insideOverlay, controls } = useOverlayAnchor();
+  const state = React.useMemo(() => ({ anchor, insideOverlay }), [anchor, insideOverlay]);
 
   return (
-    <PopoverControlsContext.Provider value={controls}>
-      <PopoverStateContext.Provider value={state}>
+    <OverlayControlsContext.Provider value={controls}>
+      <OverlayStateContext.Provider value={state}>
         <PopoverPrimitive.Root data-slot="popover" {...props} />
-      </PopoverStateContext.Provider>
-    </PopoverControlsContext.Provider>
+      </OverlayStateContext.Provider>
+    </OverlayControlsContext.Provider>
   );
 }
 
-function PopoverTrigger({
-  ref,
-  onPointerDown,
-  onKeyDown,
-  ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
-  const controls = React.useContext(PopoverControlsContext);
+function PopoverTrigger({ ref, ...props }: PopoverPrimitive.Trigger.Props) {
+  const controls = React.useContext(OverlayControlsContext);
+  const handleRef = useOverlayTriggerRef(controls, ref);
 
-  const handleRef = React.useCallback(
-    (node: HTMLButtonElement | null) => {
-      if (node && controls) {
-        controls.setAnchor((current) => (current === node ? current : node));
-        controls.setInsideOverlay(isTriggerInsideOverlay(node));
-      }
-      setRefValue(ref, node);
-    },
-    [controls, ref],
-  );
+  return <PopoverPrimitive.Trigger data-slot="popover-trigger" ref={handleRef} {...props} />;
+}
 
-  const syncLayer = (element: Element | null) => {
-    controls?.setInsideOverlay(isTriggerInsideOverlay(element));
+type PopoverContentProps = PopoverPrimitive.Popup.Props &
+  Pick<
+    PopoverPrimitive.Positioner.Props,
+    'align' | 'alignOffset' | 'side' | 'sideOffset'
+  > & {
+    /** Padding collision viewport (default: token responsif HAFTA). */
+    collisionPadding?: number | Partial<Record<OverlaySide, number>>;
+    /** Elemen induk portal (mis. container fullscreen). */
+    container?: PopoverPrimitive.Portal.Props['container'];
   };
 
-  return (
-    <PopoverPrimitive.Trigger
-      data-slot="popover-trigger"
-      ref={handleRef}
-      onPointerDown={(event) => {
-        syncLayer(event.currentTarget);
-        onPointerDown?.(event);
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " " || event.key === "ArrowDown") {
-          syncLayer(event.currentTarget);
-        }
-        onKeyDown?.(event);
-      }}
-      {...props}
-    />
-  );
-}
+function PopoverContent({
+  className,
+  align = 'center',
+  alignOffset = 0,
+  side,
+  sideOffset = 4,
+  collisionPadding,
+  container,
+  ...props
+}: PopoverContentProps) {
+  const responsivePadding = useResponsiveCollisionPadding(12);
+  const { anchor, insideOverlay } = React.useContext(OverlayStateContext);
+  const padding: CollisionPadding = normalizeCollisionPadding(collisionPadding, responsivePadding);
+  const [popupElement, setPopupElement] = React.useState<HTMLDivElement | null>(null);
 
-const PopoverAnchor = PopoverPrimitive.Anchor;
-
-const PopoverContent = React.forwardRef<
-  React.ElementRef<typeof PopoverPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content> & {
-    showArrow?: boolean;
+  // Sisi dipilih sekali (saat anchor sudah terbaca) lalu dipakai tetap.
+  const [preferredSide, setPreferredSide] = React.useState<OverlaySide | null>(null);
+  if (!side && !preferredSide && anchor) {
+    const offset = typeof sideOffset === 'number' ? sideOffset : 0;
+    setPreferredSide(resolvePreferredSide(anchor, padding, offset));
   }
->(
-  (
-    {
-      className,
-      align = "center",
-      side,
-      sideOffset = 4,
-      collisionPadding,
-      showArrow = false,
-      style,
-      ...props
-    },
-    ref,
-  ) => {
-    const responsivePadding = useResponsiveCollisionPadding(12);
-    const { anchor, insideOverlay } = React.useContext(PopoverStateContext);
-    const [contentElement, setContentElement] = React.useState<HTMLDivElement | null>(null);
-    const padding = normalizeCollisionPadding(collisionPadding, responsivePadding);
+  const resolvedSide = side ?? preferredSide ?? 'bottom';
 
-    /**
-     * Sisi + tinggi panel dibaca dari engine, lalu dipakai untuk menilai
-     * apakah panel masih muat utuh di sisinya. Selama muat: engine tidak
-     * menggeser/mengecilkan/memindah sisi, jadi posisi relatif terhadap
-     * trigger konstan selama scroll. Saat tidak muat: panel disembunyikan
-     * (bukan mengecil atau melompat ke sisi lain).
-     */
-    const panelHeight = usePanelHeight(contentElement);
+  /**
+   * Panel hanya tampil selama masih muat utuh di sisinya. Tanpa aturan ini,
+   * `size()` Base UI akan terus mengecilkan panel (sampai sliver) ketika
+   * trigger mendekati tepi viewport. Kalau panel memang lebih tinggi dari
+   * ruang sejak dibuka, engine tetap yang membatasi ukurannya.
+   */
+  const panelHeight = usePanelHeight(popupElement);
+  const [fitsAtOpen, setFitsAtOpen] = React.useState<boolean | null>(null);
+  if (fitsAtOpen === null && anchor && panelHeight > 0) {
+    const rect = anchor.getBoundingClientRect();
+    const offset = typeof sideOffset === 'number' ? sideOffset : 0;
+    const space =
+      resolvedSide === 'top'
+        ? rect.top - padding.top
+        : resolvedSide === 'bottom'
+          ? window.innerHeight - padding.bottom - rect.bottom
+          : 0;
+    setFitsAtOpen(panelHeight + offset <= space);
+  }
+  const hasRoom = useOverlayRoom({
+    anchor,
+    side: isOverlaySide(resolvedSide) ? resolvedSide : null,
+    panelHeight,
+    sideOffset: typeof sideOffset === 'number' ? sideOffset : 0,
+    padding,
+    enabled: fitsAtOpen !== false,
+  });
 
-    /**
-     * Sisi penempatan dipilih sekali dari geometri anchor lalu dipakai tetap.
-     * Panel hanya tampil selama masih muat utuh di sisi itu; kalau tidak muat
-     * ia disembunyikan, bukan pindah sisi. Saat pengguna scroll balik, panel
-     * kembali di sisi yang sama (tidak ada perpindahan sisi yang terlihat).
-     */
-    const [anchorSide, setAnchorSide] = React.useState<OverlaySide | null>(null);
-    const [panelFitsAtOpen, setPanelFitsAtOpen] = React.useState<boolean | null>(null);
-    if (!anchorSide && anchor) setAnchorSide(resolvePreferredSide(anchor, padding, sideOffset));
-    if (panelFitsAtOpen === null && anchor && anchorSide && panelHeight > 0) {
-      const rect = anchor.getBoundingClientRect();
-      const space =
-        anchorSide === 'top'
-          ? rect.top - padding.top
-          : anchorSide === 'bottom'
-            ? window.innerHeight - padding.bottom - rect.bottom
-            : 0;
-      setPanelFitsAtOpen(panelHeight + sideOffset <= space);
-    }
-    const resolvedSide = side ?? anchorSide ?? null;
-    const hasRoom = usePanelClearance({
-      anchor,
-      side: resolvedSide,
-      panelHeight,
-      sideOffset,
-      padding,
-      enabled: panelFitsAtOpen !== false,
-    });
-
-    const handleRef = React.useCallback(
-      (node: HTMLDivElement | null) => {
-        setContentElement(node);
-        setRefValue(ref, node);
-      },
-      [ref],
-    );
-
-    return (
-      <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Content
-          ref={handleRef}
-          align={align}
-          side={resolvedSide ?? undefined}
-          sideOffset={sideOffset}
-          updatePositionStrategy="always"
-          collisionPadding={padding}
-          style={{
-            ...style,
-            ...(insideOverlay ? { zIndex: OVERLAY_Z_INDEX.insideOverlay } : null),
-            // Tidak ada ruang utuh di sisi penempatan → jangan biarkan panel
-            // mengecil/melompat/tertinggal sendirian.
-            ...(hasRoom ? null : { visibility: "hidden", pointerEvents: "none" }),
-          }}
+  return (
+    <PopoverPrimitive.Portal container={container}>
+      <PopoverPrimitive.Positioner
+        side={resolvedSide}
+        align={align}
+        alignOffset={alignOffset}
+        sideOffset={sideOffset}
+        collisionPadding={padding}
+        collisionAvoidance={OVERLAY_COLLISION_AVOIDANCE}
+        className={cn(
+          'isolate z-[70] outline-none data-[anchor-hidden]:invisible',
+          insideOverlay && 'z-[90]',
+          !hasRoom && 'invisible pointer-events-none',
+        )}
+      >
+        <PopoverPrimitive.Popup
+          ref={setPopupElement}
+          data-slot="popover-content"
           className={cn(
-            "z-[70] max-h-[var(--radix-popover-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-2xl border border-border bg-popover p-4 text-popover-foreground shadow-[0_1px_2px_rgba(28,25,23,0.06),0_12px_32px_-16px_rgba(28,25,23,0.18)] outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-150 data-[state=closed]:duration-150",
+            'max-h-(--available-height) min-w-[8rem] origin-(--transform-origin) overflow-y-auto overflow-x-hidden rounded-2xl border border-border bg-popover p-4 text-popover-foreground shadow-[0_1px_2px_rgba(28,25,23,0.06),0_12px_32px_-16px_rgba(28,25,23,0.18)] outline-none data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-open:duration-150 data-closed:duration-150',
             className,
           )}
           {...props}
-        >
-          {props.children}
-          {showArrow && (
-            <PopoverPrimitive.Arrow className="-my-px fill-popover drop--[0_1px_0_hsl(var(--border))]" />
-          )}
-        </PopoverPrimitive.Content>
-      </PopoverPrimitive.Portal>
-    );
-  },
-);
-PopoverContent.displayName = PopoverPrimitive.Content.displayName;
+        />
+      </PopoverPrimitive.Positioner>
+    </PopoverPrimitive.Portal>
+  );
+}
 
-export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger };
+export { Popover, PopoverContent, PopoverTrigger };
