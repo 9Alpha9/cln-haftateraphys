@@ -77,7 +77,7 @@ export function TopbarAccountMenu({
             className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl px-3 text-xs font-medium text-muted-foreground"
           >
             <Compass className="h-3.5 w-3.5 shrink-0" />
-            <span className="font-medium">Panduan Interaktif</span>
+            <span className="font-medium">Panduan Halaman</span>
           </DropdownMenuItem>
         ) : null}
 

@@ -14,7 +14,7 @@ import type { Role } from '@/lib/permissions/roles';
 export function ProductTourTrigger({
   role,
   className,
-  label = 'Panduan Interaktif',
+  label = 'Panduan Halaman',
 }: {
   role: Role;
   className?: string;
