@@ -45,6 +45,7 @@ function DialogContent({
       <DialogOverlay />
       <BaseDialog.Popup
         data-slot="dialog-content"
+        data-overlay-surface=""
         className={cn(
           'fixed left-[50%] top-[50%] z-[80] grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-3.5 sm:p-5 transition-[opacity,scale] duration-200 ease-out data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 sm:rounded-lg',
           className,

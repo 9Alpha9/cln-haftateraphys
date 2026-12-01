@@ -1,5 +1,91 @@
 # REPORT A — DROPDOWN
 
+## Audit 2026-12-01 — "konten dropdown tidak menempel ke tombol saat scroll"
+
+### Penyebab yang ditemukan
+
+1. **`components/ui/app-select.tsx` (penyebab utama).**
+   Select dibangun dengan `@base-ui/react/select` buatan sendiri (bukan
+   `components/ui/dropdown-menu.tsx`). Di Base UI Select, positioner berjalan
+   dalam mode `alignItemWithTrigger` sehingga anchor tracking dimatikan, dan
+   popup memakai `position: fixed` dengan koordinat yang membeku. Terukur di
+   browser: trigger bergeser dari `top 578px` ke `top 459px` saat halaman
+   di-scroll, sementara popup tetap di `top 577px` (melayang 118px dari
+   tombolnya). Select ini juga memasang scroll lock (`useAnchoredPopupScrollLock`)
+   sehingga halaman tidak bisa di-scroll selama daftar opsi terbuka.
+2. **`components/patient/anatomy-system-menu.tsx`.**
+   Memakai `@base-ui/react/menu` langsung dengan class hardcode yang meniru
+   `data-slot="dropdown-menu-content"`, melanggar aturan komponen dropdown global.
+3. **`components/ui/date-picker.tsx` (kalender).**
+   Mengirim `sticky="always"` ke `PopoverContent` Radix. Prop itu milik Floating
+   UI React, bukan Radix, sehingga menjadi atribut DOM tidak valid, sementara
+   `collisionPadding` hardcode (`top: 12, bottom: 96`) tidak mengikuti kebijakan
+   responsif global. Trigger juga memakai `<div>` + `onClick={() => setOpen(true)}`
+   yang bertabrakan dengan toggle Radix (panel tidak bisa ditutup dengan klik
+   ulang pada tombolnya).
+4. **Global (`components/ui/dropdown-menu.tsx`, `popover.tsx`).**
+   Positioning Radix sudah benar (`updatePositionStrategy="always"`, wrapper
+   `position: fixed` + `transform`). Yang belum ada: penanganan layer untuk
+   panel yang dibuka dari dalam drawer/dialog, sehingga konten bisa tertimbun
+   di belakang panel overlay (terlihat seperti "tidak menempel").
+
+### Yang dikerjakan
+
+- `AppSelect` ditulis ulang di atas primitif global `DropdownMenu`
+  (`DropdownMenuRadioGroup` + `DropdownMenuRadioItem` + `DropdownMenuLabel`).
+  API (`value`, `defaultValue`, `onChange`, `options`, `groups`, `name`,
+  `required`, `placeholder`, `disabled`, `size`, `align`, `emptyMessage`,
+  `menuClassName`) dan tampilan dipertahankan, termasuk hidden input nama field
+  agar `FormData` tetap bekerja. Efek: konten menempel ke trigger saat scroll
+  dan halaman tetap bisa di-scroll saat daftar terbuka.
+- `AnatomySystemMenu` memakai `DropdownMenu`/`DropdownMenuRadioGroup` global
+  (dukungan `container` untuk mode fullscreen tetap ada).
+- `DatePicker`: `sticky` dihapus, `collisionPadding` memakai
+  `useResponsiveCollisionPadding()`, trigger menjadi tombol `PopoverTrigger`
+  asChild (anchor = tombol), dan hidden input dipindah ke dalam tombol.
+- Global: `overlay-positioning.ts` menambah `OVERLAY_SURFACE_ATTRIBUTE`,
+  `OVERLAY_Z_INDEX.insideOverlay`, dan `isTriggerInsideOverlay()`.
+  `DropdownMenu`/`Popover` mendeteksi trigger yang berada di dalam
+  `[data-overlay-surface]` lalu menaikkan layer konten ke `90`.
+  `data-overlay-surface` dipasang di GlobalSlideOver, GlobalModal, Dialog, Sheet.
+
+### Hasil verifikasi (browser, /dashboard/profile)
+
+| Kasus | Sebelum | Sesudah |
+| --- | --- | --- |
+| AppSelect: trigger 578 → 459 saat scroll | popup tetap di 577 (lepas 118px) | popup ikut 628 → 509 (selisih konstan) |
+| AppSelect: scroll halaman saat terbuka | terkunci (`scrollY` tetap 0) | halaman scroll normal (`scrollY` 0 → 119) |
+| Kalender: trigger 578 → 459 | menempel | menempel (panel 207 → 88) |
+| Kalender: klik tombol saat terbuka | tidak menutup | menutup (`aria-expanded=false`) |
+| Topbar akun | z-60, menempel | tidak berubah (z-60, menempel) |
+
+Quality gates: `tsc --noEmit` bersih, `eslint` bersih untuk seluruh file yang
+berubah, `vitest run` 119/119 lulus.
+
+## Komponen dropdown yang sudah sesuai (tidak diubah)
+
+- `components/ui/smart-filter-menu.tsx`
+- `components/ui/pagination-bar.tsx`
+- `components/ui/topbar-account-menu.tsx`
+- `components/dashboard/sidebar-account-menu.tsx`
+- `components/dashboard/patient-table-actions.tsx`
+- `components/dashboard/appointment-card.tsx`
+- `components/dashboard/medical-record-actions.tsx` (dan aksi tabel lainnya)
+- `components/ui/notification-inbox-popover.tsx` (Popover global, belum dipakai)
+
+Semuanya sudah memakai primitif global dengan positioning Radix sehingga
+konten menempel ke trigger saat scroll.
+
+## Catatan / di luar scope
+
+- `components/patient/patient-dashboard-shell.tsx` memiliki flyout hover pada
+  sidebar yang sedang collapse (`absolute left-full ...`), bukan dropdown klik.
+  Posisinya relatif terhadap item navigasi di dalam sidebar sehingga tetap
+  menempel saat sidebar di-scroll.
+- `components/ui/select.tsx` adalah wrapper `<select>` native (panel digambar
+  oleh OS/browser), bukan dropdown HTML sehingga tidak bisa lepas dari trigger.
+  Kandidat migrasi ke `AppSelect` bila ingin konsistensi visual penuh.
+
 ## Total Dropdowns Identified: 4 main dropdown components + 12+ popover/select variants
 
 ### Standardized Components (Using Global `DropdownMenu`):
@@ -7,11 +93,14 @@
 - PaginationBar (components/ui/pagination-bar.tsx)
 - Medical Record Actions (components/dashboard/medical-record-actions.tsx)
 - Patient Table Actions (components/dashboard/patient-table-actions.tsx)
+- AppSelect (components/ui/app-select.tsx) — sejak audit 2026-12-01, dibangun di atas `DropdownMenu` global
+- AnatomySystemMenu (components/patient/anatomy-system-menu.tsx) — sejak audit 2026-12-01
 
 ### Custom/Duplicated Implementations:
 - Notification Bell Dropdown (components/dashboard/notification-bell.tsx) - Fixed to use `ghost` variant
 - Smart Filter Menu (components/ui/smart-filter-menu.tsx) - Uses global component
-- App Select (components/ui/app-select.tsx) - Uses global component with proper anchoring
+- App Select (components/ui/app-select.tsx) - Dulu memakai Base UI Select; kini dibangun di atas `DropdownMenu` global (audit 2026-12-01)
+- Anatomy System Menu (components/patient/anatomy-system-menu.tsx) - Dulu memakai Base UI Menu; kini `DropdownMenu` global (audit 2026-12-01)
 
 ### Positioning & Z-index Fixes:
 - Topbar dropdown (`z-[60]`) now properly positioned below header (`z-[55]`)
@@ -38,6 +127,7 @@
 
 ### Remaining Issues:
 - None - all dropdowns now use consistent global component with proper positioning
+  (lihat audit 2026-12-01 di bagian atas untuk perbaikan anchor/scroll terbaru).
 
 ## REPORT B — DRAWER
 

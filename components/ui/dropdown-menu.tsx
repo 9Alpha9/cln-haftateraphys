@@ -5,20 +5,64 @@ import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { Check, ChevronRight } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
-import { TOPBAR_SAFE_AREA_PX, useResponsiveCollisionPadding } from '@/components/ui/overlay-positioning';
+import {
+  OVERLAY_Z_INDEX,
+  TOPBAR_SAFE_AREA_PX,
+  isTriggerInsideOverlay,
+  useResponsiveCollisionPadding,
+} from '@/components/ui/overlay-positioning';
 
 export { TOPBAR_SAFE_AREA_PX };
 
+type DropdownLayerState = {
+  insideOverlay: boolean;
+  setInsideOverlay: (insideOverlay: boolean) => void;
+};
+
+const DropdownLayerContext = React.createContext<DropdownLayerState | null>(null);
+
 function DropdownMenu({ modal = false, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" modal={modal} {...props} />;
+  const [insideOverlay, setInsideOverlay] = React.useState(false);
+  const layer = React.useMemo(() => ({ insideOverlay, setInsideOverlay }), [insideOverlay]);
+
+  return (
+    <DropdownLayerContext.Provider value={layer}>
+      <DropdownMenuPrimitive.Root data-slot="dropdown-menu" modal={modal} {...props} />
+    </DropdownLayerContext.Provider>
+  );
 }
 
 function DropdownMenuPortal({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
   return <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />;
 }
 
-function DropdownMenuTrigger({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
-  return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />;
+function DropdownMenuTrigger({
+  onPointerDown,
+  onKeyDown,
+  ...props
+}: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
+  const layer = React.useContext(DropdownLayerContext);
+
+  const syncLayer = (element: Element | null) => {
+    layer?.setInsideOverlay(isTriggerInsideOverlay(element));
+  };
+
+  return (
+    <DropdownMenuPrimitive.Trigger
+      data-slot="dropdown-menu-trigger"
+      onPointerDown={(event) => {
+        syncLayer(event.currentTarget);
+        onPointerDown?.(event);
+      }}
+      onKeyDown={(event) => {
+        if (!layer?.insideOverlay && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown')) {
+          syncLayer(event.currentTarget);
+        }
+        onKeyDown?.(event);
+      }}
+      {...props}
+    />
+  );
 }
 
 function DropdownMenuContent({
@@ -26,11 +70,13 @@ function DropdownMenuContent({
   sideOffset = 4,
   collisionPadding,
   container,
+  style,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & {
   container?: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>['container'];
 }) {
   const responsivePadding = useResponsiveCollisionPadding();
+  const layer = React.useContext(DropdownLayerContext);
 
   return (
     <DropdownMenuPrimitive.Portal container={container}>
@@ -39,6 +85,7 @@ function DropdownMenuContent({
         sideOffset={sideOffset}
         updatePositionStrategy="always"
         collisionPadding={collisionPadding ?? responsivePadding}
+        style={layer?.insideOverlay ? { ...style, zIndex: OVERLAY_Z_INDEX.insideOverlay } : style}
         className={cn(
           // z-[54]: di bawah topnav (z-[55]) dan sidebar (z-[58]) agar panel
           // dropdown tidak pernah menembus chrome aplikasi, tetapi di atas
