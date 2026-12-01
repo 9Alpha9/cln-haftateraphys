@@ -456,6 +456,73 @@ sisi saat panel terlihat, menolak gap/alignment di luar toleransi subpixel
 `tsc --noEmit` ✅ · ESLint file terkait ✅ · `vitest` 130/130 ✅ ·
 `pnpm test:e2e:overlays` 4/4 ✅ · `pnpm build` ✅.
 
+## Konsolidasi Global & Perbaikan Regresi Top Navigation (2026-12-01, final)
+
+### Golden Reference baru (dipilih pemilik proyek)
+
+**Calendar (DatePicker) dan Input Select versi sekarang = 100% APPROVED.**
+Referensi historis commit `6c6f2a8` (dropdown akun Radix) dicabut sebagai acuan
+posisi; digantikan oleh mekanisme Calendar/Select yang sudah disetujui.
+
+### Penyebab regresi Top Navigation (terbukti)
+
+Trigger dropdown akun berada di header `sticky`. Base UI memakai
+`positionMethod: 'absolute'` secara default → koordinat **dokumen** anchor
+berubah tiap scroll, sehingga panel wajib dihitung ulang engine. Latensi satu
+frame terlihat sebagai panel yang meleset dari trigger.
+
+Pengukuran pada frame yang sama dengan scroll 300px:
+
+| | sebelum | sesudah |
+| --- | --- | --- |
+| Strategi posisi | `absolute` | `fixed` (anchor di konteks sticky/fixed) |
+| Gap pada frame scroll yang sama | **−292px** | **8px** |
+| Gap setelah repositioning | 8 | 8 |
+
+### Perbaikan (terpusat, tanpa duplikasi)
+
+- `components/ui/overlay-positioning.ts` → `components/ui/overlay-positioning.tsx`
+  menjadi **satu-satunya** sumber mekanisme positioning:
+  `OverlayAnchorProvider`, `useOverlayTriggerRef()`, `useOverlayPositioning()`,
+  `useOverlayClamped()`, `resolvePreferredSide()`, `isAnchorInStickyContext()`.
+- `dropdown-menu.tsx`, `popover.tsx`, `select.tsx` sekarang memakai provider +
+  hook yang sama; konteks anchor, pemilihan sisi, collision padding, dan
+  z-index yang sebelumnya diduplikasi di tiga file hilang.
+- `useOverlayPositioning()` memilih `positionMethod` sesuai konteks anchor:
+  `absolute` untuk anchor di aliran dokumen (Kalender/Select — tidak berubah),
+  `fixed` untuk anchor di ancestor `sticky`/`fixed` (Top Navigation, sidebar).
+
+### Bukti tidak ada regresi pada komponen yang disetujui
+
+| Komponen | Viewport | Strategi | Side | Gap | dx | Lebar = trigger |
+| --- | --- | --- | --- | --- | --- | --- |
+| Calendar | 1440×800 | absolute | top | 7.95 | 0 | ya (327) |
+| Calendar | 768×1024 | absolute | top | 7.83 | 0 | ya (280) |
+| Calendar | 390×844 | absolute | top | 8.00 | 0 | ya (328) |
+| Input Select | 1440×900 | absolute | top | 6.47 | 0 | ya (465) |
+| Top Navigation | 1440×900 | fixed | bottom | 8.00 | 0 | — |
+| Top Navigation | 768×1024 | fixed | bottom | 8.00 | 0 | — |
+
+### Duplikasi yang dihapus
+
+- Tiga salinan konteks anchor (anchor + layer overlay) → satu `OverlayAnchorProvider`.
+- Tiga salinan logika pemilihan sisi + collision padding + z-index → satu
+  `useOverlayPositioning()`.
+- `useOverlayRoom` (IntersectionObserver + margin heuristik) → digantikan
+  `useOverlayClamped()` (sinyal dari DOM panel, tanpa angka margin).
+- `usePanelHeight`, `overlaySurfaceProps` (tidak terpakai) → dihapus.
+- CSS var era Radix yang masih tertinggal pada komponen yang sudah dimigrasikan:
+  `var(--radix-dropdown-menu-content-available-height)` di `smart-filter-menu.tsx`
+  dan `anatomy-system-menu.tsx` → diganti `var(--available-height)` (Base UI).
+  Sebelumnya var tersebut tidak resolve, sehingga batas tinggi menu tidak
+  pernah aktif.
+
+### Regression test
+
+`pnpm test:e2e:overlays` — 4 test, termasuk assertion baru: gap dropdown topbar
+harus tetap konstan **pada frame yang sama dengan scroll** (regresi yang
+diperbaiki akan gagal di test ini).
+
 ## REPORT B — DRAWER
 
 ## Confirmed Drawer Closing Animation Bugs Fixed:

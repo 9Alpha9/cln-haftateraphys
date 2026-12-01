@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   OVERLAY_COLLISION_AVOIDANCE,
   isOverlaySide,
+  resolvePositionMethod,
   normalizeCollisionPadding,
   resolvePreferredSide,
   type CollisionPadding,
@@ -133,5 +134,15 @@ describe('OVERLAY_COLLISION_AVOIDANCE', () => {
 
   it('menjaga koreksi hanya pada sumbu alignment (size clamp tetap aktif)', () => {
     expect(OVERLAY_COLLISION_AVOIDANCE.align).toBe('shift');
+  });
+});
+
+describe('resolvePositionMethod', () => {
+  it('memakai absolute untuk anchor di aliran dokumen (Kalender/Select)', () => {
+    expect(resolvePositionMethod(false)).toBe('absolute');
+  });
+
+  it('memakai fixed untuk anchor di konteks sticky/fixed (Top Navigation)', () => {
+    expect(resolvePositionMethod(true)).toBe('fixed');
   });
 });

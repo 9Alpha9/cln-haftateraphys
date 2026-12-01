@@ -7,15 +7,10 @@ import { Check, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   OVERLAY_COLLISION_AVOIDANCE,
-  OVERLAY_Z_INDEX,
   TOPBAR_SAFE_AREA_PX,
-  normalizeCollisionPadding,
-  resolvePreferredSide,
-  useOverlayAnchor,
+  OverlayAnchorProvider,
+  useOverlayPositioning,
   useOverlayTriggerRef,
-  useResponsiveCollisionPadding,
-  type CollisionPadding,
-  type OverlayAnchorControls,
   type OverlaySide,
 } from '@/components/ui/overlay-positioning';
 
@@ -35,22 +30,11 @@ export { TOPBAR_SAFE_AREA_PX };
  *   lagi terlihat di area tampak.
  */
 
-const OverlayControlsContext = React.createContext<OverlayAnchorControls | null>(null);
-const OverlayStateContext = React.createContext<{ anchor: HTMLElement | null; insideOverlay: boolean }>({
-  anchor: null,
-  insideOverlay: false,
-});
-
 function DropdownMenu({ modal = false, ...props }: MenuPrimitive.Root.Props) {
-  const { anchor, insideOverlay, controls } = useOverlayAnchor();
-  const state = React.useMemo(() => ({ anchor, insideOverlay }), [anchor, insideOverlay]);
-
   return (
-    <OverlayControlsContext.Provider value={controls}>
-      <OverlayStateContext.Provider value={state}>
-        <MenuPrimitive.Root data-slot="dropdown-menu" modal={modal} {...props} />
-      </OverlayStateContext.Provider>
-    </OverlayControlsContext.Provider>
+    <OverlayAnchorProvider>
+      <MenuPrimitive.Root data-slot="dropdown-menu" modal={modal} {...props} />
+    </OverlayAnchorProvider>
   );
 }
 
@@ -59,8 +43,7 @@ function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
 }
 
 function DropdownMenuTrigger({ ref, ...props }: MenuPrimitive.Trigger.Props) {
-  const controls = React.useContext(OverlayControlsContext);
-  const handleRef = useOverlayTriggerRef(controls, ref);
+  const handleRef = useOverlayTriggerRef(ref);
 
   return <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" ref={handleRef} {...props} />;
 }
@@ -86,35 +69,31 @@ function DropdownMenuContent({
   className,
   ...props
 }: DropdownMenuContentProps) {
-  const responsivePadding = useResponsiveCollisionPadding();
-  const { anchor, insideOverlay } = React.useContext(OverlayStateContext);
-  const padding: CollisionPadding = normalizeCollisionPadding(collisionPadding, responsivePadding);
-
-  // Sisi dipilih sekali (saat anchor sudah terbaca) lalu dipakai tetap.
-  const [preferredSide, setPreferredSide] = React.useState<OverlaySide | null>(null);
-  if (!side && !preferredSide && anchor) {
-    const offset = typeof sideOffset === 'number' ? sideOffset : 0;
-    setPreferredSide(resolvePreferredSide(anchor, padding, offset));
-  }
-  const resolvedSide = side ?? preferredSide ?? 'bottom';
+  const positioning = useOverlayPositioning({
+    layer: 'dropdown',
+    collisionPadding,
+    requestedSide: side ?? null,
+    sideOffset: typeof sideOffset === 'number' ? sideOffset : 0,
+    defaultTopPadding: TOPBAR_SAFE_AREA_PX,
+  });
 
   return (
     <MenuPrimitive.Portal container={container}>
       <MenuPrimitive.Positioner
-        side={resolvedSide}
+        side={positioning.side}
         align={align}
         alignOffset={alignOffset}
         sideOffset={sideOffset}
-        collisionPadding={padding}
+        positionMethod={positioning.positionMethod}
+        collisionPadding={positioning.collisionPadding}
         collisionAvoidance={OVERLAY_COLLISION_AVOIDANCE}
         className={cn(
           // z-[54]: di bawah topnav (z-[55]) dan sidebar (z-[58]), di atas
           // konten halaman, di bawah dialog (z-[80]) dan drawer (z-60+).
-          // Trigger di dalam overlay dinaikkan ke z-[90] (lihat di bawah).
+          // Trigger di dalam overlay dinaikkan ke z-[90] (lihat useOverlayPositioning).
           'isolate z-[54] outline-none data-[anchor-hidden]:invisible',
-          insideOverlay && 'z-[90]',
         )}
-        style={zIndex !== undefined ? { zIndex } : undefined}
+        style={{ zIndex: zIndex ?? positioning.zIndex }}
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"

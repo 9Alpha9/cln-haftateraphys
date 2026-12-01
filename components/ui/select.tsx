@@ -7,13 +7,10 @@ import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   OVERLAY_COLLISION_AVOIDANCE,
-  normalizeCollisionPadding,
-  resolvePreferredSide,
-  useOverlayAnchor,
+  TOPBAR_SAFE_AREA_PX,
+  OverlayAnchorProvider,
+  useOverlayPositioning,
   useOverlayTriggerRef,
-  useResponsiveCollisionPadding,
-  type CollisionPadding,
-  type OverlayAnchorControls,
   type OverlaySide,
 } from '@/components/ui/overlay-positioning';
 
@@ -29,24 +26,13 @@ import {
  * panel dibatasi `--available-height` + internal scroll.
  */
 
-const OverlayControlsContext = React.createContext<OverlayAnchorControls | null>(null);
-const OverlayStateContext = React.createContext<{ anchor: HTMLElement | null; insideOverlay: boolean }>({
-  anchor: null,
-  insideOverlay: false,
-});
-
 function Select<Value, Multiple extends boolean | undefined = false>(
   props: SelectPrimitive.Root.Props<Value, Multiple>,
 ) {
-  const { anchor, insideOverlay, controls } = useOverlayAnchor();
-  const state = React.useMemo(() => ({ anchor, insideOverlay }), [anchor, insideOverlay]);
-
   return (
-    <OverlayControlsContext.Provider value={controls}>
-      <OverlayStateContext.Provider value={state}>
-        <SelectPrimitive.Root data-slot="select" {...props} />
-      </OverlayStateContext.Provider>
-    </OverlayControlsContext.Provider>
+    <OverlayAnchorProvider>
+      <SelectPrimitive.Root data-slot="select" {...props} />
+    </OverlayAnchorProvider>
   );
 }
 
@@ -71,8 +57,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
 }
 
 function SelectTrigger({ ref, className, children, ...props }: SelectPrimitive.Trigger.Props) {
-  const controls = React.useContext(OverlayControlsContext);
-  const handleRef = useOverlayTriggerRef(controls, ref);
+  const handleRef = useOverlayTriggerRef(ref);
 
   return (
     <SelectPrimitive.Trigger
@@ -115,17 +100,15 @@ function SelectContent({
   container,
   ...props
 }: SelectContentProps) {
-  const responsivePadding = useResponsiveCollisionPadding();
-  const { anchor, insideOverlay } = React.useContext(OverlayStateContext);
-  const padding: CollisionPadding = normalizeCollisionPadding(collisionPadding, responsivePadding);
-
-  // Sisi dipilih sekali (saat anchor sudah terbaca) lalu dipakai tetap.
-  const [preferredSide, setPreferredSide] = React.useState<OverlaySide | null>(null);
-  if (!side && !preferredSide && anchor) {
-    const offset = typeof sideOffset === 'number' ? sideOffset : 0;
-    setPreferredSide(resolvePreferredSide(anchor, padding, offset));
-  }
-  const resolvedSide = side ?? preferredSide ?? 'bottom';
+  const positioning = useOverlayPositioning({
+    layer: 'popover',
+    collisionPadding,
+    requestedSide: side ?? null,
+    sideOffset: typeof sideOffset === 'number' ? sideOffset : 0,
+    defaultTopPadding: TOPBAR_SAFE_AREA_PX,
+  });
+  const resolvedSide = positioning.side;
+  const padding = positioning.collisionPadding;
 
   return (
     <SelectPrimitive.Portal container={container}>
@@ -135,12 +118,11 @@ function SelectContent({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
+        positionMethod={positioning.positionMethod}
         collisionPadding={padding}
         collisionAvoidance={OVERLAY_COLLISION_AVOIDANCE}
-        className={cn(
-          'isolate z-[70] outline-none data-[anchor-hidden]:invisible',
-          insideOverlay && 'z-[90]',
-        )}
+        className="isolate z-[70] outline-none data-[anchor-hidden]:invisible"
+        style={{ zIndex: positioning.zIndex }}
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
