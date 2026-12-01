@@ -22,7 +22,6 @@ import { Button } from '@/components/ui/button';
 import { ChangePasswordForm } from '@/components/dashboard/change-password-form';
 import { EmailVerificationCard } from '@/components/auth/email-verification-card';
 import { DatePicker } from '@/components/ui/date-picker';
-import { AppSelect } from '@/components/ui/app-select';
 import { ImageCropModal } from '@/components/ui/image-crop-modal';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -30,6 +29,14 @@ import { useWilayahIndonesia } from '@/lib/use-wilayah-indonesia';
 import type { PatientProfileInput } from '@/lib/validators/patient-profile';
 import { updateCurrentPatientProfile } from '@/server/actions/patient-profile';
 import { toast } from 'sonner';
+import { AppSelect } from '@/components/ui/app-select';
+import { Textarea } from '@/components/ui/textarea';
+import {
+  EMERGENCY_CONTACT_RELATIONSHIP_OPTIONS,
+  OTHER_RELATIONSHIP_VALUE,
+  matchEmergencyContactRelationship,
+  resolveEmergencyContactRelationship,
+} from '@/lib/emergency-contact';
 
 type Props = {
   initialValues: Partial<PatientProfileInput>;
@@ -54,8 +61,9 @@ const SECTIONS: {
   { id: 'keamanan', label: 'Keamanan', description: 'Kata sandi dan akses akun', icon: Lock },
 ];
 
-const fieldClass =
-  'h-11 rounded-xl border-border bg-card text-sm shadow-none focus-visible:border-[var(--hafta-org-300)] focus-visible:ring-[var(--hafta-org-100)]';
+// Styling state (border default, active border oranye, focus ring) diwarisi
+// dari komponen global Input — jangan diduplikasi di sini.
+const fieldClass = 'h-11 rounded-xl bg-card text-sm shadow-none';
 const labelClass = 'text-xs font-semibold text-muted-foreground';
 
 function calculateAge(dateOfBirth?: string) {
@@ -68,6 +76,12 @@ function calculateAge(dateOfBirth?: string) {
   if (month < 0 || (month === 0 && today.getDate() < birth.getDate())) age -= 1;
   return `${age} tahun`;
 }
+
+/** Form profil + state UI untuk hubungan kontak darurat (pilihan + isian khusus). */
+type PatientProfileFormValues = PatientProfileInput & {
+  emergencyContactRelationshipChoice: string;
+  emergencyContactRelationshipOther: string;
+};
 
 function Field({
   label,
@@ -115,6 +129,8 @@ export function PatientProfileTabs({
     loadingRegencies,
   } = useWilayahIndonesia();
 
+  const initialRelationship = matchEmergencyContactRelationship(initialValues.emergencyContactRelationship);
+
   const {
     register,
     handleSubmit,
@@ -122,14 +138,16 @@ export function PatientProfileTabs({
     reset,
     control,
     formState: { errors, isDirty },
-  } = useForm<PatientProfileInput>({
+  } = useForm<PatientProfileFormValues>({
     defaultValues: {
       ...initialValues,
       avatarKey: (initialValues as { avatarKey?: string })?.avatarKey ?? initialAvatarUrl ?? '',
+      emergencyContactRelationshipChoice: initialRelationship.choice,
+      emergencyContactRelationshipOther: initialRelationship.other,
     },
   });
 
-  const values = useWatch({ control }) as PatientProfileInput;
+  const values = useWatch({ control }) as PatientProfileFormValues;
   const fullName = values.fullName || initialValues.fullName || userName || 'Pasien';
   const dateOfBirth = values.dateOfBirth ?? '';
   const completionFields = [
@@ -142,7 +160,10 @@ export function PatientProfileTabs({
     values.addressCity,
     values.addressLine,
     values.emergencyContactName,
-    values.emergencyContactRelationship,
+    resolveEmergencyContactRelationship(
+      values.emergencyContactRelationshipChoice,
+      values.emergencyContactRelationshipOther,
+    ),
     values.emergencyContactPhone,
   ];
   const completion = Math.round(
@@ -175,13 +196,26 @@ export function PatientProfileTabs({
     reader.readAsDataURL(file);
   }
 
-  function onSubmit(data: PatientProfileInput) {
+  function onSubmit(data: PatientProfileFormValues) {
+    const relationship = resolveEmergencyContactRelationship(
+      data.emergencyContactRelationshipChoice,
+      data.emergencyContactRelationshipOther,
+    );
+    const payload: PatientProfileInput = {
+      ...data,
+      emergencyContactRelationship: relationship,
+    };
+
     startTransition(async () => {
       try {
-        await updateCurrentPatientProfile(data);
+        await updateCurrentPatientProfile(payload);
         toast.success('Profil berhasil diperbarui.');
-        const nextAvatar = data.avatarKey || avatarPreview || null;
-        reset(data);
+        const nextAvatar = payload.avatarKey || avatarPreview || null;
+        reset({
+          ...payload,
+          emergencyContactRelationshipChoice: matchEmergencyContactRelationship(relationship).choice,
+          emergencyContactRelationshipOther: matchEmergencyContactRelationship(relationship).other,
+        });
         setAvatarPreview(nextAvatar);
         window.dispatchEvent(new CustomEvent('hafta:avatar', { detail: { avatarUrl: nextAvatar } }));
         router.refresh();
@@ -199,6 +233,8 @@ export function PatientProfileTabs({
     reset({
       ...initialValues,
       avatarKey: (initialValues as { avatarKey?: string })?.avatarKey ?? initialAvatarUrl ?? '',
+      emergencyContactRelationshipChoice: initialRelationship.choice,
+      emergencyContactRelationshipOther: initialRelationship.other,
     });
     setAvatarPreview(initialAvatarUrl ?? null);
     const initialProvince = provinces.find((province) => province.name === initialValues.addressProvince);
@@ -562,9 +598,9 @@ export function PatientProfileTabs({
                     hint="Sertakan nama jalan, nomor, RT/RW, kelurahan, dan kecamatan."
                     className="sm:col-span-2"
                   >
-                    <textarea
+                    <Textarea
                       disabled={pending}
-                      className="flex min-h-28 w-full resize-none rounded-xl border border-border bg-card px-3 py-2.5 text-sm leading-relaxed outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-[var(--hafta-org-300)] focus-visible:ring-2 focus-visible:ring-[var(--hafta-org-100)] disabled:cursor-not-allowed disabled:bg-[var(--hafta-50)] disabled:text-muted-foreground"
+                      className="min-h-28 resize-none rounded-xl bg-card px-3 py-2.5 leading-relaxed disabled:bg-[var(--hafta-50)] disabled:text-muted-foreground"
                       placeholder="Jl. Nama Jalan No. RT/RW, Kelurahan, Kecamatan"
                       {...register('addressLine')}
                     />
@@ -582,13 +618,50 @@ export function PatientProfileTabs({
                       {...register('emergencyContactName')}
                     />
                   </Field>
-                  <Field label="Hubungan">
-                    <Input
-                      disabled={pending}
-                      className={fieldClass}
-                      placeholder="Orang tua / Pasangan / Saudara"
-                      {...register('emergencyContactRelationship')}
+                  <Field
+                    label="Hubungan"
+                    hint={
+                      values.emergencyContactRelationshipChoice === OTHER_RELATIONSHIP_VALUE
+                        ? 'Isi hubungan secara spesifik, atau kosongkan untuk mengosongkan.'
+                        : undefined
+                    }
+                  >
+                    <Controller
+                      control={control}
+                      name="emergencyContactRelationshipChoice"
+                      render={({ field }) => (
+                        <AppSelect
+                          id="emergencyContactRelationshipChoice"
+                          value={field.value}
+                          onChange={field.onChange}
+                          disabled={pending}
+                          placeholder="Pilih hubungan"
+                          aria-label="Hubungan kontak darurat"
+                          triggerClassName={cn(fieldClass)}
+                          options={EMERGENCY_CONTACT_RELATIONSHIP_OPTIONS.map((option) => ({
+                            value: option,
+                            label: option,
+                          }))}
+                        />
+                      )}
                     />
+                    {values.emergencyContactRelationshipChoice === OTHER_RELATIONSHIP_VALUE ? (
+                      <Controller
+                        control={control}
+                        name="emergencyContactRelationshipOther"
+                        render={({ field }) => (
+                          <Input
+                            value={field.value}
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                            disabled={pending}
+                            className={cn(fieldClass)}
+                            placeholder="Tulis hubungan secara spesifik"
+                            aria-label="Hubungan lainnya"
+                          />
+                        )}
+                      />
+                    ) : null}
                   </Field>
                   <Field label="Nomor telepon kontak" className="sm:col-span-2">
                     <div className="relative">

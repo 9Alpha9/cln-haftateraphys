@@ -24,6 +24,7 @@ import { archivePatientIntake } from '@/server/actions/intake-review';
 import { IntakeDetailDrawer } from '@/components/dashboard/intake/intake-detail-drawer';
 import { cn } from '@/lib/utils';
 import { SmartFilterMenu } from '@/components/ui/smart-filter-menu';
+import { Input } from '@/components/ui/input';
 
 export type IntakeRowItem = {
   id: string;
@@ -160,12 +161,12 @@ export function IntakeManagementTable({
       <div className="flex items-center gap-2">
         <div className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <input
+          <Input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari pasien atau keluhan..."
-            className="h-10 w-full rounded-full border border-border bg-card pl-10 pr-10 text-xs text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35 sm:text-[13px]"
+            className="h-10 w-full rounded-full bg-card pl-10 pr-10 text-xs sm:text-[13px]"
           />
           {searchQuery ? (
             <button

@@ -369,7 +369,7 @@ export function PatientBookingPanel({
               onChange={(event) => setTherapistQuery(event.target.value)}
               placeholder="Cari nama fisioterapis..."
               aria-label="Cari fisioterapis"
-              className="h-9 w-full rounded-full border border-border bg-card pl-9 pr-3 text-xs text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35"
+              className="h-9 w-full rounded-full border border-border bg-card pl-9 pr-3 text-xs text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-input-focus focus:ring-4 focus:ring-input-ring"
             />
           </div>
         ) : null}

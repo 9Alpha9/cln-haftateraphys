@@ -6,6 +6,7 @@ import { Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AppSelect } from '@/components/ui/app-select';
 import { FilterPendingBar, SmartFilterMenu } from '@/components/ui/smart-filter-menu';
+import { Input } from '@/components/ui/input';
 
 export function MedicalRecordFilters({
   initialSearch = '',
@@ -48,13 +49,13 @@ export function MedicalRecordFilters({
     <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-[1fr_10rem_10rem_auto]">
       <div className="relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <input
+        <Input
           name="q"
           type="text"
           defaultValue={initialSearch}
           disabled={pending}
           placeholder="Cari nama pasien..."
-          className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 disabled:opacity-50"
+          className="h-10 pl-9 pr-3"
         />
       </div>
       <AppSelect

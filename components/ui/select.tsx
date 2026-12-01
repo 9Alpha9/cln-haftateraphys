@@ -64,9 +64,9 @@ function SelectTrigger({ ref, className, children, ...props }: SelectPrimitive.T
       data-slot="select-trigger"
       ref={handleRef}
       className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-stone-200/90 bg-white px-3 py-2 text-left text-sm text-[#181700] transition-colors outline-none',
-        'hover:border-stone-300 focus-visible:border-[var(--hafta-950)] focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-60 data-placeholder:text-stone-400',
+        'group flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-input bg-background px-3 py-2 text-left text-sm text-foreground transition-colors outline-none',
+        'hover:border-input-hover/50 focus-visible:border-input-focus focus-visible:ring-4 focus-visible:ring-input-ring',
+        'data-disabled:cursor-not-allowed data-disabled:opacity-60 data-placeholder:text-muted-foreground',
         className,
       )}
       {...props}

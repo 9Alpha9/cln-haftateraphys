@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { AppSelect } from '@/components/ui/app-select';
 import { DatePicker } from '@/components/ui/date-picker';
 import { createInternalCalendarEvent } from '@/server/actions/internal-calendar-events';
+import { Textarea } from '@/components/ui/textarea';
 
 export function InternalCalendarEventForm() {
   const [pending, startTransition] = useTransition();
@@ -112,12 +113,12 @@ export function InternalCalendarEventForm() {
       </div>
       <div className="space-y-2">
         <Label htmlFor="description">Deskripsi</Label>
-        <textarea
+        <Textarea
           id="description"
           name="description"
           placeholder="Contoh: lokasi, peserta, atau catatan untuk tim (opsional)"
           disabled={pending}
-          className="flex min-h-28 w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm leading-relaxed focus-visible:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
+          className="min-h-28 rounded-xl leading-relaxed"
         />
       </div>
       <div className="flex items-start gap-3 rounded-xl border border-[var(--hafta-org-200)] bg-[var(--hafta-org-50)]/40 p-3.5 text-sm sm:p-4">

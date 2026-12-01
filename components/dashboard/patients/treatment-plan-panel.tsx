@@ -21,6 +21,7 @@ import { useToast } from '@/components/ui/toast';
 import { saveTreatmentPlan } from '@/server/actions/treatment-plans';
 import type { TreatmentPlanView } from '@/server/queries/treatment-plans';
 import { cn } from '@/lib/utils';
+import { Textarea } from '@/components/ui/textarea';
 
 function formatDate(value: Date | null) {
   if (!value) return null;
@@ -292,25 +293,25 @@ function TreatmentPlanForm({
 
         <label className="block space-y-1.5">
           <span className="text-xs font-semibold text-muted-foreground">Tujuan terapi</span>
-          <textarea
+          <Textarea
             value={goals}
             onChange={(e) => setGoals(e.target.value)}
             rows={3}
             placeholder="Contoh: mengurangi nyeri, meningkatkan ROM, kembali beraktivitas."
             required
-            className="w-full resize-y rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-100)]"
+            className="w-full resize-y rounded-xl bg-card px-3.5 py-2.5 text-sm leading-relaxed"
           />
         </label>
 
         <label className="block space-y-1.5">
           <span className="text-xs font-semibold text-muted-foreground">Rencana intervensi</span>
-          <textarea
+          <Textarea
             value={interventions}
             onChange={(e) => setInterventions(e.target.value)}
             rows={4}
             placeholder="Modalitas, terapi manual, latihan, edukasi, dan progresi."
             required
-            className="w-full resize-y rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-100)]"
+            className="w-full resize-y rounded-xl bg-card px-3.5 py-2.5 text-sm leading-relaxed"
           />
         </label>
 
@@ -340,12 +341,12 @@ function TreatmentPlanForm({
 
         <label className="block space-y-1.5">
           <span className="text-xs font-semibold text-muted-foreground">Precaution / perhatian</span>
-          <textarea
+          <Textarea
             value={precautions}
             onChange={(e) => setPrecautions(e.target.value)}
             rows={2}
             placeholder="Kontraindikasi atau batasan yang perlu diperhatikan."
-            className="w-full resize-y rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-100)]"
+            className="w-full resize-y rounded-xl bg-card px-3.5 py-2.5 text-sm leading-relaxed"
           />
         </label>
 
