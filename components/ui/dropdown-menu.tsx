@@ -9,26 +9,52 @@ import {
   OVERLAY_Z_INDEX,
   TOPBAR_SAFE_AREA_PX,
   isTriggerInsideOverlay,
+  normalizeCollisionPadding,
+  resolvePreferredSide,
   useResponsiveCollisionPadding,
+  type OverlaySide,
 } from '@/components/ui/overlay-positioning';
 
 export { TOPBAR_SAFE_AREA_PX };
 
-type DropdownLayerState = {
-  insideOverlay: boolean;
-  setInsideOverlay: (insideOverlay: boolean) => void;
+/**
+ * Dua konteks dengan tugas berbeda:
+ *
+ * - `DropdownControlsContext` stabil dan dipakai trigger untuk melaporkan
+ *   elemen anchor + layer overlay.
+ * - `DropdownAnchorContext` berisi elemen anchor sebagai state supaya konten
+ *   ikut re-render saat elemennya sudah terpasang.
+ */
+type DropdownControls = {
+  setAnchor: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
+  setInsideOverlay: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-const DropdownLayerContext = React.createContext<DropdownLayerState | null>(null);
+type DropdownState = {
+  anchor: HTMLElement | null;
+  insideOverlay: boolean;
+};
+
+const DropdownControlsContext = React.createContext<DropdownControls | null>(null);
+const DropdownStateContext = React.createContext<DropdownState>({ anchor: null, insideOverlay: false });
+
+function setRefValue<T>(ref: React.Ref<T> | undefined, value: T | null) {
+  if (typeof ref === 'function') ref(value);
+  else if (ref) (ref as React.RefObject<T | null>).current = value;
+}
 
 function DropdownMenu({ modal = false, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
+  const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
   const [insideOverlay, setInsideOverlay] = React.useState(false);
-  const layer = React.useMemo(() => ({ insideOverlay, setInsideOverlay }), [insideOverlay]);
+  const controls = React.useMemo<DropdownControls>(() => ({ setAnchor, setInsideOverlay }), []);
+  const state = React.useMemo<DropdownState>(() => ({ anchor, insideOverlay }), [anchor, insideOverlay]);
 
   return (
-    <DropdownLayerContext.Provider value={layer}>
-      <DropdownMenuPrimitive.Root data-slot="dropdown-menu" modal={modal} {...props} />
-    </DropdownLayerContext.Provider>
+    <DropdownControlsContext.Provider value={controls}>
+      <DropdownStateContext.Provider value={state}>
+        <DropdownMenuPrimitive.Root data-slot="dropdown-menu" modal={modal} {...props} />
+      </DropdownStateContext.Provider>
+    </DropdownControlsContext.Provider>
   );
 }
 
@@ -37,25 +63,38 @@ function DropdownMenuPortal({ ...props }: React.ComponentProps<typeof DropdownMe
 }
 
 function DropdownMenuTrigger({
+  ref,
   onPointerDown,
   onKeyDown,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
-  const layer = React.useContext(DropdownLayerContext);
+  const controls = React.useContext(DropdownControlsContext);
+
+  const handleRef = React.useCallback(
+    (node: HTMLButtonElement | null) => {
+      if (node && controls) {
+        controls.setAnchor((current) => (current === node ? current : node));
+        controls.setInsideOverlay(isTriggerInsideOverlay(node));
+      }
+      setRefValue(ref, node);
+    },
+    [controls, ref],
+  );
 
   const syncLayer = (element: Element | null) => {
-    layer?.setInsideOverlay(isTriggerInsideOverlay(element));
+    controls?.setInsideOverlay(isTriggerInsideOverlay(element));
   };
 
   return (
     <DropdownMenuPrimitive.Trigger
       data-slot="dropdown-menu-trigger"
+      ref={handleRef}
       onPointerDown={(event) => {
         syncLayer(event.currentTarget);
         onPointerDown?.(event);
       }}
       onKeyDown={(event) => {
-        if (!layer?.insideOverlay && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown')) {
+        if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
           syncLayer(event.currentTarget);
         }
         onKeyDown?.(event);
@@ -67,6 +106,7 @@ function DropdownMenuTrigger({
 
 function DropdownMenuContent({
   className,
+  side,
   sideOffset = 4,
   collisionPadding,
   container,
@@ -76,16 +116,32 @@ function DropdownMenuContent({
   container?: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>['container'];
 }) {
   const responsivePadding = useResponsiveCollisionPadding();
-  const layer = React.useContext(DropdownLayerContext);
+  const { anchor, insideOverlay } = React.useContext(DropdownStateContext);
+  const padding = normalizeCollisionPadding(collisionPadding, responsivePadding);
+
+  /**
+   * Sisi penempatan dipilih sekali dari geometri anchor lalu dipakai sebagai
+   * preferensi tetap, supaya menu tidak berpindah sisi saat halaman scroll.
+   * Menu relatif pendek: engine tetap boleh menggeser/membatasi ukuran, dan
+   * `hideWhenDetached` menyembunyikan menu saat anchor keluar dari area tampak.
+   */
+  const [anchorSide, setAnchorSide] = React.useState<OverlaySide | null>(null);
+  if (!anchorSide && anchor) setAnchorSide(resolvePreferredSide(anchor, padding, sideOffset));
+  const resolvedSide = side ?? anchorSide ?? null;
 
   return (
     <DropdownMenuPrimitive.Portal container={container}>
       <DropdownMenuPrimitive.Content
         data-slot="dropdown-menu-content"
+        side={resolvedSide ?? undefined}
         sideOffset={sideOffset}
         updatePositionStrategy="always"
-        collisionPadding={collisionPadding ?? responsivePadding}
-        style={layer?.insideOverlay ? { ...style, zIndex: OVERLAY_Z_INDEX.insideOverlay } : style}
+        collisionPadding={padding}
+        hideWhenDetached
+        style={{
+          ...style,
+          ...(insideOverlay ? { zIndex: OVERLAY_Z_INDEX.insideOverlay } : null),
+        }}
         className={cn(
           // z-[54]: di bawah topnav (z-[55]) dan sidebar (z-[58]) agar panel
           // dropdown tidak pernah menembus chrome aplikasi, tetapi di atas

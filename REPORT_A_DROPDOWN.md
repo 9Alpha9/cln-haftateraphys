@@ -166,6 +166,126 @@ Pengukuran ulang di `/dashboard/profile` (viewport 390/1024/1440/1920):
 | Ganti ke tampilan bulan/tahun | tepi kiri/kanan tetap, sisi yang menempel ke trigger tidak bergeser (bottom 571 → 570) |
 | Panel lebih tinggi dari ruang bawah | flip otomatis ke atas field dengan celah 8px (perilaku standar popover) |
 
+## Audit mendalam 2026-12-01 — positioning kalender saat scroll (Radix flip + size clamp)
+
+### Reproduksi (runtime, sebelum perbaikan)
+
+Halaman: USER → Akun → Data Saya → Identitas Diri → Tanggal Lahir.
+Metode: buka kalender, scroll 0 → max dengan langkah 1px, rekam
+`data-side`, tinggi panel, `gap` (jarak trigger→panel), dan `dx` (offset lateral)
+tiap frame.
+
+| Viewport | Side selama scroll | Tinggi panel | Gap |
+| --- | --- | --- | --- |
+| 1440×760 | `top` → `bottom` pada scroll 192 | 364 (konstan) | 7.95 |
+| 1440×700 | `top` → `bottom` pada scroll 222 | 277–364 (berubah) | 7.5–8.4 |
+| 1920×1000 | `top` → `bottom` pada scroll 132 | 364 | 7.55–7.95 |
+
+Kesimpulan pengukuran: `gap` dan `dx` sebenarnya stabil, tetapi **sisi penempatan
+berpindah di tengah scroll** dan pada viewport rendah **tinggi panel ikut
+mengecil/membesar tiap frame**. Dua hal itulah yang terbaca sebagai panel
+"melayang/berpindah".
+
+### Root cause (terbukti dari source dependency terpasang)
+
+1. `@radix-ui/react-popper` selalu memasang middleware `flip()` saat
+   `avoidCollisions` aktif, dan `autoUpdate` (dipanggil tiap scroll) menghitung
+   ulang placement. Saat ruang di sisi aktif menyusut melewati tinggi panel,
+   `flip` memindahkan panel ke sisi seberang — Lompatan ±400px.
+2. `@radix-ui/react-popper` juga memasang `size()` yang menulis
+   `--radix-popper-available-height`; kelas global
+   `max-h-[var(--radix-popover-content-available-height)]` membuat tinggi panel
+   mengikuti ruang yang tersedia **setiap frame scroll** → panel menyusut/membesar.
+3. Tidak ada mekanisme yang menyembunyikan panel ketika trigger keluar layar,
+   sehingga panel bisa tertinggal sendiri (fixed) tanpa anchor.
+4. Dropdown top navigation terlihat stabil karena trigger-nya `sticky` — tidak
+   pernah bergerak relatif viewport, jadi `flip` tidak pernah terpicu. Ini
+   menjelaskan perbedaan perilaku yang dilaporkan.
+
+Catatan: percobaan "mengunci sisi dengan collisionPadding besar" ditolak karena
+membuat boundary `size()` terbalik (available-height negatif; menu filter
+kolaps 12px) — sudah dibuang, bukan solusi yang dipakai.
+
+### Perbaikan yang dipakai (terpusat, tanpa workaround per halaman)
+
+`components/ui/overlay-positioning.ts`
+- `resolvePreferredSide()`: memilih sisi sekali dari geometri anchor aktual
+  (ruang atas vs bawah, padding chrome + sideOffset). Sisi ini dipakai tetap.
+- `usePanelHeight()`: mengukur tinggi render panel dari DOM (ResizeObserver).
+- `usePanelClearance()`: IntersectionObserver + `rootMargin` dari tinggi panel
+  aktual menentukan apakah panel masih muat utuh di sisinya. Tanpa scroll
+  listener, tanpa rAF loop, tanpa koordinat layar hardcode.
+- `normalizeCollisionPadding()`: normalisasi padding engine (number/partial).
+
+`components/ui/popover.tsx`
+- Root menyediakan anchor + layer overlay lewat state stabil (bukan ref saat
+  render); trigger melaporkan elemen anchor + `data-overlay-surface`.
+- Content memakai `side` hasil `resolvePreferredSide` (stabil) dan menyembunyikan
+  diri (`visibility: hidden`) ketika `usePanelClearance` menyatakan panel tidak
+  lagi muat — bukan mengecil, bukan berpindah sisi, dan tidak tertinggal.
+  Ini yang dipakai kalender (panel tinggi, flip-nya paling mengganggu).
+- `updatePositionStrategy="always"` dipertahankan.
+
+`components/ui/dropdown-menu.tsx`
+- Root/trigger sama (anchor + layer overlay via state stabil), `side` stabil
+  dari `resolvePreferredSide`, dan `hideWhenDetached` (API resmi Radix) supaya
+  menu tidak tertinggal saat anchor keluar area tampak.
+- Menu tidak memakai aturan "sembunyikan saat tidak muat" karena menu pendek:
+  aturan itu akan menyembunyikan menu terlalu dini. Engine tetap boleh
+  shift/size untuk menu.
+
+Perilaku hasil:
+- Selama panel muat: menempel dengan gap konstan, tinggi konstan, sisi konstan.
+- Saat ruang tidak cukup: panel disembunyikan rapi (bukan clamp/flip).
+- Scroll balik: panel muncul lagi di sisi yang sama.
+- Jika panel memang lebih tinggi dari ruang sejak dibuka (viewport sangat
+  pendek), fallback: engine membatasi tinggi + internal scroll.
+
+### Bukti runtime sesudah perbaikan (wheel nyata, bukan rAF buatan)
+
+| Viewport | Visible flip | Tinggi (saat terlihat) | Gap | dx |
+| --- | --- | --- | --- | --- |
+| 1440×760 | 0 | 364–364 | 7.95 | 0 |
+| 1440×700 | 0 | 364–364 | 7.95 | 0 |
+| 1280×800 | 0 | 364–364 | 7.95 | −0.33 (subpixel) |
+| 390×844 (mobile) | 0 | 364 (fallback 348 saat ruang sempit) | 8 | 0 |
+
+Contoh urutan scroll 1440×760 (wheel 30px/step): `y=30 visible top h=364 gap=7.95`
+→ `y=60 visible top h=364 gap=7.95` → `y=90 hidden` (sebelum flip/clamp apa pun)
+→ panel flip terjadi saat sudah tersembunyi.
+
+### Audit repository-wide (inventaris overlay)
+
+| Komponen global | Consumer |
+| --- | --- |
+| `DropdownMenu` | `appointment-card`, `patient-table-actions`, `sidebar-account-menu`, `topbar-account-menu`, `smart-filter-menu`, `pagination-bar`, `anatomy-system-menu`, `app-select` |
+| `Popover` | `date-picker`, `notification-inbox-popover` |
+| `AppSelect` | `appointment-create-form`, `appointment-form-fields`, `create-patient-form`, `documents-manager`, `therapist-assign-control`, `medical-record-form-drawer`, `therapist-schedule-manager`, `patient-profile-tabs` |
+| `DatePicker` | `appointment-form-fields`, `internal-calendar-event-form`, `home-program-panel`, `treatment-plan-panel`, `therapist-schedule-manager`, `patient-profile-tabs`, `therapy-schedule-form` |
+| `SmartFilterMenu` | filter jadwal/terapi/dokumen/intake/rekam medis/progress/users |
+
+Tidak ada lagi import langsung `@radix-ui/react-dropdown-menu`,
+`@base-ui/react/menu`, atau `@base-ui/react/select` di luar komponen global
+(diverifikasi via grep). Flyout hover pada sidebar collapse
+(`patient-dashboard-shell.tsx`) bukan dropdown klik dan posisinya relatif ke item
+navigasi sehingga tetap menempel saat sidebar di-scroll.
+
+### Regression test
+
+`tests/ui/overlay-positioning.test.ts` — 9 test untuk keputusan sisi
+(`resolvePreferredSide`), normalisasi padding, dan guard nilai sisi. Mengunci
+logika yang mencegah panel berpindah sisi. Test browser end-to-end belum bisa
+di-commit karena repo belum memiliki browser test runner (Playwright/Puppeteer
+tidak terpasang); verifikasi browser dilakukan manual + terukur (tabel di atas).
+
+### Blocker / batasan
+
+- Cross-role runtime untuk ADMIN/THERAPIST/SUPER_ADMIN belum bisa dijalankan:
+  sesi browser saat ini milik akun pasien dummy pengguna dan tidak tersedia
+  kredensial untuk memulihkannya setelah logout. Audit role lain dilakukan
+  statis (inventaris di atas) + komponen global yang sama dipakai lintas role.
+- WebKit/Firefox tidak tersedia di environment ini (hanya Chromium).
+
 ## REPORT B — DRAWER
 
 ## Confirmed Drawer Closing Animation Bugs Fixed:
