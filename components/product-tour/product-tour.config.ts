@@ -5,7 +5,7 @@ import { patientMedicalRecordTour } from './tours/patient-medical-record';
 import { patientPageTours } from './tours/patient-pages';
 
 /** Ubah versi ini untuk memperkenalkan ulang panduan setelah fitur baru. */
-export const PRODUCT_TOUR_VERSION = '1';
+export const PRODUCT_TOUR_VERSION = '2';
 
 const TOURS: ProductTourDefinition[] = [
   patientDashboardTour,
