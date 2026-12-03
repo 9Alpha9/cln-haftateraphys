@@ -1,7 +1,7 @@
 ---
 title: Hafta Fisioterapi Development Workflow
-version: 0.3.0
-last_updated: 2026-08-12
+version: 0.3.1
+last_updated: 2026-11-30
 ---
 
 # Development Workflow
@@ -215,17 +215,81 @@ Never include real patient data or secrets in prompts, fixtures, logs, or tests.
 
 ## 5. Git discipline
 
-Recommended branch names:
+### 5.1 Permanent branches
 
-- `feat/...`
-- `fix/...`
-- `security/...`
-- `refactor/...`
-- `docs/...`
+| Branch       | Purpose                                                          |
+| ------------ | ---------------------------------------------------------------- |
+| `production` | Stable production releases.                                      |
+| `staging`    | Pre-production testing and quality assurance.                    |
+| `develop`    | Primary development integration branch.                          |
+| `master`     | Existing legacy/default branch until an explicit migration is approved. |
 
-Commits should be intentional and scoped.
+### 5.2 Task branch naming
 
-Do not allow an AI agent to mix unrelated refactor with security-sensitive feature unless necessary.
+- `feature/<feature-name>`
+- `fix/<bug-name>`
+- `hotfix/<critical-production-bug>`
+- `refactor/<component-name>`
+- `ui/<page-or-component>`
+- `perf/<optimization-name>`
+- `security/<security-improvement>`
+- `docs/<documentation-name>`
+- `test/<test-name>`
+- `chore/<maintenance-task>`
+- `release/<version>`
+
+Use lowercase English kebab-case naming.
+
+### 5.3 Mandatory workflow
+
+Before implementing any task:
+
+1. Check git status.
+2. Identify the current branch.
+3. Fetch the latest remote references.
+4. Inspect existing uncommitted changes.
+5. Use the appropriate task branch.
+6. Preserve existing user changes.
+
+New feature and regular bug-fix branches should originate from `develop`.
+
+Critical production hotfix branches should originate from `production`.
+
+Never discard uncommitted changes without explicit authorization.
+
+### 5.4 Merge flow
+
+```text
+task branch -> develop -> staging -> production
+```
+
+Use Pull Requests for integration and release promotion.
+
+### 5.5 Restrictions
+
+- Do not commit directly to `production`.
+- Do not force-push protected branches.
+- Do not use `git reset --hard` without explicit authorization.
+- Do not delete branches without explicit authorization.
+- Do not merge unrelated features into a task branch.
+- Do not commit credentials, environment secrets, tokens, or sensitive patient data.
+- Do not push or merge automatically unless authorized.
+- Do not report testing as successful unless tests were actually executed.
+
+### 5.6 Commit convention
+
+Use Conventional Commits:
+
+```text
+feat(onboarding): add interactive patient tour
+fix(onboarding): resolve first-login auto-start
+fix(dropdown): stabilize anchor positioning
+refactor(ui): consolidate overlay positioning
+perf(atlas): optimize WebP assets
+docs(workflow): document branching strategy
+```
+
+Keep commits focused, descriptive, and independently reviewable. An AI agent must not mix an unrelated refactor with a security-sensitive feature unless necessary.
 
 ## 6. Quality gates
 

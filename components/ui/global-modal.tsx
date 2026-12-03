@@ -146,7 +146,7 @@ export function GlobalModal({
             transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
             onClick={(e) => e.stopPropagation()}
             className={cn(
-              'relative flex max-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden rounded-t-3xl border border-border bg-card shadow-[0_1px_2px_rgba(28,25,23,0.06),0_24px_64px_-24px_rgba(28,25,23,0.28)] sm:rounded-3xl',
+              'relative flex h-[85dvh] max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-border bg-card shadow-[0_1px_2px_rgba(28,25,23,0.06),0_24px_64px_-24px_rgba(28,25,23,0.28)] sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl',
               sizeWidthMap[size],
               className,
             )}

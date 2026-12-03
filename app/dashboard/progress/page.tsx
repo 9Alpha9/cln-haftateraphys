@@ -10,6 +10,7 @@ import { hasPermission, PERMISSIONS } from '@/lib/permissions';
 import { getOwnMedicalRecordSummary, getScopedTherapyProgress } from '@/server/queries/therapy-progress';
 import { getOwnHomeProgram } from '@/server/queries/home-programs';
 import { getOwnTreatmentPlan } from '@/server/queries/treatment-plans';
+import { getPatientPortalAppointments } from '@/server/queries/patient-portal';
 import { PatientMedicalRecordView } from '@/components/patient/patient-medical-record-view';
 import { ProgressManagementView } from '@/components/dashboard/progress/progress-management-view';
 import { getPatientSelectOptions } from '@/server/queries/patients';
@@ -44,6 +45,7 @@ async function ProgressPageContent({
     patientOptions,
     homeProgram,
     treatmentPlan,
+    upcomingAppointments,
   ] = await Promise.all([
     getScopedTherapyProgress({
       page,
@@ -56,6 +58,7 @@ async function ProgressPageContent({
     !isPatient && canCreate ? getPatientSelectOptions() : Promise.resolve([]),
     isPatient ? getOwnHomeProgram() : Promise.resolve(null),
     isPatient ? getOwnTreatmentPlan() : Promise.resolve(null),
+    isPatient ? getPatientPortalAppointments() : Promise.resolve([]),
   ]);
 
   const hrefTemplate = (() => {
@@ -95,6 +98,7 @@ async function ProgressPageContent({
         records={records}
         homeProgram={homeProgram}
         treatmentPlan={treatmentPlan}
+        upcomingAppointments={upcomingAppointments}
       />
       ) : (
         <>

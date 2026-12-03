@@ -33,7 +33,7 @@ export function AnatomySystemMenu({
   const systemEntry = ANATOMY_SYSTEMS.find((item) => item.key === system);
 
   return (
-    <div className="absolute left-3 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-1 rounded-full border border-border bg-popover p-1 shadow-sm">
+    <div data-tour="anatomy-system-selector" className="absolute left-3 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-1 rounded-full border border-border bg-popover p-1 shadow-sm">
       <Menu.Root modal={false}>
         <Menu.Trigger
           aria-label={`Sistem anatomi: ${systemEntry?.label ?? ''}`}

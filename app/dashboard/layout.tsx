@@ -55,7 +55,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const avatarUrl = avatarResult;
 
   return (
-    <DashboardShellRouter role={role} userName={session.user.name ?? ''} userEmail={session.user.email ?? ''} avatarUrl={avatarUrl} unreadCount={unreadCount} recentNotifications={recentNotifications} navCounts={navCounts}>
+    <DashboardShellRouter role={role} userId={session.user.id} userName={session.user.name ?? ''} userEmail={session.user.email ?? ''} avatarUrl={avatarUrl} unreadCount={unreadCount} recentNotifications={recentNotifications} navCounts={navCounts}>
       {accessDenied ? <DashboardNotFound /> : children}
     </DashboardShellRouter>
   );

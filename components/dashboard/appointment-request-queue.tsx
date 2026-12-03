@@ -4,6 +4,8 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { CalendarClock, Check, Loader2, Search, X } from 'lucide-react';
 import { GlobalSlideOver } from '@/components/ui/global-slide-over';
+import { CountdownTimer } from '@/components/ui/countdown-timer';
+import { appointmentRequestExpiresAt } from '@/server/appointment-status';
 import { useToast } from '@/components/ui/toast';
 import { reviewPatientAppointmentRequest } from '@/server/actions/appointment-requests';
 import type { PendingAppointmentRequest } from '@/server/queries/patient-portal';
@@ -106,6 +108,14 @@ export function AppointmentRequestQueue({ requests }: { requests: PendingAppoint
               <p className="mt-0.5 text-[11px] text-muted-foreground">
                 Fisioterapis: {request.therapistName}
               </p>
+              <div className="mt-1.5">
+                <CountdownTimer
+                  expiresAt={appointmentRequestExpiresAt(request.createdAt).getTime()}
+                  label="Sisa waktu ACC"
+                  tone="warning"
+                  onExpire={() => router.refresh()}
+                />
+              </div>
             </div>
             <button
               type="button"
@@ -166,6 +176,17 @@ export function AppointmentRequestQueue({ requests }: { requests: PendingAppoint
       >
         {selected ? (
           <div className="space-y-4 sm:space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--hafta-org-200)] bg-[var(--hafta-org-50)]/60 px-3.5 py-2.5">
+              <p className="text-[11px] font-semibold text-foreground">
+                Terapis harus menyetujui/menolak sebelum waktu habis.
+              </p>
+              <CountdownTimer
+                expiresAt={appointmentRequestExpiresAt(selected.createdAt).getTime()}
+                label="Sisa waktu ACC"
+                tone="warning"
+                onExpire={() => router.refresh()}
+              />
+            </div>
             {selected.rescheduleAppointmentId && selected.rescheduleFromDate ? (
               <div className="rounded-2xl border border-dashed border-[var(--hafta-org-400)] bg-[var(--hafta-org-50)] px-4 py-3">
                 <p className="text-[11px] font-bold text-foreground">

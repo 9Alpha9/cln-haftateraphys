@@ -16,7 +16,10 @@ import {
 } from 'lucide-react';
 import { GlobalSlideOver } from '@/components/ui/global-slide-over';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { CountdownTimer } from '@/components/ui/countdown-timer';
 import { useToast } from '@/components/ui/toast';
+import { appointmentRequestExpiresAt } from '@/server/appointment-status';
+import { SLOT_HOLD_MS } from '@/lib/appointment-booking';
 import {
   cancelPatientAppointmentRequest,
   requestPatientAppointment,
@@ -45,7 +48,12 @@ const STATUS_LABELS: Record<string, string> = {
   PENDING: 'Menunggu konfirmasi',
   APPROVED: 'Disetujui',
   DECLINED: 'Belum disetujui',
+  EXPIRED: 'Kedaluwarsa',
 };
+
+function createHoldExpiry() {
+  return Date.now() + SLOT_HOLD_MS;
+}
 
 function dateKey(value: Date | string) {
   if (typeof value === 'string') return value.slice(0, 10);
@@ -116,6 +124,9 @@ export function PatientTherapyCalendar({
   const [reschedulingAppointment, setReschedulingAppointment] = useState<PatientPortalAppointment | null>(null);
   const [confirmingAppointment, setConfirmingAppointment] = useState<PatientPortalAppointment | null>(null);
   const [isDateDrawerOpen, setIsDateDrawerOpen] = useState(false);
+  /** Hold pemilihan slot: batas waktu mengisi pengajuan (client-side). */
+  const [holdKey, setHoldKey] = useState<string | null>(null);
+  const [holdExpiresAt, setHoldExpiresAt] = useState<number | null>(null);
 
   const availabilityMap = useMemo(
     () => new Map(availability.map((item) => [item.date, item])),
@@ -192,6 +203,29 @@ export function PatientTherapyCalendar({
     therapistsForTime[0] ??
     null;
 
+  const activeSlotKey =
+    effectiveTime && effectiveTherapist && selectedDate
+      ? `${effectiveTherapist.therapistId}:${selectedDate}:${effectiveTime}`
+      : null;
+
+  function handleHoldExpire() {
+    // Abaikan timer basi bila user sudah mengganti/membersihkan slot.
+    if (!holdKey || holdKey !== activeSlotKey) return;
+    setHoldKey(null);
+    setHoldExpiresAt(null);
+    setSelectedTime(null);
+    setSelectedTherapistId(null);
+    showToast('info', 'Waktu pengisian slot habis. Silakan pilih jam kembali.');
+    router.refresh();
+  }
+
+  function selectTherapist(therapistId: string) {
+    setSelectedTherapistId(therapistId);
+    const key = selectedDate && effectiveTime ? `${therapistId}:${selectedDate}:${effectiveTime}` : null;
+    setHoldKey(key);
+    setHoldExpiresAt(key ? createHoldExpiry() : null);
+  }
+
   const selectedActiveAppointment = activeSelectedAppointments[0] ?? null;
   const pendingRescheduleForSelected = selectedActiveAppointment
     ? requests.find(
@@ -264,8 +298,12 @@ export function PatientTherapyCalendar({
     const preferredTherapist = reschedulingAppointment
       ? slots.find((slot) => slot.therapistId === reschedulingAppointment.therapistId) ?? slots[0]
       : slots[0];
+    const therapistId = preferredTherapist?.therapistId ?? null;
     setSelectedTime(time);
-    setSelectedTherapistId(preferredTherapist?.therapistId ?? null);
+    setSelectedTherapistId(therapistId);
+    const key = therapistId && selectedDate ? `${therapistId}:${selectedDate}:${time}` : null;
+    setHoldKey(key);
+    setHoldExpiresAt(key ? createHoldExpiry() : null);
   }
 
   function submitRequest() {
@@ -609,6 +647,14 @@ export function PatientTherapyCalendar({
                         Menunggu konfirmasi
                       </span>
                     </div>
+                    <div className="mt-2">
+                      <CountdownTimer
+                        expiresAt={appointmentRequestExpiresAt(request.createdAt).getTime()}
+                        label="Sisa waktu ACC terapis"
+                        tone="warning"
+                        onExpire={() => router.refresh()}
+                      />
+                    </div>
                     <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
                       <div>
                         <dt className="text-muted-foreground">Jadwal usulan</dt>
@@ -717,6 +763,16 @@ export function PatientTherapyCalendar({
                         Ganti jam
                       </button>
                     </div>
+                    {holdExpiresAt ? (
+                      <div className="mt-2">
+                        <CountdownTimer
+                          expiresAt={holdExpiresAt}
+                          label="Sisa waktu pengisian"
+                          onExpire={handleHoldExpire}
+                          tone="warning"
+                        />
+                      </div>
+                    ) : null}
                     <div className="mt-2 border-t border-border pt-2">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                         Fisioterapis
@@ -725,7 +781,7 @@ export function PatientTherapyCalendar({
                         <div
                           role="radiogroup"
                           aria-label="Pilih fisioterapis"
-                          className="mt-1.5 flex flex-wrap gap-2"
+                          className="mt-1.5 -mx-1 flex snap-x snap-mandatory gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
                         >
                           {therapistsForTime.map((slot) => {
                             const isActive = effectiveTherapist.therapistId === slot.therapistId;
@@ -735,9 +791,9 @@ export function PatientTherapyCalendar({
                                 type="button"
                                 role="radio"
                                 aria-checked={isActive}
-                                onClick={() => setSelectedTherapistId(slot.therapistId)}
+                                onClick={() => selectTherapist(slot.therapistId)}
                                 className={cn(
-                                  'flex w-[186px] shrink-0 cursor-pointer items-center gap-2.5 rounded-2xl border p-2.5 text-left transition-colors focus-visible:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35',
+                                  'flex w-[220px] shrink-0 snap-start cursor-pointer items-center gap-2.5 rounded-2xl border p-2.5 text-left transition-colors focus-visible:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 sm:w-auto sm:min-w-0',
                                   isActive
                                     ? 'border-[var(--hafta-900)] bg-[#FAFAF8] ring-2 ring-[var(--hafta-org-200)]/35'
                                     : 'border-border bg-card hover:bg-[var(--hafta-50)]',
@@ -785,6 +841,11 @@ export function PatientTherapyCalendar({
                           </span>
                         </div>
                       )}
+                      {therapistsForTime.length > 2 ? (
+                        <p className="mt-1.5 text-[10px] text-muted-foreground sm:hidden">
+                          Geser ke samping untuk melihat fisioterapis lain.
+                        </p>
+                      ) : null}
                     </div>
                     {reschedulingAppointment &&
                     effectiveTherapist.therapistId !== reschedulingAppointment.therapistId ? (

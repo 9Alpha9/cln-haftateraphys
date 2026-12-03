@@ -12,6 +12,28 @@
 /** Grace period: sesi yang lewat 24 jam sejak jam mulai dianggap mangkir. */
 export const NO_SHOW_GRACE_MS = 24 * 60 * 60 * 1000;
 
+/**
+ * Batas waktu terapis mengonfirmasi pengajuan jadwal pasien. Pengajuan yang
+ * masih PENDING setelah 24 jam otomatis menjadi EXPIRED.
+ */
+export const APPOINTMENT_REQUEST_TTL_MS = 24 * 60 * 60 * 1000;
+
+/** Timestamp kedaluwarsa pengajuan dihitung dari waktu pengajuan dibuat. */
+export function appointmentRequestExpiresAt(createdAt: Date | string): Date {
+  const base = createdAt instanceof Date ? createdAt : new Date(createdAt);
+  return new Date(base.getTime() + APPOINTMENT_REQUEST_TTL_MS);
+}
+
+/** true bila pengajuan PENDING sudah melewati batas 24 jam. */
+export function isAppointmentRequestExpired(
+  createdAt: Date | string,
+  now: Date = new Date(),
+): boolean {
+  const created = createdAt instanceof Date ? createdAt : new Date(createdAt);
+  if (Number.isNaN(created.getTime())) return false;
+  return created.getTime() + APPOINTMENT_REQUEST_TTL_MS <= now.getTime();
+}
+
 /** Kunci tanggal lokal `YYYY-MM-DD` (pola yang sama dengan query jadwal). */
 export function localDateKey(date: Date): string {
   const year = date.getFullYear();

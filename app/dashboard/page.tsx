@@ -44,7 +44,7 @@ async function PatientDashboard({ userName }: { userName?: string }) {
   const [appointments, requests, progress, availability] = await Promise.all([
     getPatientPortalAppointments(),
     getPatientAppointmentRequests(),
-    getScopedTherapyProgress({ page: 1, pageSize: 3 }),
+    getScopedTherapyProgress({ page: 1, pageSize: 50 }),
     getPatientBookingAvailability(),
   ]);
 

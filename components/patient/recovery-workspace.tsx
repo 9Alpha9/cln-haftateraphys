@@ -3,7 +3,7 @@
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { ChevronRight, ClipboardList, Dumbbell, Target, TrendingUp, Wrench } from 'lucide-react';
+import { CalendarDays, ChartNoAxesCombined, ChevronRight, ClipboardList, Dumbbell, Target, TrendingUp, Wrench } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TherapyCalendar, type TherapyCalendarEntry } from '@/components/patient/therapy-calendar';
 import {
@@ -379,19 +379,20 @@ export function RecoveryWorkspace({
       </p>
 
       <Tabs value={workspaceTab} onValueChange={(value) => setWorkspaceTab(value as typeof workspaceTab)}>
-        <TabsList className="mt-2.5 gap-1 rounded-full bg-[var(--hafta-50)] p-1">
+        <TabsList className="mt-2.5 flex w-full max-w-full justify-center gap-1 overflow-x-auto rounded-full bg-[var(--hafta-50)] p-1 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible [&::-webkit-scrollbar]:hidden">
           {(
             [
-              { key: 'grafik', label: 'Grafik' },
-              { key: 'kalender', label: 'Kalender' },
-              { key: 'perkembangan', label: 'Perkembangan' },
+              { key: 'grafik', label: 'Grafik', icon: ChartNoAxesCombined },
+              { key: 'kalender', label: 'Kalender', icon: CalendarDays },
+              { key: 'perkembangan', label: 'Perkembangan', icon: ClipboardList },
             ] as const
           ).map((tab) => (
             <TabsTrigger
               key={tab.key}
               value={tab.key}
-              className="min-h-9 rounded-full px-4 text-xs font-semibold data-[state=active]:bg-[var(--hafta-950)] data-[state=active]:text-white"
+              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold data-[state=active]:bg-[var(--hafta-950)] data-[state=active]:text-white data-[state=inactive]:text-muted-foreground"
             >
+              <tab.icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
               {tab.label}
             </TabsTrigger>
           ))}

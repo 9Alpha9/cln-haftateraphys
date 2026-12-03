@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, inArray, lte } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, inArray, lt, lte } from 'drizzle-orm';
 import { getDb } from '@/db';
 import {
   appointmentRequests,
@@ -13,6 +13,9 @@ import { ForbiddenError } from '@/lib/permissions';
 import { getIndonesianHolidays } from '@/server/queries/indonesian-holidays';
 import { getAvailabilityRules } from '@/server/queries/therapist-schedules';
 import { expireMissedAppointments } from '@/server/queries/appointments';
+import { APPOINTMENT_REQUEST_TTL_MS } from '@/server/appointment-status';
+import { notifyUser } from '@/server/notify';
+import { createAuditLog } from '@/lib/audit';
 
 const ACTIVE_APPOINTMENT_STATUSES = ['SCHEDULED', 'CONFIRMED'] as const;
 const SLOT_MINUTES = 60;
@@ -35,7 +38,7 @@ export type PatientAppointmentRequestView = {
   startTime: string;
   durationMinutes: number;
   type: string;
-  status: 'PENDING' | 'APPROVED' | 'DECLINED' | 'CANCELLED';
+  status: 'PENDING' | 'APPROVED' | 'DECLINED' | 'CANCELLED' | 'EXPIRED';
   therapistName: string | null;
   patientNote: string | null;
   reviewNote: string | null;
@@ -155,7 +158,81 @@ export async function getPatientPortalAppointments(): Promise<PatientPortalAppoi
     .orderBy(asc(appointments.scheduledDate), asc(appointments.startTime));
 }
 
+let lastRequestSweepAt = 0;
+
+/**
+ * Sweep pengajuan jadwal: PENDING yang belum di-ACC terapis selama 24 jam
+ * otomatis ditandai EXPIRED. Dibatasi sekali per menit per proses; kegagalan
+ * sweep tidak menghalangi pembacaan data.
+ */
+export async function expireStaleAppointmentRequests(): Promise<void> {
+  const now = Date.now();
+  if (now - lastRequestSweepAt < 60_000) return;
+  lastRequestSweepAt = now;
+
+  try {
+    const db = getDb();
+    const cutoff = new Date(now - APPOINTMENT_REQUEST_TTL_MS);
+    const stale = await db
+      .select({
+        id: appointmentRequests.id,
+        patientUserId: patients.userId,
+        requestedDate: appointmentRequests.requestedDate,
+        startTime: appointmentRequests.startTime,
+        therapistName: users.name,
+      })
+      .from(appointmentRequests)
+      .innerJoin(patients, eq(appointmentRequests.patientId, patients.id))
+      .innerJoin(users, eq(appointmentRequests.therapistId, users.id))
+      .where(and(eq(appointmentRequests.status, 'PENDING'), lt(appointmentRequests.createdAt, cutoff)));
+
+    if (stale.length === 0) return;
+
+    const expiredAt = new Date(now);
+    await db
+      .update(appointmentRequests)
+      .set({
+        status: 'EXPIRED',
+        reviewNote: 'Pengajuan kedaluwarsa karena tidak dikonfirmasi dalam 24 jam.',
+        reviewedAt: expiredAt,
+        updatedAt: expiredAt,
+      })
+      .where(
+        inArray(
+          appointmentRequests.id,
+          stale.map((row) => row.id),
+        ),
+      );
+
+    await Promise.allSettled(
+      stale
+        .filter((row) => Boolean(row.patientUserId))
+        .map((row) => {
+          const dateLabel = new Date(`${row.requestedDate.slice(0, 10)}T00:00:00`).toLocaleDateString(
+            'id-ID',
+            { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' },
+          );
+          return notifyUser({
+            userId: row.patientUserId as string,
+            title: 'Pengajuan jadwal kedaluwarsa',
+            message: `Pengajuan jadwal Anda pada ${dateLabel} pukul ${row.startTime.slice(0, 5)} WIB tidak dikonfirmasi dalam 24 jam sehingga otomatis dibatalkan. Silakan ajukan jadwal baru melalui portal pasien.`,
+            actionUrl: '/dashboard/appointments',
+          });
+        }),
+    );
+
+    await createAuditLog({
+      action: 'appointment.request.expire',
+      targetType: 'appointment_request',
+      meta: { count: stale.length, requestIds: stale.map((row) => row.id) },
+    });
+  } catch {
+    // Sweep bersifat non-kritis; percobaan berikutnya dilakukan setelah jeda.
+  }
+}
+
 export async function getPatientAppointmentRequests(): Promise<PatientAppointmentRequestView[]> {
+  await expireStaleAppointmentRequests();
   const { patient } = await getOwnPatient();
   if (!patient) return [];
 
@@ -298,6 +375,7 @@ export async function getPatientBookingAvailability(days = 75): Promise<Availabi
 }
 
 export async function getPendingAppointmentRequests() {
+  await expireStaleAppointmentRequests();
   const { session, role } = await requireSession({ redirectToLogin: true });
   if (role === 'USER') throw new ForbiddenError();
   const scope =

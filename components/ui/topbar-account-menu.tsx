@@ -8,7 +8,7 @@
  */
 
 import * as React from 'react';
-import { LogOut, UserRound } from 'lucide-react';
+import { Compass, LogOut, UserRound } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,6 +23,7 @@ export function TopbarAccountMenu({
   avatarUrl,
   onProfile,
   onLogout,
+  onStartTour,
   children,
 }: {
   userName?: string;
@@ -30,6 +31,7 @@ export function TopbarAccountMenu({
   avatarUrl?: string | null;
   onProfile: () => void;
   onLogout: () => void;
+  onStartTour?: () => void;
   /** Slot tambahan (mis. menu khusus role) yang dirender di atas aksi akun. */
   children?: React.ReactNode;
 }) {
@@ -68,6 +70,16 @@ export function TopbarAccountMenu({
         <DropdownMenuSeparator className="-mx-1.5 my-1" />
 
         {children}
+
+        {onStartTour ? (
+          <DropdownMenuItem
+            onSelect={onStartTour}
+            className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl px-3 text-xs font-medium text-muted-foreground"
+          >
+            <Compass className="h-3.5 w-3.5 shrink-0" />
+            <span className="font-medium">Panduan Interaktif</span>
+          </DropdownMenuItem>
+        ) : null}
 
         <DropdownMenuItem
           onSelect={onProfile}

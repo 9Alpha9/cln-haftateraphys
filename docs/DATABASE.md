@@ -23,6 +23,10 @@ File binary tidak disimpan di PostgreSQL. Simpan metadata di PostgreSQL dan obje
 - Foreign key constraints wajib bila relasi membutuhkan integrity.
 - Unique constraints harus dinyatakan di database, bukan hanya UI validation.
 - Index hanya dibuat berdasarkan access pattern nyata.
+- `appointment_requests.status` memakai enum `PENDING`, `APPROVED`, `DECLINED`,
+  `CANCELLED`, `EXPIRED`. Pengajuan `PENDING` yang melewati 24 jam sejak
+  `created_at` diubah otomatis menjadi `EXPIRED` oleh sweep query (throttle 60
+  detik), bukan hard-delete. Sweep juga menulis audit dan notifikasi pasien.
 
 ## 3. Core entities
 
