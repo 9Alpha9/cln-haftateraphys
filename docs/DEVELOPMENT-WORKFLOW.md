@@ -234,6 +234,7 @@ develop -> master -> production
 ```
 
 - Pekerjaan harian dilakukan pada `develop`.
+- **Default branch repository GitHub adalah `develop`**, sehingga PR baru otomatis mengarah ke `develop`, bukan `master`.
 - Direct commit hanya diizinkan pada `develop`.
 - Dilarang direct commit ke `master` dan `production`.
 - Promosi `develop -> master` dan `master -> production` wajib melalui Pull Request dan melewati quality gates.
