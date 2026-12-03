@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "500 dashboard → referensi insiden → status",
+    "output": "error-reference.sequence.html",
+    "viewBox": [
+      1080,
+      580
+    ],
+    "column_fit": "spread",
+    "animation": "trace",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Pengguna",
+      "sublabel": "browser session"
+    },
+    {
+      "id": "page",
+      "type": "frontend",
+      "label": "Dashboard page",
+      "sublabel": "segmen route"
+    },
+    {
+      "id": "boundary",
+      "type": "frontend",
+      "label": "dashboard/error",
+      "sublabel": "error boundary",
+      "change": "modified"
+    },
+    {
+      "id": "state",
+      "type": "frontend",
+      "label": "ErrorState",
+      "sublabel": "shared anatomy",
+      "change": "modified"
+    },
+    {
+      "id": "catalog",
+      "type": "backend",
+      "label": "error-catalog",
+      "sublabel": "kode + referensi",
+      "change": "modified"
+    },
+    {
+      "id": "copy",
+      "type": "frontend",
+      "label": "Copy button",
+      "sublabel": "clipboard",
+      "change": "added"
+    },
+    {
+      "id": "status",
+      "type": "frontend",
+      "label": "dashboard/status",
+      "sublabel": "Informasi Kendala",
+      "change": "added"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 260,
+      "label": "Tangkap + referensi"
+    },
+    {
+      "from": 280,
+      "to": 345,
+      "label": "Salin"
+    },
+    {
+      "from": 350,
+      "to": 470,
+      "label": "Verifikasi di status"
+    }
+  ],
+  "messages": [
+    {
+      "id": "open",
+      "from": "user",
+      "to": "page",
+      "y": 160,
+      "label": "GET /dashboard/appointments",
+      "variant": "emphasis"
+    },
+    {
+      "id": "throw",
+      "from": "page",
+      "to": "boundary",
+      "y": 188,
+      "label": "throw 500",
+      "variant": "default"
+    },
+    {
+      "id": "render",
+      "from": "boundary",
+      "to": "state",
+      "y": 216,
+      "label": "render ErrorState",
+      "variant": "emphasis"
+    },
+    {
+      "id": "make-ref",
+      "from": "state",
+      "to": "catalog",
+      "y": 244,
+      "label": "createIncidentReference(code, digest)",
+      "variant": "default"
+    },
+    {
+      "id": "ref-back",
+      "from": "catalog",
+      "to": "state",
+      "y": 272,
+      "label": "HF-500-{suffix}",
+      "variant": "return"
+    },
+    {
+      "id": "copy-ask",
+      "from": "user",
+      "to": "copy",
+      "y": 300,
+      "label": "salin referensi",
+      "variant": "default"
+    },
+    {
+      "id": "copy-ok",
+      "from": "copy",
+      "to": "user",
+      "y": 328,
+      "label": "clipboard ok (role=status)",
+      "variant": "return"
+    },
+    {
+      "id": "open-status",
+      "from": "user",
+      "to": "status",
+      "y": 356,
+      "label": "buka status?ref=HF-500-…",
+      "variant": "default"
+    },
+    {
+      "id": "normalize",
+      "from": "status",
+      "to": "catalog",
+      "y": 384,
+      "label": "normalizeIncidentReference(ref)",
+      "variant": "default"
+    },
+    {
+      "id": "normalize-back",
+      "from": "catalog",
+      "to": "status",
+      "y": 412,
+      "label": "format valid | null",
+      "variant": "return"
+    },
+    {
+      "id": "render-status",
+      "from": "status",
+      "to": "user",
+      "y": 440,
+      "label": "tampilkan korelasi + waktu",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "page",
+      "from": 155,
+      "to": 220,
+      "type": "frontend"
+    },
+    {
+      "participant": "boundary",
+      "from": 185,
+      "to": 240,
+      "type": "frontend"
+    },
+    {
+      "participant": "state",
+      "from": 210,
+      "to": 345,
+      "type": "frontend"
+    },
+    {
+      "participant": "catalog",
+      "from": 240,
+      "to": 280,
+      "type": "backend"
+    },
+    {
+      "participant": "catalog",
+      "from": 380,
+      "to": 420,
+      "type": "backend"
+    },
+    {
+      "participant": "copy",
+      "from": 295,
+      "to": 335,
+      "type": "frontend"
+    },
+    {
+      "participant": "status",
+      "from": 352,
+      "to": 448,
+      "type": "frontend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Referensi hanya untuk 500",
+      "items": [
+        "401/403/404 tidak menampilkan referensi insiden",
+        "Suffix diturunkan dari digest bila ada",
+        "Tanpa digest, suffix deterministik dari useId"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Klaim yang jujur",
+      "items": [
+        "Tanpa digest, referensi tidak diklaim bisa dilacak server",
+        "Copy sukses hanya setelah writeText berhasil",
+        "Tidak ada token, digest mentah, atau data pasien di UI"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Status page menormalkan input",
+      "items": [
+        "Hanya format Hafta yang diterima",
+        "Nilai lain tampil sebagai Tidak tersedia",
+        "from/next tetap divalidasi sebelum navigasi"
+      ]
+    }
+  ]
+}

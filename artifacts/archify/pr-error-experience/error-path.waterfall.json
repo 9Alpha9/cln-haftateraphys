@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "diagram_type": "waterfall",
+  "meta": {
+    "title": "Urutan penanganan error 500 di dashboard",
+    "subtitle": "Ilustratif: urutannya dibaca dari kode; durasi di bawah ini bukan hasil pengukuran telemetri.",
+    "output": "error-path.waterfall.html",
+    "evidence": "illustrative",
+    "unit": "ms",
+    "quality_profile": "showcase"
+  },
+  "spans": [
+    { "id": "request", "name": "Render permintaan dashboard", "service": "app-router", "start": 0, "end": 980, "detail": "Parent dari seluruh langkah; durasinya tidak dijumlahkan." },
+    { "id": "session", "name": "requireSession", "service": "auth", "start": 0, "duration": 60, "parent": "request" },
+    { "id": "permission", "name": "canAccessDashboardPath", "service": "permissions", "start": 60, "duration": 50, "parent": "request", "change": "modified" },
+    { "id": "layout", "name": "DashboardLayout render", "service": "app-router", "start": 110, "duration": 90, "parent": "request", "change": "modified" },
+    { "id": "segment", "name": "Render segmen halaman", "service": "app-router", "start": 200, "duration": 180, "parent": "request" },
+    { "id": "throw", "name": "Error runtime", "service": "page", "start": 380, "duration": 10, "parent": "request", "status": "error" },
+    { "id": "boundary", "name": "Error boundary catch", "service": "dashboard/error.tsx", "start": 390, "duration": 50, "parent": "request", "change": "modified", "status": "error" },
+    { "id": "catalog", "name": "getErrorInfo + createIncidentReference", "service": "error-catalog", "start": 440, "duration": 40, "parent": "request", "change": "modified" },
+    { "id": "illustration", "name": "Mount ilustrasi + motion", "service": "ErrorState", "start": 480, "duration": 140, "parent": "request", "change": "modified" },
+    { "id": "recovery", "name": "Aksi pengguna: retry / link", "service": "ErrorState", "start": 620, "duration": 360, "parent": "request" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Kenapa urutan ini", "items": ["Layout membaca sesi dan izin sebelum segmen halaman dirender", "Boundary terdekat menangkap error segmen", "Referensi dibuat saat ErrorState dirender, bukan oleh server"] },
+    { "dot": "rose", "title": "Bukan pengukuran", "items": ["Tidak ada telemetri durasi di repository", "Angka hanya memberi bentuk urutan, bukan performa", "Jangan pakai untuk klaim latensi"] },
+    { "dot": "cyan", "title": "Yang berubah", "items": ["Gate izin kini memakai isKnownDashboardPath", "Boundary dashboard memakai ErrorViewport in-shell", "Referensi insiden dipasang lewat showReference"] }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "diagram_type": "timeline",
+  "meta": {
+    "title": "Kapan perubahan ini mendarat",
+    "subtitle": "Waktu commit nyata dari origin/develop..HEAD (Asia/Jakarta). Satu commit pukul 20:33 membawa inti sistem error.",
+    "output": "error-rollout.timeline.html",
+    "evidence": "observed",
+    "timezone": "Asia/Jakarta",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "docs",
+      "label": "Kontrak + dokumen"
+    },
+    {
+      "id": "security",
+      "label": "Keamanan + izin"
+    },
+    {
+      "id": "presentation",
+      "label": "Presentasi"
+    },
+    {
+      "id": "routes",
+      "label": "Route + boundary"
+    },
+    {
+      "id": "verification",
+      "label": "Verifikasi + audit"
+    }
+  ],
+  "events": [
+    {
+      "id": "tour",
+      "at": "2026-12-03T18:37:24+07:00",
+      "title": "Copy product tour",
+      "detail": "Commit aa912e2 · 5 file tour pasien (terms, consent, care plan, persiapan, rekam medis).",
+      "lane": "presentation",
+      "kind": "change"
+    },
+    {
+      "id": "contract",
+      "at": "2026-12-03T20:33:08+07:00",
+      "title": "docs/ERROR-SYSTEM.md",
+      "detail": "Kontrak 140 baris: prinsip, peta komponen, matriks route, keamanan recovery.",
+      "lane": "docs",
+      "kind": "change"
+    },
+    {
+      "id": "path-guard",
+      "at": "2026-12-03T20:33:08+07:00",
+      "title": "lib/security/internal-path.ts",
+      "detail": "isSafeInternalPath menolak //host, backslash, control char, dan varian ter-encode.",
+      "lane": "security",
+      "kind": "change"
+    },
+    {
+      "id": "presentation-core",
+      "at": "2026-12-03T20:33:08+07:00",
+      "title": "Komponen presentasi bersama",
+      "detail": "ErrorViewport, ErrorIllustration, CopyReferenceButton, IncidentReport, GlobalFatalFallback.",
+      "lane": "presentation",
+      "kind": "change"
+    },
+    {
+      "id": "route-surface",
+      "at": "2026-12-03T20:33:08+07:00",
+      "title": "Route + boundary dirombak",
+      "detail": "dashboard/forbidden, dashboard/status, layout gate, error.tsx per konteks.",
+      "lane": "routes",
+      "kind": "change"
+    },
+    {
+      "id": "tests",
+      "at": "2026-12-03T20:33:08+07:00",
+      "title": "Unit + E2E error system",
+      "detail": "tests/ui/error-system.test.ts (132 baris) dan tests/e2e/error-experience.spec.ts (90 baris).",
+      "lane": "verification",
+      "kind": "change"
+    },
+    {
+      "id": "audit-artifacts",
+      "at": "2026-12-03T23:48:20+07:00",
+      "title": "Audit artifacts ikut masuk",
+      "detail": "Commit 3db6fb0 · inventories, scripts, dan 152 screenshot evidence di luar kode aplikasi.",
+      "lane": "verification",
+      "kind": "action"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Tiga commit",
+      "items": [
+        "18:37 tour copy, 5 file",
+        "20:33 inti sistem error, 65 file",
+        "23:48 audit artifacts, 163 file"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Satu commit, banyak lapisan",
+      "items": [
+        "Dokumen, keamanan, presentasi, route, dan test mendarat bersama",
+        "Tidak ada migration database di range ini",
+        "Tidak ada perubahan kontrak API publik"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Beban review",
+      "items": [
+        "152 screenshot audit + 26 artefak QA error-review",
+        "Kode aplikasi: 44 file, +2138/−772",
+        "Sisanya artifacts QA dan inventory"
+      ]
+    }
+  ]
+}

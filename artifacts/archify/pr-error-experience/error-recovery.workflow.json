@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Recovery decision path — dari error ke tujuan aman",
+    "output": "error-recovery.workflow.html",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "surface",
+      "label": "Permukaan error"
+    },
+    {
+      "id": "context",
+      "label": "Konteks + otorisasi"
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery"
+    },
+    {
+      "id": "exception",
+      "label": "403 in-shell",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "catch",
+      "label": "Tangkap",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "ctx",
+      "label": "Tentukan konteks",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "recover",
+      "label": "Recovery + tujuan",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "throw",
+    "boundary",
+    "origin",
+    "decide",
+    "retry",
+    "safe"
+  ],
+  "nodes": [
+    {
+      "id": "throw",
+      "lane": "surface",
+      "col": 0,
+      "type": "backend",
+      "label": "Error runtime",
+      "sublabel": "segmen gagal"
+    },
+    {
+      "id": "boundary",
+      "lane": "surface",
+      "col": 1,
+      "type": "frontend",
+      "label": "error.tsx",
+      "sublabel": "boundary",
+      "change": "modified",
+      "emphasis": true
+    },
+    {
+      "id": "origin",
+      "lane": "context",
+      "col": 2,
+      "type": "backend",
+      "label": "Error origin",
+      "sublabel": "dashboard/auth/public",
+      "change": "modified"
+    },
+    {
+      "id": "decide",
+      "lane": "context",
+      "col": 3,
+      "type": "security",
+      "label": "Shell?",
+      "sublabel": "in-shell / standalone"
+    },
+    {
+      "id": "retry",
+      "lane": "recovery",
+      "col": 4,
+      "type": "backend",
+      "label": "Retry",
+      "sublabel": "reset / reload",
+      "change": "modified"
+    },
+    {
+      "id": "safe",
+      "lane": "recovery",
+      "col": 5,
+      "type": "security",
+      "label": "Tujuan aman",
+      "sublabel": "isSafeInternalPath",
+      "change": "added"
+    },
+    {
+      "id": "forbid",
+      "lane": "exception",
+      "col": 2,
+      "type": "security",
+      "label": "403 in-shell",
+      "sublabel": "tanpa resource",
+      "change": "modified"
+    }
+  ],
+  "edges": [
+    {
+      "from": "throw",
+      "to": "boundary",
+      "variant": "emphasis"
+    },
+    {
+      "from": "boundary",
+      "to": "origin"
+    },
+    {
+      "from": "origin",
+      "to": "decide",
+      "label": "pathname",
+      "labelDy": 50
+    },
+    {
+      "from": "decide",
+      "to": "retry",
+      "label": "ya"
+    },
+    {
+      "from": "retry",
+      "to": "safe",
+      "label": "link"
+    },
+    {
+      "from": "origin",
+      "to": "forbid",
+      "label": "403 dashboard",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Satu primary action",
+      "items": [
+        "Retry hanya reset() boundary atau reload",
+        "Tidak ada retry mutation atau auto-refresh",
+        "Sisanya text link, bukan tombol kedua"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Tujuan tidak dipercaya",
+      "items": [
+        "from/next harus lolos isSafeInternalPath",
+        "Dashboard hanya kembali ke /dashboard/*",
+        "Halaman error tidak menjadi tujuan (loop)"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "403 dan 404 berbeda jalur",
+      "items": [
+        "403 dashboard dirender 404 in-shell",
+        "Path tak dikenal dibiarkan ke catch-all agar HTTP 404",
+        "Halaman error tidak membaca resource yang ditolak"
+      ]
+    }
+  ]
+}
