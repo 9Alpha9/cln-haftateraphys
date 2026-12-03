@@ -37,6 +37,10 @@ Total 133 halaman PDF.
 - [evidence/visual-audit.json](evidence/visual-audit.json) · [a11y-detail.json](evidence/a11y-detail.json) · [performance/page-metrics-raw.json](evidence/performance/page-metrics-raw.json) · [responsive-sweep.json](evidence/responsive-sweep.json)
 - [evidence/tests/summary.md](evidence/tests/summary.md) · [evidence/console/runtime-notes.md](evidence/console/runtime-notes.md) · [evidence/network/notes.md](evidence/network/notes.md) · [evidence/architecture/overview.md](evidence/architecture/overview.md)
 
+## Remediation
+
+- [Batch 1 (2026-12-04)](remediation/batch-1.md) — a11y form/tabs/tour, rate-limit UX, consent batch, mobile audit hint, lint gate.
+
 ## Limitations
 
 - Write/mutation flows NOT TESTED (audit-only).

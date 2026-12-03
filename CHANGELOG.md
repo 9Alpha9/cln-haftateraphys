@@ -1,5 +1,48 @@
 # Changelog
 
+## Unreleased — remediation batch 1 (2026-12-04)
+
+### Fixed
+
+- Global `Label` now renders a real `<label>` and forwards `htmlFor`, restoring
+  programmatic form-label association (A11Y-001).
+- Patient progress tabs replaced with an accessible segmented button group
+  (`aria-pressed`) and 44px targets; tab contrast/ARIA violations removed
+  (A11Y-003, A11Y-005 partial).
+- Product tour no longer leaves invalid `aria-expanded`/`aria-haspopup`/
+  `aria-controls` on the page header, and auto-start runs at most once per
+  browser session (A11Y-004, UX-001).
+- Patient/progress search inputs now have accessible names; clear buttons use
+  a 44px hit area (A11Y-002, A11Y-005 partial).
+- Login rate limit (429) now shows a distinct “too many attempts” message
+  instead of incorrect-credentials copy (UX-004).
+- Consent + intake consent flags are written in one batch/transaction
+  (DATA-003).
+- Audit log table mobile now has an explicit horizontal-scroll hint and a
+  focusable labelled region (RESP-001).
+- Pagination controls are 44px on mobile (A11Y-005 partial).
+- `.env.example` documents `PUBLIC_APP_HOST` (INFRA-003).
+- Notification bell prop sync uses render-adjust instead of a cascading effect.
+- ESLint ignores the vendored PDF.js bundle and CI now runs `pnpm lint`.
+
+### Verified
+
+- `pnpm typecheck`, `pnpm lint` (0 problems), `pnpm build`, 159 unit tests.
+- `pnpm test:e2e:errors` 8/8, `pnpm test:e2e:overlays` 4/4,
+  `pnpm test:e2e:forms` 5/5.
+- Axe: login and settings 0 violations; patient dashboard only remaining
+  definition-list/dlitem (P3) violations.
+
+### Not included
+
+- Database migrations (booking exclusion constraint, amendment unique index,
+  `rescheduled_from_id` FK).
+- MFA enforcement, email-verification enforcement, backup/restore, monitoring.
+- Removal/protection decision for `/therapy-analysis`.
+
+These require explicit owner approval; see
+`artifacts/audits/full-system-audit-2026-12-03/`.
+
 ## 0.3.0 — 2026-08-12
 
 ### Added

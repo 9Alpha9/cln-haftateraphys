@@ -49,11 +49,5 @@ jobs:
       - name: Production build
         run: pnpm build
 
-      # ESLint sengaja belum menjadi gate di CI.
-      # `pnpm lint` saat ini masih gagal karena masalah pre-existing:
-      # - 342 error dari bundle vendored `public/pdfjs/**` (belum di-ignore di eslint.config.mjs)
-      # - 1 error `react-hooks/set-state-in-effect` di components/dashboard/notification-bell.tsx:82
-      # Aktifkan kembali step ini setelah keduanya diperbaiki.
-      #
-      # - name: Lint
-      #   run: pnpm lint
+      - name: Lint
+        run: pnpm lint

@@ -73,7 +73,16 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Pr
               <p className="mt-1 max-w-sm text-xs text-stone-500">Aktivitas sistem akan tercatat di sini.</p>
             </div>
           ) : (
-            <div className="max-h-[900px] overflow-y-auto">
+            <>
+              <p className="border-b border-border/50 px-4 py-2 text-[11px] text-muted-foreground sm:hidden">
+                Geser tabel ke samping untuk melihat kolom Target, Detail, dan Aksi.
+              </p>
+              <div
+                role="region"
+                aria-label="Tabel log audit"
+                tabIndex={0}
+                className="max-h-[900px] overflow-y-auto focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
+              >
               <table className="w-full text-sm">
                 <thead className="sticky top-0 z-10 border-b border-border/60 bg-white">
                   <tr>
@@ -132,7 +141,8 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Pr
                   ))}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

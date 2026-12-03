@@ -340,6 +340,9 @@ Aturan:
   (`components/ui/input.tsx`, `textarea.tsx`, `select.tsx`, `date-picker.tsx`).
   Consumer **tidak** menulis ulang `focus:border-*` / `focus-visible:ring-*` /
   `focus:ring-*` untuk kontrol teks.
+- Komponen global `components/ui/label.tsx` **wajib** merender elemen
+  `<label>` dan meneruskan `htmlFor`; jangan memakai `<span>` sebagai label
+  form karena menghilangkan asosiasi programatik untuk screen reader.
 - Border aktif **wajib oranye (HAFTA 300)**. Warna hitam
   (`--hafta-950` / `#181700`) **dilarang** dipakai sebagai border aktif input.
 - Error state harus tetap berbeda dari state fokus (destructive), tidak boleh

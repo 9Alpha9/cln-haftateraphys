@@ -138,7 +138,15 @@ export function ProductTourProvider({
         skipMissingElement: true,
         waitForElement: 4000,
         overlayClickBehavior: 'none',
-        onHighlighted: (_element, _step, opts) => {
+        onHighlighted: (element, _step, opts) => {
+          // Driver menambahkan aria-haspopup/aria-expanded/aria-controls ke
+          // elemen target. Untuk target non-kontrol (mis. <header>), atribut
+          // tersebut tidak valid dan memicu axe aria-allowed-attr.
+          if (element) {
+            element.removeAttribute('aria-haspopup');
+            element.removeAttribute('aria-expanded');
+            element.removeAttribute('aria-controls');
+          }
           const index = opts.index ?? driverRef.current?.getActiveIndex() ?? 0;
           setCurrentStep(index);
         },
@@ -241,11 +249,21 @@ export function ProductTourProvider({
 
   // Auto-start hanya sekali per kombinasi path/tour/versi. Menunggu hydration,
   // target tersedia, dan tidak ada modal/overlay yang sedang terbuka.
+  //
+  // Gate sesi: satu akun hanya mendapat satu auto-tour per sesi browser.
+  // Tour halaman lain tetap tersedia lewat menu Panduan, tetapi tidak lagi
+  // muncul otomatis dan menutupi tugas berulang.
   useEffect(() => {
     const tourId = getTourIdForPath(pathname, role);
     if (!tourId) return;
     if (readTourStatus(statusKeyFor(tourId))) return;
     if (activeTourRef.current) return;
+    const autoStartKey = `hafta:product-tour:auto-started:${accountId}`;
+    try {
+      if (window.sessionStorage.getItem(autoStartKey) === '1') return;
+    } catch {
+      // sessionStorage bisa diblokir; auto-start tetap boleh berjalan.
+    }
 
     let cancelled = false;
     let attempts = 0;
@@ -273,6 +291,11 @@ export function ProductTourProvider({
         }
         return;
       }
+      try {
+        window.sessionStorage.setItem(autoStartKey, '1');
+      } catch {
+        // abaikan
+      }
       startTourRef.current(tourId);
     };
 
@@ -281,7 +304,7 @@ export function ProductTourProvider({
       cancelled = true;
       if (timer) window.clearTimeout(timer);
     };
-  }, [pathname, role, statusKeyFor]);
+  }, [accountId, pathname, role, statusKeyFor]);
 
   // Bersihkan engine dan listener ketika provider unmount.
   useEffect(() => {

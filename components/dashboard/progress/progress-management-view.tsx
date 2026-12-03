@@ -401,6 +401,7 @@ export function ProgressManagementView({
                 if (e.key === 'Enter') applySearch(search);
               }}
               placeholder="Cari No. RM, nama pasien, atau diagnosis..."
+              aria-label="Cari rekam medis berdasarkan nomor RM, nama pasien, atau diagnosis"
               className="h-10 w-full rounded-full bg-card pl-10 pr-10 text-xs sm:text-[13px]"
             />
             {search ? (
@@ -408,7 +409,7 @@ export function ProgressManagementView({
                 type="button"
                 aria-label="Bersihkan kata kunci"
                 onClick={() => applySearch('')}
-                className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[var(--hafta-50)] hover:text-foreground"
+                className="tap-target absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[var(--hafta-50)] hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
