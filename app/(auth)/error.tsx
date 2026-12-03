@@ -3,7 +3,28 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { ErrorState } from '@/components/errors/error-state';
+import { ErrorViewport } from '@/components/errors/error-viewport';
 
+const COPY = {
+  login: {
+    title: 'Belum dapat masuk',
+    description: 'Halaman autentikasi mengalami kendala. Silakan coba kembali beberapa saat lagi.',
+  },
+  register: {
+    title: 'Pendaftaran belum dapat dimuat',
+    description: 'Halaman pendaftaran mengalami kendala. Silakan coba kembali beberapa saat lagi.',
+  },
+  other: {
+    title: 'Halaman ini belum dapat dimuat',
+    description: 'Halaman autentikasi mengalami kendala. Silakan coba kembali beberapa saat lagi.',
+  },
+} as const;
+
+/**
+ * Error boundary untuk halaman auth. Dirender di dalam `app/(auth)/layout.tsx`
+ * sehingga AuthShell tetap tersedia; kegagalan layout auth ditangani
+ * `app/error.tsx` dengan fallback autentikasi yang aman.
+ */
 export default function AuthError({
   error,
   reset,
@@ -21,17 +42,24 @@ export default function AuthError({
     });
   }, [error]);
 
+  const copy = pathname?.startsWith('/login')
+    ? COPY.login
+    : pathname?.startsWith('/register')
+      ? COPY.register
+      : COPY.other;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FCFCFB] px-4 py-10 sm:px-6">
+    <ErrorViewport context="auth">
       <ErrorState
         code={500}
         digest={error.digest}
-        pathname={pathname}
+        showReference
+        announce
         onRetry={reset}
-        homeHref="/login"
-        description="Form autentikasi gagal dimuat. Kata sandi dan data akun Anda tidak terkirim. Coba lagi beberapa saat lagi."
-        primaryAction={{ href: '/login', label: 'Kembali ke login' }}
+        title={copy.title}
+        description={copy.description}
+        secondaryAction={{ href: '/login', label: 'Kembali ke login' }}
       />
-    </div>
+    </ErrorViewport>
   );
 }

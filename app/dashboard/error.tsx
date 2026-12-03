@@ -3,7 +3,15 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { ErrorState } from '@/components/errors/error-state';
+import { ErrorViewport } from '@/components/errors/error-viewport';
 
+/**
+ * Error boundary segment dashboard.
+ *
+ * Karena `error.tsx` berada DI DALAM `app/dashboard/layout.tsx`, sidebar dan
+ * topbar tetap dirender. Error yang berasal dari layout dashboard sendiri
+ * ditangani `app/error.tsx` (konteks dashboard, tanpa redirect ke landing).
+ */
 export default function DashboardError({
   error,
   reset,
@@ -22,17 +30,16 @@ export default function DashboardError({
   }, [error]);
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center py-8">
+    <ErrorViewport context="dashboard">
       <ErrorState
-        compact
         code={500}
         digest={error.digest}
-        pathname={pathname}
+        showReference
+        announce
         onRetry={reset}
-        homeHref="/dashboard"
-        description="Data dashboard gagal dimuat. Sesi Anda tetap aman dan tidak ada data yang terhapus. Coba muat ulang; bila berulang, gunakan referensi insiden untuk melapor."
-        primaryAction={{ href: '/dashboard', label: 'Kembali ke dashboard' }}
+        description="Terjadi kendala saat memuat halaman ini. Silakan coba kembali untuk melanjutkan."
+        incidentAction={{ origin: 'dashboard', from: pathname }}
       />
-    </div>
+    </ErrorViewport>
   );
 }

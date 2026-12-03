@@ -29,7 +29,8 @@
     "db:reset:production": "tsx --env-file-if-exists=.env scripts/reset-production-db.ts",
     "db:ensure:therapist": "tsx --env-file-if-exists=.env scripts/ensure-therapist-account.ts",
     "test:e2e:overlays": "playwright test tests/e2e/overlay-anchoring.spec.ts",
-    "test:e2e:forms": "playwright test tests/e2e/form-control-states.spec.ts"
+    "test:e2e:forms": "playwright test tests/e2e/form-control-states.spec.ts",
+    "test:e2e:errors": "playwright test tests/e2e/error-experience.spec.ts"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

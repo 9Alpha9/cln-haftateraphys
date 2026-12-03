@@ -183,6 +183,14 @@ Use distinct handling:
 
 Do not leak sensitive details in errors.
 
+Presentasi dan recovery error mengikuti `docs/ERROR-SYSTEM.md`:
+
+- satu shared `ErrorState` + ilustrasi semantik, tanpa ErrorState per role;
+- open layout, maksimal satu primary action;
+- dashboard mempertahankan sidebar/topbar; error layout dashboard memakai
+  fallback dashboard-aware, bukan landing page;
+- referensi insiden hanya untuk 500 dan tidak memuat data pasien.
+
 ## 13. Confirmation dialogs
 
 Mandatory for high-impact actions:

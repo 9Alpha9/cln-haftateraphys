@@ -12,9 +12,9 @@ import { withDefaults, type AppSettings } from './settings';
  * `MAINTENANCE_MODE=force` tetap berfungsi sebagai kill switch darurat saat
  * database bermasalah.
  */
-export const MAINTENANCE_DEFAULT_TITLE = 'Hafta Fisioterapi sedang dalam pemeliharaan';
+export const MAINTENANCE_DEFAULT_TITLE = 'Kami sedang melakukan pemeliharaan';
 export const MAINTENANCE_DEFAULT_MESSAGE =
-  'Kami sedang melakukan pemeliharaan sistem agar layanan tetap aman dan stabil. Silakan kembali beberapa saat lagi. Terima kasih atas pengertian Anda.';
+  'Layanan Hafta sedang dipelihara untuk meningkatkan kualitas layanan. Silakan kembali beberapa saat lagi.';
 
 export type MaintenanceFlags = {
   enabled: boolean;

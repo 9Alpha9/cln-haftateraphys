@@ -1,20 +1,23 @@
 import { PublicHeader } from '@/components/landing/navbar';
 import { Footer } from '@/components/landing/footer';
-import { Container } from '@/components/container';
 import { ErrorState } from '@/components/errors/error-state';
+import { ErrorViewport } from '@/components/errors/error-viewport';
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#FCFCFB]">
+    <div className="flex min-h-svh flex-col bg-background">
       <PublicHeader />
-      <main className="flex flex-1 items-center justify-center py-10">
-        <Container>
+
+      <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6 sm:py-16">
+        <ErrorViewport context="public">
           <ErrorState
             code={404}
-            description="Alamat yang Anda buka tidak tersedia atau sudah dipindahkan. Periksa kembali tautan, atau kembali ke beranda untuk melanjutkan."
+            description="Halaman yang Anda cari mungkin telah dipindahkan atau tidak lagi tersedia."
+            primaryAction={{ href: '/', label: 'Kembali ke beranda' }}
           />
-        </Container>
+        </ErrorViewport>
       </main>
+
       <Footer />
     </div>
   );

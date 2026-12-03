@@ -240,6 +240,19 @@ Gunakan typed domain errors, misalnya:
 
 Jangan mengirim stack trace internal ke client production.
 
+### 8.1 Frontend error surfaces
+
+- Konfigurasi dan presentasi error berada di `lib/error-catalog.ts` +
+  `components/errors/*` (lihat `docs/ERROR-SYSTEM.md`).
+- Boundary mengikuti segment: `app/(auth)/error.tsx`, `app/dashboard/error.tsx`,
+  `app/error.tsx`, `app/global-error.tsx`.
+- Error pada `app/dashboard/layout.tsx` tidak tertangkap `app/dashboard/error.tsx`;
+  `app/error.tsx` wajib mempertahankan konteks dashboard (recovery ke
+  `/dashboard`, bukan landing page).
+- Dashboard forbidden memakai `/dashboard/forbidden`; informasi kendala memakai
+  `/dashboard/status` agar shell tetap tersedia.
+- Authorization server-side tidak pernah diganti oleh tampilan error.
+
 ## 9. ID strategy
 
 Gunakan non-sequential public identifiers seperti UUID/ULID yang didukung stack.
