@@ -6,9 +6,10 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select } from '@/components/ui/select';
+import { AppSelect } from '@/components/ui/app-select';
 import { DatePicker } from '@/components/ui/date-picker';
 import { createInternalCalendarEvent } from '@/server/actions/internal-calendar-events';
+import { Textarea } from '@/components/ui/textarea';
 
 export function InternalCalendarEventForm() {
   const [pending, startTransition] = useTransition();
@@ -53,12 +54,18 @@ export function InternalCalendarEventForm() {
         </div>
         <div className="space-y-2">
           <Label htmlFor="eventType">Tipe</Label>
-          <Select id="eventType" name="eventType" defaultValue="INTERNAL_EVENT" disabled={pending}>
-            <option value="CLINIC_CLOSURE">Libur Klinik</option>
-            <option value="TRAINING">Pelatihan</option>
-            <option value="INTERNAL_EVENT">Kegiatan Internal</option>
-            <option value="IMPORTANT_NOTICE">Pengumuman Penting</option>
-          </Select>
+          <AppSelect
+            id="eventType"
+            name="eventType"
+            defaultValue="INTERNAL_EVENT"
+            disabled={pending}
+            options={[
+              { value: 'CLINIC_CLOSURE', label: 'Libur Klinik' },
+              { value: 'TRAINING', label: 'Pelatihan' },
+              { value: 'INTERNAL_EVENT', label: 'Kegiatan Internal' },
+              { value: 'IMPORTANT_NOTICE', label: 'Pengumuman Penting' },
+            ]}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="scheduledDate">Tanggal</Label>
@@ -74,38 +81,44 @@ export function InternalCalendarEventForm() {
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2">
             <Label htmlFor="startTime">Mulai</Label>
-            <Select id="startTime" name="startTime" disabled={pending}>
-              <option value="">Pilih jam</option>
-              {Array.from({ length: 24 }).map((_, h) => 
-                [0, 30].map(m => {
+            <AppSelect
+              id="startTime"
+              name="startTime"
+              disabled={pending}
+              placeholder="Pilih jam"
+              options={Array.from({ length: 24 }).flatMap((_, h) =>
+                [0, 30].map((m) => {
                   const value = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-                  return <option key={`start-${value}`} value={value}>{value}</option>;
-                })
+                  return { value, label: value };
+                }),
               )}
-            </Select>
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="endTime">Selesai</Label>
-            <Select id="endTime" name="endTime" disabled={pending}>
-              <option value="">Pilih jam</option>
-              {Array.from({ length: 24 }).map((_, h) => 
-                [0, 30].map(m => {
+            <AppSelect
+              id="endTime"
+              name="endTime"
+              disabled={pending}
+              placeholder="Pilih jam"
+              options={Array.from({ length: 24 }).flatMap((_, h) =>
+                [0, 30].map((m) => {
                   const value = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-                  return <option key={`end-${value}`} value={value}>{value}</option>;
-                })
+                  return { value, label: value };
+                }),
               )}
-            </Select>
+            />
           </div>
         </div>
       </div>
       <div className="space-y-2">
         <Label htmlFor="description">Deskripsi</Label>
-        <textarea
+        <Textarea
           id="description"
           name="description"
           placeholder="Contoh: lokasi, peserta, atau catatan untuk tim (opsional)"
           disabled={pending}
-          className="flex min-h-28 w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm leading-relaxed focus-visible:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
+          className="min-h-28 rounded-xl leading-relaxed"
         />
       </div>
       <div className="flex items-start gap-3 rounded-xl border border-[var(--hafta-org-200)] bg-[var(--hafta-org-50)]/40 p-3.5 text-sm sm:p-4">

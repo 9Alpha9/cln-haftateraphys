@@ -33,7 +33,8 @@ describe('product tour registry', () => {
   it('memetakan halaman pasien ke tour yang terdaftar', () => {
     expect(getTourIdForPath('/dashboard', 'USER')).toBe('patient-dashboard');
     expect(getTourIdForPath('/dashboard/progress', 'USER')).toBe('patient-medical-record');
-    expect(getTourIdForPath('/dashboard/appointments', 'USER')).toBeNull();
+    expect(getTourIdForPath('/dashboard/appointments', 'USER')).toBe('patient-appointments');
+    expect(getTourIdForPath('/dashboard/profile', 'USER')).toBe('patient-profile');
     expect(getTourIdForPath('/dashboard', 'THERAPIST')).toBeNull();
   });
 

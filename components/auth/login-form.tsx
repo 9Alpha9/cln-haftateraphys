@@ -213,7 +213,7 @@ export function LoginForm({ reason }: LoginFormProps) {
               placeholder={useBackupCode ? 'Kode cadangan' : '000000'}
               required
               disabled={isPending}
-              className="h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-center font-mono text-lg tracking-[0.3em] text-[var(--hafta-950)] transition-colors focus:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-org-200)]/30 disabled:opacity-50"
+              className="h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-center font-mono text-lg tracking-[0.3em] text-[var(--hafta-950)] transition-colors focus:border-input-focus focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-input-ring disabled:opacity-50"
             />
           </div>
 
@@ -308,7 +308,7 @@ export function LoginForm({ reason }: LoginFormProps) {
               'h-12 w-full rounded-xl border bg-white px-4 text-base text-[var(--hafta-950)] placeholder:text-sm placeholder:text-stone-400 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm',
               fieldErrors.email
                 ? 'border-[var(--hafta-red-400)] bg-[var(--hafta-red-50)]/40 focus:border-[var(--hafta-red-500)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-red-200)]/50'
-                : 'border-stone-300 hover:border-stone-400 focus:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-org-200)]/30'
+                : 'border-stone-300 hover:border-stone-400 focus:border-input-focus focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-input-ring'
             )}
           />
           <FieldError id="email-error">{fieldErrors.email}</FieldError>

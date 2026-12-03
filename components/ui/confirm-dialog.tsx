@@ -128,7 +128,7 @@ export function ConfirmDialog({
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
             className={cn(
-              "relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-stone-200/70 bg-white -[0_18px_50px_rgba(24,23,0,0.18)]",
+              "hafta-scrollbar-inset relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-stone-200/70 bg-white -[0_18px_50px_rgba(24,23,0,0.18)]",
               panelClassName,
             )}
             onClick={(e) => e.stopPropagation()}

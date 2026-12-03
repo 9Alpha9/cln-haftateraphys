@@ -59,7 +59,7 @@ function ModalContent({ onConfirm, onCancel }: { onConfirm: () => void; onCancel
         onClick={onCancel}
         aria-hidden="true"
       />
-      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-stone-200/70 bg-white shadow-[0_18px_50px_rgba(24,23,0,0.18)]">
+      <div className="hafta-scrollbar-inset relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-stone-200/70 bg-white shadow-[0_18px_50px_rgba(24,23,0,0.18)]">
         <div className="p-4 sm:p-5">
           <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:text-left">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)]">

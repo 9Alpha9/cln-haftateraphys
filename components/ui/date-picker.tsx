@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { useResponsiveCollisionPadding } from '@/components/ui/overlay-positioning';
 import { cn } from '@/lib/utils';
 import { getHoliday, type HolidayType } from '@/lib/holidays-indonesia';
 
@@ -73,9 +74,6 @@ type DatePickerProps = {
   maxDate?: string;
 };
 
-/** Jarak aman dari tepi bawah viewport agar tidak menutupi bottom navigation mobile. */
-const BOTTOM_SAFE_GAP = 96;
-
 const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
   (
     { value, onChange, disabled, required, placeholder = 'Pilih tanggal', id, name, className, minDate, disablePast, maxDate },
@@ -138,6 +136,15 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
       [yearPageStart],
     );
 
+    /**
+     * Padding collision global (topbar + bottom navigation mobile) supaya
+     * panel kalender tidak pernah menabrak chrome aplikasi saat halaman
+     * di-scroll. Positioning tetap ditangani engine floating Radix pada
+     * `PopoverContent` global, sehingga panel selalu menempel ke tombol
+     * pemicu (tidak "berpindah" saat scroll).
+     */
+    const collisionPadding = useResponsiveCollisionPadding();
+
     return (
       <Popover
         open={open}
@@ -151,41 +158,46 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
           }
         }}
       >
-        <PopoverTrigger asChild>
-          <div className="relative">
-            <input
-              ref={ref}
-              type="hidden"
-              id={id}
-              name={name}
-              value={value ?? ''}
-              required={required}
-            />
+        <PopoverTrigger
+          render={
             <button
               type="button"
               disabled={disabled}
-              onClick={() => !disabled && setOpen(true)}
               className={cn(
-                'flex h-11 w-full items-center gap-2 rounded-xl border border-stone-200/90 bg-background px-3 py-2 text-left text-sm transition-colors outline-none cursor-pointer',
-                'hover:border-stone-300 focus:border-[#181700] focus:outline-none focus:ring-4 focus:ring-[var(--hafta-org-200)]/35',
+                'flex h-11 w-full items-center gap-2 rounded-xl border border-input bg-background px-3 py-2 text-left text-sm transition-colors outline-none cursor-pointer',
+                'hover:border-input-hover/50 focus-visible:border-input-focus focus-visible:ring-4 focus-visible:ring-input-ring',
                 'disabled:cursor-not-allowed disabled:opacity-50',
                 !value && 'text-muted-foreground',
                 className,
               )}
-            >
-              <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
-              <span className="flex-1 truncate">{value ? formatDisplay(selectedDate) : placeholder}</span>
-            </button>
-          </div>
+            />
+          }
+        >
+          {/* Nilai form tetap terkirim seperti input tersembunyi sebelumnya. */}
+          <input
+            ref={ref}
+            type="hidden"
+            id={id}
+            name={name}
+            value={value ?? ''}
+            required={required}
+            readOnly
+          />
+          <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
+          <span className="flex-1 truncate">{value ? formatDisplay(selectedDate) : placeholder}</span>
         </PopoverTrigger>
         <PopoverContent
-          className="w-[17.5rem] max-w-[calc(100vw-1.5rem)] p-0"
+          className="w-(--anchor-width) min-w-[17.5rem] max-w-[calc(100vw-1.5rem)] p-0"
           align="start"
           sideOffset={8}
-          collisionPadding={{ top: 12, right: 12, bottom: BOTTOM_SAFE_GAP, left: 12 }}
-          sticky="always"
+          collisionPadding={collisionPadding}
         >
-          <div className="p-3">
+          {/*
+            Kartu popover selebar field pemicu (menempel sempurna ke input),
+            tetapi isi kalender dibatasi ~19rem dan ditengahkan supaya proporsi
+            grid tanggal tidak melar di kolom form yang lebar.
+          */}
+          <div className="mx-auto w-full max-w-[19rem] p-3">
             {/* Header — navigasi bulan/tahun memakai kontrol internal, bukan select bawaan sistem */}
             <div className="flex items-center justify-between gap-1">
               <button

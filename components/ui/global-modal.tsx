@@ -139,6 +139,7 @@ export function GlobalModal({
             tabIndex={-1}
             role="dialog"
             aria-modal="true"
+            data-overlay-surface=""
             aria-labelledby={titleId}
             initial={{ opacity: 0, y: 48, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

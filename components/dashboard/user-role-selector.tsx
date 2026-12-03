@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-import { Select } from '@/components/ui/select';
+import { AppSelect } from '@/components/ui/app-select';
 import { getRoleLabel } from '@/lib/role-utils';
 import type { Role } from '@/lib/permissions/roles';
 import { assignRole } from '@/server/actions/user-roles';
@@ -44,19 +44,15 @@ export function UserRoleSelector({
 
   return (
     <div className="flex items-center gap-2">
-      <Select
+      <AppSelect
         aria-label="Ubah role"
         value={role}
         disabled={disabled || pending}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-9 w-44"
-      >
-        {ROLES.map((r) => (
-          <option key={r} value={r}>
-            {getRoleLabel(r)}
-          </option>
-        ))}
-      </Select>
+        onChange={onChange}
+        size="compact"
+        className="w-44"
+        options={ROLES.map((r) => ({ value: r, label: getRoleLabel(r) }))}
+      />
       {pending ? (
         <Loader2 className="h-4 w-4 shrink-0 animate-spin text-muted-foreground" aria-hidden="true" />
       ) : feedback ? (

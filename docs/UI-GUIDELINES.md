@@ -205,6 +205,45 @@ Use motion sparingly.
 - respect `prefers-reduced-motion`;
 - no excessive parallax in patient dashboard.
 
+## 14A. Floating overlay (dropdown, select, popover, kalender)
+
+Fondasi resmi: **shadcn/ui varian Base UI** (`@base-ui/react`). Satu pintu untuk
+semua panel mengambang; jangan membuat popup/menu/select sendiri.
+
+- Dropdown aksi/navigasi WAJIB memakai `components/ui/dropdown-menu.tsx`
+  (`Menu.Root` → `Trigger` → `Portal` → `Positioner` → `Popup`).
+  Dilarang mengimpor `@base-ui/react/menu` / `@radix-ui/react-dropdown-menu`
+  langsung di komponen fitur, dan dilarang menyimpan dropdown duplikat.
+- Pemilihan nilai form memakai `components/ui/app-select.tsx` yang dibangun di
+  atas `components/ui/select.tsx` (`@base-ui/react/select`, varian resmi).
+  Default `alignItemWithTrigger={false}` agar panel berada di luar trigger.
+  `name`/`value`/`defaultValue`/`required`/`disabled` tetap ditangani engine.
+- Popover/kalender memakai `components/ui/popover.tsx` (Base UI `Popover`).
+  `components/ui/date-picker.tsx` tetap satu-satunya date picker global
+  (Popover → konten kalender HAFTA).
+- Trigger Base UI memakai `render={<element />}` (bukan `asChild` Radix).
+  Item menu memakai `onClick` (bukan `onSelect` Radix). State CSS Base UI:
+  `data-open`/`data-closed`, `data-popup-open`, `data-checked`, `data-disabled`,
+  `data-anchor-hidden`.
+- Positioning terpusat di `components/ui/overlay-positioning.ts`:
+  - `resolvePreferredSide()` memilih sisi sekali dari geometri anchor aktual;
+  - `OVERLAY_COLLISION_AVOIDANCE` (`side: 'none'`, `align: 'shift'`,
+    `fallbackAxisSide: 'none'`) mengunci sisi agar panel tidak flip saat scroll,
+    sambil tetap mengaktifkan `size()` Base UI (`--available-height`);
+  - `useOverlayRoom()` menyembunyikan panel saat ruang tidak lagi cukup
+    (mencegah panel mengecil jadi sliver / tertinggal);
+  - `data-anchor-hidden` (Base UI) menyembunyikan panel saat anchor tidak tampak.
+- Panel di-portal; jangan memberi `transform`/`transition-all` pada Positioner.
+  Animasi hanya opacity pada Popup (`data-open:fade-in-0`).
+- Non-modal: membuka dropdown/select/popover tidak mengunci scroll halaman
+  (`modal={false}` untuk Menu).
+- Layer otomatis: trigger di dalam drawer/dialog/modal/sheet
+  (`data-overlay-surface`) menaikkan panel ke `OVERLAY_Z_INDEX.insideOverlay`.
+  Untuk overlay baru, tambahkan `data-overlay-surface` pada panelnya.
+- Verifikasi manual sebelum merge (wajib): buka panel, scroll perlahan + cepat +
+  balik arah, panel harus tetap menempel dengan jarak konstan, sisi tidak
+  berubah, tidak ada jitter, dan panel hilang rapi saat ruang habis.
+
 ## 15. Accessibility
 
 - native labels;

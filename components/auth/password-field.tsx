@@ -117,7 +117,7 @@ export function PasswordField({
             'h-12 w-full rounded-xl border bg-white px-4 pr-12 text-base text-[var(--hafta-950)] placeholder:text-sm placeholder:text-stone-400 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm',
             error
               ? 'border-[var(--hafta-red-400)] bg-[var(--hafta-red-50)]/40 focus:border-[var(--hafta-red-500)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-red-200)]/50'
-              : 'border-stone-300 hover:border-stone-400 focus:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-org-200)]/30'
+              : 'border-stone-300 hover:border-stone-400 focus:border-input-focus focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-input-ring'
           )}
         />
         <button

@@ -201,6 +201,7 @@ export function GlobalSlideOver({
             key="slide-over-panel"
             ref={panelRef}
             tabIndex={-1}
+            data-overlay-surface=""
             initial={{ x: DRAWER_ANIMATION.slideFrom }}
             animate={{ x: 0 }}
             exit={{ x: DRAWER_ANIMATION.slideFrom }}

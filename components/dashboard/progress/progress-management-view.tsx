@@ -37,6 +37,7 @@ import { MedicalRecordFormDrawer } from '@/components/dashboard/progress/medical
 import { ProgressAmendmentDialog } from '@/components/dashboard/progress/progress-amendment-dialog';
 import type { TherapyProgressView } from '@/server/queries/therapy-progress';
 import { cn } from '@/lib/utils';
+import { Input } from '@/components/ui/input';
 
 interface ProgressManagementViewProps {
   initialRecords: TherapyProgressView[];
@@ -384,7 +385,7 @@ export function ProgressManagementView({
         <div className="flex w-full items-center gap-2">
           <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
+            <Input
               type="text"
               value={search}
               onChange={(e) => {
@@ -400,7 +401,7 @@ export function ProgressManagementView({
                 if (e.key === 'Enter') applySearch(search);
               }}
               placeholder="Cari No. RM, nama pasien, atau diagnosis..."
-              className="h-10 w-full rounded-full border border-border bg-card pl-10 pr-10 text-xs text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35 sm:text-[13px]"
+              className="h-10 w-full rounded-full bg-card pl-10 pr-10 text-xs sm:text-[13px]"
             />
             {search ? (
               <button

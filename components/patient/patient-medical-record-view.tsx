@@ -431,7 +431,7 @@ export function PatientMedicalRecordView({
 
       {/* ── 4. KONTEN ── */}
       {records.length === 0 ? (
-        <div className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center">
+        <div data-tour="medical-record-empty" className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--hafta-50)]">
             <Activity className="h-5 w-5 text-[var(--hafta-400)]" />
           </span>
