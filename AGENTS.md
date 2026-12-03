@@ -184,6 +184,20 @@ Feature belum selesai jika salah satu berikut belum terpenuhi:
 - tidak ada secret/data pasien dalam log;
 - dokumentasi di-update jika kontrak feature berubah.
 
+## 10. Git branching policy
+
+Repository hanya memiliki tiga branch: `develop`, `master`, `production`.
+
+- Alur promosi tunggal: `develop -> master -> production`.
+- Pekerjaan harian dan direct commit hanya pada `develop`.
+- Dilarang direct commit ke `master` dan `production`; promosi wajib melalui Pull Request + quality gates.
+- Dilarang membuat branch tambahan (`staging`, `feature/*`, `fix/*`, `hotfix/*`, `docs/*`, `refactor/*`, `release/*`, `chore/*`, dan sejenisnya) tanpa persetujuan eksplisit pemilik proyek.
+- Branch sementara yang disetujui wajib dihapus setelah merge.
+- Dilarang force-push, `git reset --hard`, atau menghapus branch tanpa otorisasi eksplisit.
+- Jangan mengklaim pengujian lulus tanpa eksekusi nyata.
+
+Detail operasional ada di `docs/DEVELOPMENT-WORKFLOW.md` §5.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know
