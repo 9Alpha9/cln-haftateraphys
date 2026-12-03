@@ -1,0 +1,36 @@
+
+> hafta-fisioterapi@0.1.0 test /Users/mac/Documents/CODE/cln-haftateraphys
+> vitest run
+
+
+ RUN  v3.2.7 /Users/mac/Documents/CODE/cln-haftateraphys
+
+ ✓ tests/scheduling/therapist-availability.test.ts (4 tests) 15ms
+ ✓ tests/security/injection-guards.test.ts (17 tests) 153ms
+ ✓ tests/ui/error-system.test.ts (24 tests) 61ms
+ ✓ tests/authorization/policy.test.ts (7 tests) 47ms
+stdout | tests/authorization/clinical-scope.test.ts > S5 — scope baca rekam medis dan lampiran rekam > dokumen yang sudah terikat ke rekam ini dianggap berhasil tanpa update ulang
+DBG {"ok":true} []
+
+ ✓ tests/authorization/clinical-scope.test.ts (36 tests) 133ms
+ ✓ tests/security/password-strength.test.ts (10 tests) 18ms
+ ✓ tests/authorization/intake-review-notification.test.ts (3 tests) 16ms
+ ✓ tests/ui/overlay-positioning.test.ts (13 tests) 8ms
+ ✓ tests/scheduling/therapy-completion.test.ts (3 tests) 13ms
+ ✓ tests/authorization/dashboard-routes.test.ts (10 tests) 33ms
+ ✓ tests/pdf/medical-record-filename.test.ts (3 tests) 5ms
+ ✓ tests/product-tour/product-tour-config.test.ts (8 tests) 158ms
+ ✓ tests/security/print-preview-csp.test.ts (2 tests) 65ms
+ ✓ tests/scheduling/appointment-status.test.ts (8 tests) 66ms
+ ✓ tests/authorization/host-routing.test.ts (2 tests) 16ms
+ ✓ tests/security/rate-limit.test.ts (4 tests) 8ms
+ ✓ tests/security/maintenance.test.ts (5 tests) 136ms
+
+ Test Files  17 passed (17)
+      Tests  159 passed (159)
+   Start at  23:25:19
+   Duration  13.91s (transform 946ms, setup 0ms, collect 17.40s, tests 951ms, environment 7ms, prepare 7.82s)
+
+real 16.94
+user 13.53
+sys 3.15

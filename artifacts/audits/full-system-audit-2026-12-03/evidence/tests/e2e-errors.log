@@ -1,0 +1,17 @@
+
+> hafta-fisioterapi@0.1.0 test:e2e:errors /Users/mac/Documents/CODE/cln-haftateraphys
+> playwright test tests/e2e/error-experience.spec.ts
+
+
+Running 8 tests using 1 worker
+
+  ✓  1 tests/e2e/error-experience.spec.ts:11:3 › error experience — public › 404 publik mempertahankan chrome publik dan satu primary action (7.4s)
+  ✓  2 tests/e2e/error-experience.spec.ts:21:3 › error experience — public › 401 menampilkan recovery login yang aman (1.5s)
+  ✓  3 tests/e2e/error-experience.spec.ts:28:3 › error experience — public › 403 publik tetap di konteks publik (1.4s)
+  ✓  4 tests/e2e/error-experience.spec.ts:38:3 › error experience — public › status hanya menerima referensi dengan format Hafta (1.7s)
+  ✓  5 tests/e2e/error-experience.spec.ts:52:3 › error experience — public › from lintas konteks tidak dipakai sebagai tujuan kembali (1.9s)
+  ✓  6 tests/e2e/error-experience.spec.ts:60:3 › error experience — public › 503 menampilkan recovery reload dan tidak overflow di mobile (1.1s)
+  ✓  7 tests/e2e/error-experience.spec.ts:71:3 › error experience — public › entrance dimatikan saat prefers-reduced-motion (1.1s)
+  ✓  8 tests/e2e/error-experience.spec.ts:80:3 › error experience — public › copy referensi hanya sukses setelah clipboard terisi (1.4s)
+
+  8 passed (24.7s)

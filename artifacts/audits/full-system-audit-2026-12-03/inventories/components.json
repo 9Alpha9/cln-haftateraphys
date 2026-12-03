@@ -1,0 +1,2096 @@
+{
+  "generatedAt": "2026-12-03T17:41:54.525Z",
+  "total": 206,
+  "unused": [
+    "components/dashboard/appointment-calendar.tsx",
+    "components/dashboard/appointments/view-switcher.tsx",
+    "components/dashboard/intake-table-actions.tsx",
+    "components/dashboard/live-greeting.tsx",
+    "components/dashboard/medical-record-filters.tsx",
+    "components/dashboard/print-trigger.tsx",
+    "components/dashboard/shared/role-activity-hub.tsx",
+    "components/dashboard/sidebar-account-menu.tsx",
+    "components/pdf/hafta-pdfjs-viewer.tsx",
+    "components/pdf/medical-record-print-preview.tsx",
+    "components/pdf/render-medical-record-pdf.tsx",
+    "components/product-tour/index.ts",
+    "components/product-tour/product-tour-provider.tsx",
+    "components/product-tour/product-tour-trigger.tsx",
+    "components/product-tour/product-tour.config.ts",
+    "components/product-tour/product-tour.types.ts",
+    "components/product-tour/tours/patient-dashboard.ts",
+    "components/product-tour/tours/patient-medical-record.ts",
+    "components/product-tour/tours/patient-pages.ts",
+    "components/product-tour/use-product-tour.ts",
+    "components/status-badge.tsx",
+    "components/therapy-analysis/anatomy-interactive-stage.tsx",
+    "components/therapy-analysis/data.ts",
+    "components/therapy-analysis/left-metrics-column.tsx",
+    "components/therapy-analysis/right-schedule-column.tsx",
+    "components/therapy-analysis/top-navbar.tsx",
+    "components/ui/chart.tsx",
+    "components/ui/notification-inbox-popover.tsx",
+    "components/ui/number-input.tsx",
+    "components/ui/print-button.tsx",
+    "components/ui/print-footer.tsx",
+    "components/ui/separator.tsx",
+    "components/ui/sheet.tsx"
+  ],
+  "uiUnused": [
+    "components/ui/chart.tsx",
+    "components/ui/notification-inbox-popover.tsx",
+    "components/ui/number-input.tsx",
+    "components/ui/print-button.tsx",
+    "components/ui/print-footer.tsx",
+    "components/ui/separator.tsx",
+    "components/ui/sheet.tsx"
+  ],
+  "components": [
+    {
+      "file": "components/animate-ui/icons/bell.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/notification-bell.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/animate-ui/icons/heart-pulse.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/therapy-anatomy-stage.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/animate-ui/lifeline-loader.tsx",
+      "importedBy": 3,
+      "importers": [
+        "components/dashboard/progress/medical-record-form-drawer.tsx",
+        "components/patient/therapy-anatomy-stage.tsx",
+        "components/pdf/hafta-pdfjs-viewer.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/auth-alert.tsx",
+      "importedBy": 5,
+      "importers": [
+        "components/auth/forgot-password-form.tsx",
+        "components/auth/login-form.tsx",
+        "components/auth/password-field.tsx",
+        "components/auth/register-form.tsx",
+        "components/auth/reset-password-form.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/auth-shell.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/(auth)/layout.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/email-verification-card.tsx",
+      "importedBy": 2,
+      "importers": [
+        "app/dashboard/profile/page.tsx",
+        "components/patient/patient-profile-tabs.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/forgot-password-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/(auth)/forgot-password/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/login-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/(auth)/login/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/logout-confirm-modal.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/sidebar-account-menu.tsx",
+        "components/patient/patient-dashboard-shell.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/password-field.tsx",
+      "importedBy": 3,
+      "importers": [
+        "components/auth/login-form.tsx",
+        "components/auth/register-form.tsx",
+        "components/auth/reset-password-form.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/register-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/(auth)/register/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/reset-password-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/(auth)/reset-password/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/auth/two-factor-card.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/profile/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/container.tsx",
+      "importedBy": 20,
+      "importers": [
+        "app/dashboard/patients/[patientId]/page.tsx",
+        "app/faq/page.tsx",
+        "app/kontak/page.tsx",
+        "app/layanan/[slug]/page.tsx",
+        "app/layanan/page.tsx",
+        "app/privacy/page.tsx",
+        "app/tentang/page.tsx",
+        "app/terms/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointment-calendar.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointment-card.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/appointments/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointment-create-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/appointments/appointment-form-drawer.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointment-edit-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/appointments/appointment-edit-drawer.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointment-request-queue.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/appointments/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointments/appointment-edit-button.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/appointment-card.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointments/appointment-edit-drawer.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/appointment-card.tsx",
+        "components/dashboard/appointments/appointment-edit-button.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointments/appointment-form-drawer.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/appointments/new-appointment-button.tsx",
+        "components/dashboard/appointments/therapy-calendar-view.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointments/appointment-form-fields.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/appointment-create-form.tsx",
+        "components/dashboard/appointment-edit-form.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointments/appointment-status-filter.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/appointments/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointments/complete-session-button.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/appointment-card.tsx",
+        "components/dashboard/appointments/therapy-calendar-view.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointments/new-appointment-button.tsx",
+      "importedBy": 2,
+      "importers": [
+        "app/dashboard/appointments/page.tsx",
+        "app/dashboard/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointments/therapy-calendar-view.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/calendar/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/appointments/view-switcher.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/change-password-form.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/staff-profile-form.tsx",
+        "components/patient/patient-profile-tabs.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/create-patient-form-modal.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/patients/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/create-patient-form.tsx",
+      "importedBy": 2,
+      "importers": [
+        "app/dashboard/patients/page.tsx",
+        "components/dashboard/create-patient-form-modal.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/create-user-form.tsx",
+      "importedBy": 2,
+      "importers": [
+        "app/dashboard/patients/new/page.tsx",
+        "app/dashboard/users/add/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/dashboard-clock.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-dashboard-shell.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/dashboard-page-header.tsx",
+      "importedBy": 25,
+      "importers": [
+        "app/dashboard/appointments/page.tsx",
+        "app/dashboard/audit-logs/page.tsx",
+        "app/dashboard/calendar/page.tsx",
+        "app/dashboard/calendar-events/new/page.tsx",
+        "app/dashboard/consent/page.tsx",
+        "app/dashboard/documents/page.tsx",
+        "app/dashboard/exercises/page.tsx",
+        "app/dashboard/history/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/dashboard-shell-router.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/layout.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/dashboard-shell.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/layout.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/delete-user-button.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/users/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/desktop-only.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/documents/documents-manager.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/documents/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/intake/intake-detail-drawer.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/intake/intake-management-table.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/intake/intake-management-table.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/intake/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/intake-history-actions.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/history/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/intake-review-actions.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/patients/[patientId]/intake/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/intake-table-actions.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/internal-calendar-event-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/calendar-events/new/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/live-greeting.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/maintenance/maintenance-console.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/maintenance/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/medical-record-filters.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/notification-bell.tsx",
+      "importedBy": 3,
+      "importers": [
+        "components/dashboard/dashboard-shell-router.tsx",
+        "components/dashboard/notification-list.tsx",
+        "components/patient/patient-dashboard-shell.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/notification-list.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/notifications/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/patient-list-filters.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/patients/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/patient-table-actions.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/patients/patient-table-client.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/patients/archived-patient-list.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/patients/archived/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/patients/complete-program-button.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/patients/patient-detail-drawer.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/patients/home-program-panel.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/patients/patient-detail-drawer.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/patients/patient-detail-drawer.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/patients/patient-table-client.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/patients/patient-table-client.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/patients/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/patients/therapist-assign-control.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/patients/patient-detail-drawer.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/patients/treatment-plan-panel.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/patients/patient-detail-drawer.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/print-trigger.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/progress/medical-record-form-drawer.tsx",
+      "importedBy": 3,
+      "importers": [
+        "components/dashboard/patients/patient-detail-drawer.tsx",
+        "components/dashboard/progress/new-medical-record-button.tsx",
+        "components/dashboard/progress/progress-management-view.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/progress/new-medical-record-button.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/progress/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/progress/progress-amendment-dialog.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/progress/progress-management-view.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/progress/progress-management-view.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/progress/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/session-manager.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/sessions/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/session-schedule.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/session-security-guard.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-dashboard-shell.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/settings-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/settings/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/shared/role-activity-hub.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/sidebar-account-menu.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/skeletons/route-skeletons.tsx",
+      "importedBy": 21,
+      "importers": [
+        "app/dashboard/appointments/[appointmentId]/print/loading.tsx",
+        "app/dashboard/appointments/loading.tsx",
+        "app/dashboard/audit-logs/loading.tsx",
+        "app/dashboard/calendar/loading.tsx",
+        "app/dashboard/calendar-events/new/loading.tsx",
+        "app/dashboard/history/loading.tsx",
+        "app/dashboard/intake/loading.tsx",
+        "app/dashboard/loading.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/skeletons/skeleton-primitives.tsx",
+      "importedBy": 11,
+      "importers": [
+        "app/dashboard/consent/loading.tsx",
+        "app/dashboard/documents/loading.tsx",
+        "app/dashboard/exercises/loading.tsx",
+        "app/dashboard/therapist-schedule/loading.tsx",
+        "components/dashboard/appointments/appointment-edit-drawer.tsx",
+        "components/dashboard/appointments/appointment-form-drawer.tsx",
+        "components/dashboard/intake/intake-detail-drawer.tsx",
+        "components/dashboard/patients/patient-detail-drawer.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/staff-profile-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/profile/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/therapist/therapist-analytics-bento.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/therapist/therapist-month-calendar.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/therapist-schedule-manager.tsx",
+      "importedBy": 2,
+      "importers": [
+        "app/dashboard/therapist-schedule/page.tsx",
+        "components/dashboard/therapist-schedule-panel.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/therapist-schedule-panel.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/users/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/user-role-selector.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/users/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/users/user-detail-button.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/users/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/users/user-list-filters.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/users/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/dashboard/users/user-suspension-button.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/users/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/errors/copy-reference-button.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/errors/error-state.tsx",
+        "components/errors/incident-report.tsx"
+      ],
+      "isUi": false,
+      "isError": true
+    },
+    {
+      "file": "components/errors/error-illustration.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/errors/error-state.tsx"
+      ],
+      "isUi": false,
+      "isError": true
+    },
+    {
+      "file": "components/errors/error-state.tsx",
+      "importedBy": 9,
+      "importers": [
+        "app/(auth)/error.tsx",
+        "app/dashboard/error.tsx",
+        "app/dashboard/forbidden/page.tsx",
+        "app/dashboard/not-found.tsx",
+        "app/error.tsx",
+        "app/forbidden/page.tsx",
+        "app/maintenance/page.tsx",
+        "app/not-found.tsx"
+      ],
+      "isUi": false,
+      "isError": true
+    },
+    {
+      "file": "components/errors/error-viewport.tsx",
+      "importedBy": 11,
+      "importers": [
+        "app/(auth)/error.tsx",
+        "app/dashboard/error.tsx",
+        "app/dashboard/forbidden/page.tsx",
+        "app/dashboard/not-found.tsx",
+        "app/dashboard/status/page.tsx",
+        "app/error.tsx",
+        "app/forbidden/page.tsx",
+        "app/maintenance/page.tsx"
+      ],
+      "isUi": false,
+      "isError": true
+    },
+    {
+      "file": "components/errors/global-fatal-fallback.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/global-error.tsx"
+      ],
+      "isUi": false,
+      "isError": true
+    },
+    {
+      "file": "components/errors/incident-report.tsx",
+      "importedBy": 2,
+      "importers": [
+        "app/dashboard/status/page.tsx",
+        "app/status/page.tsx"
+      ],
+      "isUi": false,
+      "isError": true
+    },
+    {
+      "file": "components/landing/about-section.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/contact-review-card.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/kontak/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/contact-section.tsx",
+      "importedBy": 3,
+      "importers": [
+        "app/layanan/[slug]/page.tsx",
+        "app/layanan/page.tsx",
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/faq-section.tsx",
+      "importedBy": 2,
+      "importers": [
+        "app/faq/page.tsx",
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/final-cta-section.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/footer.tsx",
+      "importedBy": 12,
+      "importers": [
+        "app/error.tsx",
+        "app/faq/page.tsx",
+        "app/forbidden/page.tsx",
+        "app/kontak/page.tsx",
+        "app/layanan/[slug]/page.tsx",
+        "app/layanan/page.tsx",
+        "app/not-found.tsx",
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/hero-section.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/instagram-carousel.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/tentang/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/navbar.tsx",
+      "importedBy": 12,
+      "importers": [
+        "app/error.tsx",
+        "app/faq/page.tsx",
+        "app/forbidden/page.tsx",
+        "app/kontak/page.tsx",
+        "app/layanan/[slug]/page.tsx",
+        "app/layanan/page.tsx",
+        "app/not-found.tsx",
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/patient-portal-section.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/services-data.ts",
+      "importedBy": 5,
+      "importers": [
+        "app/layanan/[slug]/page.tsx",
+        "app/layanan/page.tsx",
+        "app/sitemap.ts",
+        "components/landing/services-directory-section.tsx",
+        "components/landing/services-section.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/services-directory-section.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/layanan/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/services-section.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/testimonial-section.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/therapy-process-section.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/landing/trust-context.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/legal/legal-document.tsx",
+      "importedBy": 2,
+      "importers": [
+        "app/privacy/page.tsx",
+        "app/terms/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/maintenance-countdown.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/maintenance/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/anatomy-system-menu.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/therapy-anatomy-stage.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/body-anatomy-atlas.ts",
+      "importedBy": 3,
+      "importers": [
+        "components/patient/anatomy-system-menu.tsx",
+        "components/patient/patient-medical-record-view.tsx",
+        "components/patient/therapy-anatomy-stage.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/body-condition-map.tsx",
+      "importedBy": 3,
+      "importers": [
+        "components/patient/body-anatomy-atlas.ts",
+        "components/patient/patient-medical-record-view.tsx",
+        "components/patient/therapy-anatomy-stage.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/medical-record-utils.ts",
+      "importedBy": 3,
+      "importers": [
+        "components/patient/patient-dashboard-overview.tsx",
+        "components/patient/patient-medical-record-view.tsx",
+        "components/patient/recovery-workspace.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-booking-panel.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-dashboard-overview.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-consent-panel.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/consent/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-dashboard-overview.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-dashboard-shell.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/dashboard-shell-router.tsx",
+        "components/dashboard/dashboard-shell.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-exercise-list.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/exercises/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-intake-form.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-intake-portal.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-intake-portal.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/intake/patient-page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-intake-summary.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-intake-portal.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-medical-record-view.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/progress/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-profile-tabs.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/profile/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-session-list.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/appointments/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/patient-therapy-calendar.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/appointments/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/recovery-workspace.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-medical-record-view.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/therapy-anatomy-stage.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-medical-record-view.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/therapy-calendar.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/recovery-workspace.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/therapy-history-page.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/history/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/patient/therapy-schedule-form.tsx",
+      "importedBy": 2,
+      "importers": [
+        "app/dashboard/patients/[patientId]/page.tsx",
+        "components/dashboard/patients/patient-detail-drawer.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/appointment-document.tsx",
+      "importedBy": 3,
+      "importers": [
+        "app/dashboard/appointments/[appointmentId]/pdf/route.ts",
+        "components/pdf/appointment-pdf-filename.ts",
+        "server/pdf/render-appointment-pdf.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/appointment-pdf-filename.ts",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/appointments/[appointmentId]/pdf/route.ts"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/appointment-print-dialog.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/appointment-card.tsx",
+        "components/patient/patient-session-list.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/appointment-print-preview.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/appointments/[appointmentId]/print/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/hafta-pdfjs-viewer.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/intake-history-document.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/intake-history-actions.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/medical-record-document.tsx",
+      "importedBy": 2,
+      "importers": [
+        "server/pdf/render-medical-record-pdf.tsx",
+        "server/queries/medical-record-pdf.ts"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/medical-record-filename.ts",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/progress/[recordId]/pdf/route.ts"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/medical-record-print-client.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/progress/[recordId]/print/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/medical-record-print-dialog.tsx",
+      "importedBy": 3,
+      "importers": [
+        "components/dashboard/progress/progress-management-view.tsx",
+        "components/patient/patient-medical-record-view.tsx",
+        "components/patient/therapy-history-page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/medical-record-print-preview.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/pdf/render-medical-record-pdf.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/print/print-iframe.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/print/print-preview-host.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/print/print-preview-host.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-dashboard-shell.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/product-tour/index.ts",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/product-tour/product-tour-provider.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/product-tour/product-tour-trigger.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/product-tour/product-tour.config.ts",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/product-tour/product-tour.types.ts",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/product-tour/tours/patient-dashboard.ts",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/product-tour/tours/patient-medical-record.ts",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/product-tour/tours/patient-pages.ts",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/product-tour/use-product-tour.ts",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/section.tsx",
+      "importedBy": 13,
+      "importers": [
+        "app/kontak/page.tsx",
+        "app/layanan/[slug]/page.tsx",
+        "app/layanan/page.tsx",
+        "app/tentang/page.tsx",
+        "components/landing/about-section.tsx",
+        "components/landing/contact-section.tsx",
+        "components/landing/faq-section.tsx",
+        "components/landing/final-cta-section.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/status-badge.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/therapy-analysis/anatomy-interactive-stage.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/therapy-analysis/data.ts",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/therapy-analysis/left-metrics-column.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/therapy-analysis/right-schedule-column.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/therapy-analysis/therapy-analysis-view.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/therapy-analysis/page.tsx"
+      ],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/therapy-analysis/top-navbar.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": false,
+      "isError": false
+    },
+    {
+      "file": "components/ui/alert.tsx",
+      "importedBy": 5,
+      "importers": [
+        "components/dashboard/create-patient-form.tsx",
+        "components/dashboard/intake-review-actions.tsx",
+        "components/dashboard/internal-calendar-event-form.tsx",
+        "components/patient/patient-intake-form.tsx",
+        "components/patient/therapy-schedule-form.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/app-select.tsx",
+      "importedBy": 12,
+      "importers": [
+        "components/dashboard/appointment-create-form.tsx",
+        "components/dashboard/appointments/appointment-form-fields.tsx",
+        "components/dashboard/create-patient-form.tsx",
+        "components/dashboard/create-user-form.tsx",
+        "components/dashboard/documents/documents-manager.tsx",
+        "components/dashboard/internal-calendar-event-form.tsx",
+        "components/dashboard/medical-record-filters.tsx",
+        "components/dashboard/patients/therapist-assign-control.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/back-to-top.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/landing/footer.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/badge.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/ui/notification-inbox-popover.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/base-ui-scroll-lock.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/layout.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/breadcrumb.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/dashboard-page-header.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/button.tsx",
+      "importedBy": 37,
+      "importers": [
+        "app/dashboard/appointments/page.tsx",
+        "components/auth/logout-confirm-modal.tsx",
+        "components/dashboard/appointment-calendar.tsx",
+        "components/dashboard/appointments/new-appointment-button.tsx",
+        "components/dashboard/change-password-form.tsx",
+        "components/dashboard/create-patient-form-modal.tsx",
+        "components/dashboard/create-user-form.tsx",
+        "components/dashboard/delete-user-button.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/card.tsx",
+      "importedBy": 8,
+      "importers": [
+        "app/dashboard/appointments/page.tsx",
+        "app/dashboard/audit-logs/page.tsx",
+        "app/dashboard/calendar-events/new/page.tsx",
+        "app/dashboard/patients/[patientId]/intake/page.tsx",
+        "app/dashboard/patients/[patientId]/page.tsx",
+        "app/dashboard/patients/new/page.tsx",
+        "app/dashboard/users/add/page.tsx",
+        "app/dashboard/users/page.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/chart.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/confirm-dialog.tsx",
+      "importedBy": 15,
+      "importers": [
+        "components/dashboard/appointment-card.tsx",
+        "components/dashboard/appointments/complete-session-button.tsx",
+        "components/dashboard/documents/documents-manager.tsx",
+        "components/dashboard/intake/intake-management-table.tsx",
+        "components/dashboard/intake-table-actions.tsx",
+        "components/dashboard/maintenance/maintenance-console.tsx",
+        "components/dashboard/patient-table-actions.tsx",
+        "components/dashboard/patients/archived-patient-list.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/count-up.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-medical-record-view.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/countdown-timer.tsx",
+      "importedBy": 4,
+      "importers": [
+        "components/dashboard/appointment-request-queue.tsx",
+        "components/patient/patient-booking-panel.tsx",
+        "components/patient/patient-dashboard-overview.tsx",
+        "components/patient/patient-therapy-calendar.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/date-picker.tsx",
+      "importedBy": 7,
+      "importers": [
+        "components/dashboard/appointments/appointment-form-fields.tsx",
+        "components/dashboard/internal-calendar-event-form.tsx",
+        "components/dashboard/patients/home-program-panel.tsx",
+        "components/dashboard/patients/treatment-plan-panel.tsx",
+        "components/dashboard/therapist-schedule-manager.tsx",
+        "components/patient/patient-profile-tabs.tsx",
+        "components/patient/therapy-schedule-form.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/dialog.tsx",
+      "importedBy": 8,
+      "importers": [
+        "components/auth/two-factor-card.tsx",
+        "components/dashboard/delete-user-button.tsx",
+        "components/dashboard/documents/documents-manager.tsx",
+        "components/dashboard/intake/intake-detail-drawer.tsx",
+        "components/dashboard/users/user-detail-button.tsx",
+        "components/patient/patient-intake-summary.tsx",
+        "components/pdf/appointment-print-dialog.tsx",
+        "components/pdf/medical-record-print-dialog.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/dropdown-menu.tsx",
+      "importedBy": 7,
+      "importers": [
+        "components/dashboard/appointment-card.tsx",
+        "components/dashboard/patient-table-actions.tsx",
+        "components/dashboard/sidebar-account-menu.tsx",
+        "components/patient/anatomy-system-menu.tsx",
+        "components/ui/pagination-bar.tsx",
+        "components/ui/smart-filter-menu.tsx",
+        "components/ui/topbar-account-menu.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/floating-whatsapp.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/layout.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/folder-tab-panel.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/dashboard/shared/role-activity-hub.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/global-modal.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/patient/patient-dashboard-overview.tsx",
+        "components/patient/patient-medical-record-view.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/global-slide-over.tsx",
+      "importedBy": 20,
+      "importers": [
+        "components/dashboard/appointment-request-queue.tsx",
+        "components/dashboard/appointments/appointment-edit-drawer.tsx",
+        "components/dashboard/appointments/appointment-form-drawer.tsx",
+        "components/dashboard/appointments/therapy-calendar-view.tsx",
+        "components/dashboard/create-patient-form.tsx",
+        "components/dashboard/intake/intake-detail-drawer.tsx",
+        "components/dashboard/notification-bell.tsx",
+        "components/dashboard/patients/complete-program-button.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/image-crop-modal.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/staff-profile-form.tsx",
+        "components/patient/patient-profile-tabs.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/input.tsx",
+      "importedBy": 19,
+      "importers": [
+        "components/auth/two-factor-card.tsx",
+        "components/dashboard/change-password-form.tsx",
+        "components/dashboard/create-patient-form.tsx",
+        "components/dashboard/create-user-form.tsx",
+        "components/dashboard/intake/intake-management-table.tsx",
+        "components/dashboard/internal-calendar-event-form.tsx",
+        "components/dashboard/maintenance/maintenance-console.tsx",
+        "components/dashboard/medical-record-filters.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/label.tsx",
+      "importedBy": 14,
+      "importers": [
+        "components/auth/forgot-password-form.tsx",
+        "components/auth/login-form.tsx",
+        "components/auth/password-field.tsx",
+        "components/auth/register-form.tsx",
+        "components/auth/two-factor-card.tsx",
+        "components/dashboard/appointments/appointment-form-fields.tsx",
+        "components/dashboard/create-patient-form.tsx",
+        "components/dashboard/create-user-form.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/marquee.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/landing/testimonial-section.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/notched-card.tsx",
+      "importedBy": 5,
+      "importers": [
+        "app/layanan/[slug]/page.tsx",
+        "app/layanan/page.tsx",
+        "components/dashboard/intake/intake-management-table.tsx",
+        "components/landing/services-section.tsx",
+        "components/patient/patient-intake-portal.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/notification-inbox-popover.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/number-input.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/overlay-positioning.tsx",
+      "importedBy": 7,
+      "importers": [
+        "components/ui/date-picker.tsx",
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/global-modal.tsx",
+        "components/ui/global-slide-over.tsx",
+        "components/ui/popover.tsx",
+        "components/ui/select.tsx",
+        "components/ui/topbar-account-menu.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/pagination-bar.tsx",
+      "importedBy": 13,
+      "importers": [
+        "app/dashboard/appointments/page.tsx",
+        "app/dashboard/audit-logs/page.tsx",
+        "app/dashboard/notifications/page.tsx",
+        "app/dashboard/patients/archived/page.tsx",
+        "app/dashboard/patients/page.tsx",
+        "app/dashboard/progress/page.tsx",
+        "app/dashboard/users/page.tsx",
+        "components/dashboard/documents/documents-manager.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/pagination.tsx",
+      "importedBy": 13,
+      "importers": [
+        "app/dashboard/appointments/page.tsx",
+        "app/dashboard/audit-logs/page.tsx",
+        "app/dashboard/notifications/page.tsx",
+        "app/dashboard/patients/archived/page.tsx",
+        "app/dashboard/patients/page.tsx",
+        "app/dashboard/progress/page.tsx",
+        "app/dashboard/users/page.tsx",
+        "components/dashboard/documents/documents-manager.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/popover.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/ui/date-picker.tsx",
+        "components/ui/notification-inbox-popover.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/print-button.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/print-footer.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/print-signature.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/ui/print-footer.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/progress.tsx",
+      "importedBy": 2,
+      "importers": [
+        "components/dashboard/documents/documents-manager.tsx",
+        "components/dashboard/progress/medical-record-form-drawer.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/scroll-animation.tsx",
+      "importedBy": 10,
+      "importers": [
+        "app/faq/page.tsx",
+        "components/landing/about-section.tsx",
+        "components/landing/contact-section.tsx",
+        "components/landing/faq-section.tsx",
+        "components/landing/final-cta-section.tsx",
+        "components/landing/hero-section.tsx",
+        "components/landing/patient-portal-section.tsx",
+        "components/landing/testimonial-section.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/scroll-reveal.tsx",
+      "importedBy": 6,
+      "importers": [
+        "app/kontak/page.tsx",
+        "app/layanan/[slug]/page.tsx",
+        "app/layanan/page.tsx",
+        "app/tentang/page.tsx",
+        "components/landing/services-directory-section.tsx",
+        "components/landing/services-section.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/select.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/ui/app-select.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/separator.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/sheet.tsx",
+      "importedBy": 0,
+      "importers": [],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/smart-filter-menu.tsx",
+      "importedBy": 9,
+      "importers": [
+        "components/dashboard/appointments/appointment-status-filter.tsx",
+        "components/dashboard/appointments/therapy-calendar-view.tsx",
+        "components/dashboard/documents/documents-manager.tsx",
+        "components/dashboard/intake/intake-management-table.tsx",
+        "components/dashboard/medical-record-filters.tsx",
+        "components/dashboard/patient-list-filters.tsx",
+        "components/dashboard/progress/progress-management-view.tsx",
+        "components/dashboard/users/user-list-filters.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/sonner.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/layout.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/table.tsx",
+      "importedBy": 1,
+      "importers": [
+        "app/dashboard/users/page.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/tabs.tsx",
+      "importedBy": 4,
+      "importers": [
+        "components/patient/patient-dashboard-overview.tsx",
+        "components/patient/patient-medical-record-view.tsx",
+        "components/patient/recovery-workspace.tsx",
+        "components/ui/notification-inbox-popover.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/textarea.tsx",
+      "importedBy": 11,
+      "importers": [
+        "components/dashboard/appointment-edit-form.tsx",
+        "components/dashboard/appointment-request-queue.tsx",
+        "components/dashboard/appointments/appointment-form-fields.tsx",
+        "components/dashboard/internal-calendar-event-form.tsx",
+        "components/dashboard/maintenance/maintenance-console.tsx",
+        "components/dashboard/patients/complete-program-button.tsx",
+        "components/dashboard/patients/home-program-panel.tsx",
+        "components/dashboard/patients/treatment-plan-panel.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/toast.tsx",
+      "importedBy": 28,
+      "importers": [
+        "app/layout.tsx",
+        "components/auth/email-verification-card.tsx",
+        "components/auth/two-factor-card.tsx",
+        "components/dashboard/appointment-card.tsx",
+        "components/dashboard/appointment-create-form.tsx",
+        "components/dashboard/appointment-edit-form.tsx",
+        "components/dashboard/appointment-request-queue.tsx",
+        "components/dashboard/appointments/appointment-edit-drawer.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/topbar-account-menu.tsx",
+      "importedBy": 1,
+      "importers": [
+        "components/patient/patient-dashboard-shell.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/use-base-ui-scroll-lock.ts",
+      "importedBy": 1,
+      "importers": [
+        "components/ui/base-ui-scroll-lock.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/use-body-scroll-lock.ts",
+      "importedBy": 7,
+      "importers": [
+        "components/auth/logout-confirm-modal.tsx",
+        "components/patient/therapy-anatomy-stage.tsx",
+        "components/ui/confirm-dialog.tsx",
+        "components/ui/global-modal.tsx",
+        "components/ui/global-slide-over.tsx",
+        "components/ui/image-crop-modal.tsx",
+        "components/ui/use-base-ui-scroll-lock.ts"
+      ],
+      "isUi": true,
+      "isError": false
+    },
+    {
+      "file": "components/ui/use-overlay-layer.ts",
+      "importedBy": 4,
+      "importers": [
+        "components/ui/confirm-dialog.tsx",
+        "components/ui/global-modal.tsx",
+        "components/ui/global-slide-over.tsx",
+        "components/ui/image-crop-modal.tsx"
+      ],
+      "isUi": true,
+      "isError": false
+    }
+  ]
+}

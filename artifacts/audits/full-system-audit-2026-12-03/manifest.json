@@ -1,0 +1,217 @@
+{
+  "generatedAt": "2026-12-03T18:32:33.508Z",
+  "audit": {
+    "date": "2026-12-04",
+    "timezone": "Asia/Jakarta",
+    "branch": "develop",
+    "commit": "2eaf40a8745d74638e18c78d0d25a5114d88d83c",
+    "version": "0.1.0",
+    "environment": "Local production build (next start), Neon development database, dummy accounts only",
+    "next": "16.3.0",
+    "react": "19.2.8",
+    "node": "24.20.0",
+    "pnpm": "10.28.0",
+    "baseUrl": "http://localhost:3000"
+  },
+  "counts": {
+    "P0": 1,
+    "P1": 5,
+    "P2": 14,
+    "P3": 16
+  },
+  "verification": {
+    "confirmed": 33,
+    "needsVerification": 3
+  },
+  "reports": [
+    {
+      "file": "00-executive-summary.pdf",
+      "path": "reports/00-executive-summary.pdf",
+      "pages": 5,
+      "sizeBytes": 360701,
+      "sha256": "e7273d8c78899cf6",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "01-ui-ux-design-system.pdf",
+      "path": "reports/01-ui-ux-design-system.pdf",
+      "pages": 17,
+      "sizeBytes": 5490361,
+      "sha256": "368d4d98c51ebed8",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "02-responsive-accessibility-animation.pdf",
+      "path": "reports/02-responsive-accessibility-animation.pdf",
+      "pages": 13,
+      "sizeBytes": 1452429,
+      "sha256": "62952643c062466f",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "03-functional-business-logic.pdf",
+      "path": "reports/03-functional-business-logic.pdf",
+      "pages": 10,
+      "sizeBytes": 437159,
+      "sha256": "4f8d8e066f4dfe08",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "04-bug-regression.pdf",
+      "path": "reports/04-bug-regression.pdf",
+      "pages": 8,
+      "sizeBytes": 718830,
+      "sha256": "d2d8a2b83b285dcb",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "05-security-privacy-data-integrity.pdf",
+      "path": "reports/05-security-privacy-data-integrity.pdf",
+      "pages": 9,
+      "sizeBytes": 444954,
+      "sha256": "01bcfbd79f1fa75b",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "06-performance-reliability.pdf",
+      "path": "reports/06-performance-reliability.pdf",
+      "pages": 6,
+      "sizeBytes": 402543,
+      "sha256": "5b37b24ea7edde9c",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "07-architecture-code-quality-dependencies.pdf",
+      "path": "reports/07-architecture-code-quality-dependencies.pdf",
+      "pages": 7,
+      "sizeBytes": 426237,
+      "sha256": "b292ec305b110852",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "08-infrastructure-testing-readiness.pdf",
+      "path": "reports/08-infrastructure-testing-readiness.pdf",
+      "pages": 8,
+      "sizeBytes": 426185,
+      "sha256": "5f765fac8f2775dc",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "09-feature-completeness.pdf",
+      "path": "reports/09-feature-completeness.pdf",
+      "pages": 9,
+      "sizeBytes": 433296,
+      "sha256": "e8f8f7081768b917",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "10-remediation-roadmap.pdf",
+      "path": "reports/10-remediation-roadmap.pdf",
+      "pages": 6,
+      "sizeBytes": 380063,
+      "sha256": "ec602769e6666800",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "11-visual-atlas.pdf",
+      "path": "reports/11-visual-atlas.pdf",
+      "pages": 30,
+      "sizeBytes": 12598690,
+      "sha256": "746e74a1debdd651",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    },
+    {
+      "file": "master-audit-report.pdf",
+      "path": "reports/master-audit-report.pdf",
+      "pages": 5,
+      "sizeBytes": 352499,
+      "sha256": "61e8db6dc032c128",
+      "encrypted": false,
+      "textScan": {
+        "undefined": false,
+        "nan": false,
+        "secret": false
+      }
+    }
+  ],
+  "totalPages": 133,
+  "evidenceFiles": 425,
+  "screenshots": 194,
+  "annotated": 14,
+  "coverage": {
+    "screenshotRecords": 164,
+    "uniqueScreenshots": 152,
+    "axePages": 11,
+    "axePagesWithViolations": 2,
+    "responsiveChecks": 360,
+    "responsiveOverflowIssues": 0,
+    "rolesTested": [
+      "SUPER_ADMIN",
+      "ADMIN",
+      "THERAPIST",
+      "STAFF",
+      "USER"
+    ]
+  },
+  "containsSecretPattern": false
+}

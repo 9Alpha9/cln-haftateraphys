@@ -1,0 +1,130 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>04 — Bug &amp; Regression Audit</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, Arial, sans-serif; color:#231c14; font-size:10.2pt; line-height:1.55; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing:-.02em; }
+h2 { font-size: 15pt; margin: 0 0 8px; color:#181700; border-left:4px solid #ff951c; padding-left:10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+p { margin: 7px 0; }
+.muted { color:#7f6f5e; }
+.small { font-size:8.6pt; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:8.4pt; background:#faf7f2; padding:1px 4px; border-radius:4px; }
+.cover { min-height: 240mm; display:flex; flex-direction:column; justify-content:space-between; border-top:10px solid #ff951c; padding:26mm 0 0; }
+.cover .eyebrow { font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#7f4100; font-weight:700; }
+.cover h1 { margin-top:10px; max-width: 150mm; }
+.cover .sub { font-size:13pt; color:#5e5044; max-width:150mm; margin-top:10px; }
+.cover .meta { margin-top: 22mm; }
+.cover .stamp { display:inline-block; margin-top:16mm; padding:8px 14px; border:1px solid #ffd093; border-radius:999px; color:#7f4100; font-weight:700; font-size:9pt; }
+.cover .foot { border-top:1px solid #e7e5e4; padding-top:8px; color:#8a8175; font-size:8.5pt; }
+.toc { margin: 8px 0 0; padding:0; list-style:none; columns:2; column-gap: 16mm; }
+.toc li { padding:4px 0; border-bottom:1px dotted #e7e5e4; break-inside:avoid; }
+.toc b { color:#7f4100; }
+.section { break-before: page; }
+.section:first-of-type { break-before: auto; }
+.badge { display:inline-block; color:#fff; font-weight:800; font-size:8pt; padding:2px 7px; border-radius:999px; letter-spacing:.03em; }
+.chip { display:inline-block; font-size:8pt; font-weight:600; border-radius:999px; padding:2px 7px; margin-left:4px; }
+.chip.ok { background:#e8f5e9; color:#1b5e20; }
+.chip.warn { background:#fff3e0; color:#8a4b00; }
+.tbl { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:8.8pt; }
+.tbl th { background:#faf5ed; color:#5e2f00; text-align:left; font-size:8.2pt; text-transform:uppercase; letter-spacing:.06em; }
+.tbl th,.tbl td { border:1px solid #ece4d9; padding:5px 6px; vertical-align:top; }
+.tbl tr { break-inside:avoid; }
+.tbl.findings td:nth-child(2) { white-space:nowrap; }
+.kv { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; }
+.kv th { width:32mm; text-align:left; vertical-align:top; padding:5px 8px 5px 0; color:#7f4100; font-size:8.4pt; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #f0e9df; }
+.kv td { padding:5px 0; border-bottom:1px solid #f0e9df; }
+.kv ul { margin:0; padding-left:16px; }
+.finding { break-inside:auto; border:1px solid #ece4d9; border-left:4px solid #ff951c; border-radius:8px; padding:10px 12px; margin:10px 0 14px; }
+.finding-head { display:flex; align-items:center; gap:6px; break-after:avoid; }
+.fid { font-family:monospace; font-weight:800; color:#7f4100; }
+.conf { margin-left:auto; font-size:8pt; color:#8a8175; }
+.fig { margin: 10px 0 14px; break-inside: avoid; text-align:center; }
+.fig img { max-width:100%; max-height: 165mm; object-fit: contain; border:1px solid #e7e5e4; border-radius:6px; }
+.fig figcaption { font-size:8.2pt; color:#7f6f5e; margin-top:4px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid .fig { margin:0; }
+.grid .fig img { width:100%; height:52mm; object-fit:contain; }
+.callout { background:#faf5ed; border:1px solid #ffd093; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.callout.danger { background:#fdf2f2; border-color:#f5b5b5; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 12px; }
+.kpi div { border:1px solid #ece4d9; border-radius:8px; padding:8px; }
+.kpi b { display:block; font-size:18pt; color:#181700; }
+.kpi span { font-size:8pt; color:#7f6f5e; text-transform:uppercase; letter-spacing:.08em; }
+.bar { height:9px; background:#f1e8dc; border-radius:99px; overflow:hidden; margin-top:3px; }
+.bar > i { display:block; height:100%; background:#ff951c; }
+ul,ol { margin:6px 0 8px; padding-left:18px; }
+li { margin:2px 0; }
+.pagebreak { break-before:page; }
+.avoid { break-inside:avoid; }
+.center { text-align:center; }
+.tiny { font-size:7.8pt; color:#8a8175; }
+.arch { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+.arch .row { display:flex; gap:5px; }
+.arch .node { flex:1; border:1px solid #e7e5e4; border-radius:6px; padding:6px; font-size:8pt; background:#fff; }
+.arch .node b { display:block; color:#7f4100; }
+</style></head><body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Hafta Fisioterapi · Audit Sistem Menyeluruh</div>
+      <h1>04 — Bug &amp; Regression Audit</h1>
+      <p class="sub">Bug register, error system regression, console/runtime, dan rekomendasi test.</p>
+      <div class="stamp">Audit-only · tidak ada perubahan source aplikasi</div>
+    </div>
+    <div class="meta small">
+      <table class="kv">
+        <tr><th>Tanggal audit</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+        <tr><th>Branch / commit</th><td><code>develop</code> / <code>2eaf40a8745d</code></td></tr>
+        <tr><th>Environment</th><td>Local production build (next start), Neon development database, dummy accounts only</td></tr>
+        <tr><th>Stack</th><td>Next.js 16.3.0 · React 19.2.8 · Node 24.20.0 · pnpm 10.28.0</td></tr>
+        <tr><th>Data</th><td>Hanya akun dummy <code>*.dummy.hafta.test</code>; tidak ada data pasien nyata di laporan ini</td></tr>
+      </table>
+    </div>
+    <div class="foot">Dokumen internal. Temuan dan bukti harus ditinjau sebelum remediasi. Laporan tidak menyatakan kepatuhan hukum.</div>
+  </section>
+  <section class="section">
+    <h2>Daftar isi</h2>
+    <ul class="toc"><li><b>1.</b> Bug register</li><li><b>2.</b> Error system</li><li><b>3.</b> Console/runtime</li><li><b>4.</b> Regression test</li></ul>
+    <div class="callout small" style="margin-top:14px">
+      <b>Cara membaca:</b> setiap temuan memiliki ID unik yang sama pada seluruh laporan, findings.json/csv, backlog, dan Visual Atlas.
+      Status <i>Confirmed</i> berarti bukti source/runtime tersedia; <i>Suspected / measured locally</i> berarti masih memerlukan verifikasi tambahan.
+    </div>
+    <h3 style="margin-top:18px">Ringkasan audit</h3>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Commit / branch</td><td>2eaf40a8745d / develop</td></tr><tr><td>Route terinventarisasi</td><td>65 (49 page, 10 API)</td></tr><tr><td>Screenshot</td><td>164 record / 152 unik</td></tr><tr><td>Role</td><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER</td></tr><tr><td>Responsive checks</td><td>360 · overflow 0</td></tr><tr><td>Status temuan</td><td>33 confirmed · 3 perlu verifikasi</td></tr></tbody></table>
+    <div class="callout small"><b>Environment:</b> Local production build (next start), Neon development database, dummy accounts only. <b>Metode:</b> static review, inventory, production build lokal, browser walkthrough, axe-core 4.13, API probes read-only, DB metadata read-only. Write flow tidak dijalankan.</div>
+  </section>
+  
+  <section class="section">
+    <h2>1. Bug register</h2>
+    <p>Fokus pada defect/regresi yang terverifikasi. Mutation flow tidak dijalankan; defect data ditemukan lewat source + skema + constraint DB.</p>
+    <table class="tbl findings"><thead><tr><th>ID</th><th>Prioritas</th><th>Temuan</th><th>Status</th><th>Confidence</th><th>Bukti</th></tr></thead><tbody><tr><td>DATA-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Cek konflik jadwal dan insert appointment tidak atomik</td><td>Confirmed (source + schema)</td><td>High</td><td>server/actions/appointments.ts:89-113 — select existing lalu insert</td></tr><tr><td>DATA-002</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Amandemen rekam dapat dibuat ganda karena check-then-insert tanpa constraint</td><td>Confirmed (source + schema)</td><td>High</td><td>server/actions/therapy-progress.ts:258-275</td></tr><tr><td>DATA-003</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Perubahan consent dan flag intake tidak atomik</td><td>Suspected</td><td>Medium</td><td>server/actions/consents.ts:52-70 (update intake)</td></tr><tr><td>DATA-004</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Penghapusan akun memakai banyak raw SQL non-transaksional dan membocorkan pesan error internal</td><td>Confirmed</td><td>High</td><td>server/actions/delete-user.ts:103-150</td></tr><tr><td>UX-004</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Rate limit login ditampilkan sebagai &quot;email atau kata sandi tidak sesuai&quot;</td><td>Confirmed</td><td>High</td><td>tests/e2e/form-control-states.log — 4 passed, 1 failed pada login ke-4; snapshot menampilkan pesan kredensial</td></tr><tr><td>PERF-003</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Konten landing di bawah fold dirender opacity:0 sampai JS/scroll</td><td>Confirmed</td><td>High</td><td>curl / → 6 opacity:0</td></tr><tr><td>GAP-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Halaman /therapy-analysis menampilkan data klinis dummy dan klaim AI kepada pengguna</td><td>Confirmed</td><td>High</td><td>components/therapy-analysis/data.ts:1-5 — &quot;Semua nilai adalah dummy&quot;</td></tr><tr><td>A11Y-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Komponen Label merender &lt;span&gt;, seluruh label form tidak terasosiasi</td><td>Confirmed</td><td>High</td><td>components/ui/label.tsx:7-15 — komponen menerima htmlFor tetapi merender &lt;span&gt; dan tidak memakainya</td></tr></tbody></table>
+    <h2>2. Error system regression</h2>
+    <p>Hafta Unified Error System pada commit ini tetap mempertahankan shell dashboard dan tidak mengarahkan ke landing page. Pengujian runtime saat ini: 404/403/status dashboard (200 + UI/noindex karena streaming), 401/404 public, 403 public, 503, status. Error 500 public/auth/dashboard/global memakai bukti QA sebelumnya (source tidak berubah).</p>
+    <table class="tbl "><thead><tr><th>Skenario</th><th>Status HTTP</th><th>Hasil UI</th><th>Bukti</th></tr></thead><tbody><tr><td>404 public</td><td>404</td><td>Public 404 + navbar/footer</td><td>Screenshot public_halaman-tidak-ada</td></tr><tr><td>404 dashboard</td><td>200 + noindex</td><td>Dashboard 404 dalam shell</td><td>err-dashboard-404</td></tr><tr><td>403 dashboard</td><td>200</td><td>403 dalam shell</td><td>err-dashboard-403</td></tr><tr><td>500 public/auth</td><td>500</td><td>Error boundary + ref</td><td>QA error-review sebelumnya</td></tr><tr><td>500 dashboard</td><td>200 (streaming)</td><td>Error di main content</td><td>QA error-review sebelumnya</td></tr><tr><td>Global error</td><td>500</td><td>Standalone fatal</td><td>QA error-review sebelumnya</td></tr><tr><td>503 maintenance</td><td>200</td><td>Standalone 503</td><td>public_maintenance_1440</td></tr></tbody></table>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/original/err-dashboard-404-1440.png" alt="404 dashboard — shell dipertahankan"><figcaption>404 dashboard — shell dipertahankan</figcaption></figure>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/original/err-dashboard-403-1440.png" alt="403 dashboard — shell dipertahankan"><figcaption>403 dashboard — shell dipertahankan</figcaption></figure>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/original/error-500-public-1440.png" alt="500 public — error boundary + referensi (QA sebelumnya)"><figcaption>500 public — error boundary + referensi (QA sebelumnya)</figcaption></figure>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/original/error-500-dashboard-1440.png" alt="500 dashboard — shell + main content error"><figcaption>500 dashboard — shell + main content error</figcaption></figure>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/original/error-500-global-1440.png" alt="Global 500 — fallback mandiri"><figcaption>Global 500 — fallback mandiri</figcaption></figure>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/original/error-503-maintenance-1440.png" alt="503 maintenance"><figcaption>503 maintenance</figcaption></figure>
+    <h2>3. Console/runtime</h2>
+    <p>Pada audit visual, 1 event React hydration #418 sempat tercatat pada /dashboard/appointments; tidak tereproduksi pada 20 fresh load berikutnya. Artefak awal juga mengandung listener leak yang menduplikasi error ke banyak record. Status: <b>suspected intermittent</b>, perlu monitoring (INFRA-002).</p>
+    <p>Console error lain yang teramati adalah 404 resource yang disengaja (halaman not-found) dan 429 rate limit saat pengujian login berulang (UX-004).</p>
+    <h2>4. Regression test recommendation</h2>
+    <ul>
+      <li>Booking concurrency (dua request paralel) → satu appointment.</li>
+      <li>Amandemen ganda → satu amandemen aktif.</li>
+      <li>Label/axe untuk login + settings.</li>
+      <li>E2E auth memakai storageState, bukan login berulang.</li>
+      <li>Error boundary 500 di-inject hanya di dev/staging dengan feature flag, bukan route produksi.</li>
+    </ul>
+  </section>
+  </body></html>

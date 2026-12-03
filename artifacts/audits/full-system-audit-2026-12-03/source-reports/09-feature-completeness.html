@@ -1,0 +1,232 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>09 — Feature Completeness &amp; Product Gap Analysis</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, Arial, sans-serif; color:#231c14; font-size:10.2pt; line-height:1.55; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing:-.02em; }
+h2 { font-size: 15pt; margin: 0 0 8px; color:#181700; border-left:4px solid #ff951c; padding-left:10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+p { margin: 7px 0; }
+.muted { color:#7f6f5e; }
+.small { font-size:8.6pt; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:8.4pt; background:#faf7f2; padding:1px 4px; border-radius:4px; }
+.cover { min-height: 240mm; display:flex; flex-direction:column; justify-content:space-between; border-top:10px solid #ff951c; padding:26mm 0 0; }
+.cover .eyebrow { font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#7f4100; font-weight:700; }
+.cover h1 { margin-top:10px; max-width: 150mm; }
+.cover .sub { font-size:13pt; color:#5e5044; max-width:150mm; margin-top:10px; }
+.cover .meta { margin-top: 22mm; }
+.cover .stamp { display:inline-block; margin-top:16mm; padding:8px 14px; border:1px solid #ffd093; border-radius:999px; color:#7f4100; font-weight:700; font-size:9pt; }
+.cover .foot { border-top:1px solid #e7e5e4; padding-top:8px; color:#8a8175; font-size:8.5pt; }
+.toc { margin: 8px 0 0; padding:0; list-style:none; columns:2; column-gap: 16mm; }
+.toc li { padding:4px 0; border-bottom:1px dotted #e7e5e4; break-inside:avoid; }
+.toc b { color:#7f4100; }
+.section { break-before: page; }
+.section:first-of-type { break-before: auto; }
+.badge { display:inline-block; color:#fff; font-weight:800; font-size:8pt; padding:2px 7px; border-radius:999px; letter-spacing:.03em; }
+.chip { display:inline-block; font-size:8pt; font-weight:600; border-radius:999px; padding:2px 7px; margin-left:4px; }
+.chip.ok { background:#e8f5e9; color:#1b5e20; }
+.chip.warn { background:#fff3e0; color:#8a4b00; }
+.tbl { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:8.8pt; }
+.tbl th { background:#faf5ed; color:#5e2f00; text-align:left; font-size:8.2pt; text-transform:uppercase; letter-spacing:.06em; }
+.tbl th,.tbl td { border:1px solid #ece4d9; padding:5px 6px; vertical-align:top; }
+.tbl tr { break-inside:avoid; }
+.tbl.findings td:nth-child(2) { white-space:nowrap; }
+.kv { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; }
+.kv th { width:32mm; text-align:left; vertical-align:top; padding:5px 8px 5px 0; color:#7f4100; font-size:8.4pt; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #f0e9df; }
+.kv td { padding:5px 0; border-bottom:1px solid #f0e9df; }
+.kv ul { margin:0; padding-left:16px; }
+.finding { break-inside:auto; border:1px solid #ece4d9; border-left:4px solid #ff951c; border-radius:8px; padding:10px 12px; margin:10px 0 14px; }
+.finding-head { display:flex; align-items:center; gap:6px; break-after:avoid; }
+.fid { font-family:monospace; font-weight:800; color:#7f4100; }
+.conf { margin-left:auto; font-size:8pt; color:#8a8175; }
+.fig { margin: 10px 0 14px; break-inside: avoid; text-align:center; }
+.fig img { max-width:100%; max-height: 165mm; object-fit: contain; border:1px solid #e7e5e4; border-radius:6px; }
+.fig figcaption { font-size:8.2pt; color:#7f6f5e; margin-top:4px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid .fig { margin:0; }
+.grid .fig img { width:100%; height:52mm; object-fit:contain; }
+.callout { background:#faf5ed; border:1px solid #ffd093; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.callout.danger { background:#fdf2f2; border-color:#f5b5b5; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 12px; }
+.kpi div { border:1px solid #ece4d9; border-radius:8px; padding:8px; }
+.kpi b { display:block; font-size:18pt; color:#181700; }
+.kpi span { font-size:8pt; color:#7f6f5e; text-transform:uppercase; letter-spacing:.08em; }
+.bar { height:9px; background:#f1e8dc; border-radius:99px; overflow:hidden; margin-top:3px; }
+.bar > i { display:block; height:100%; background:#ff951c; }
+ul,ol { margin:6px 0 8px; padding-left:18px; }
+li { margin:2px 0; }
+.pagebreak { break-before:page; }
+.avoid { break-inside:avoid; }
+.center { text-align:center; }
+.tiny { font-size:7.8pt; color:#8a8175; }
+.arch { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+.arch .row { display:flex; gap:5px; }
+.arch .node { flex:1; border:1px solid #e7e5e4; border-radius:6px; padding:6px; font-size:8pt; background:#fff; }
+.arch .node b { display:block; color:#7f4100; }
+</style></head><body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Hafta Fisioterapi · Audit Sistem Menyeluruh</div>
+      <h1>09 — Feature Completeness &amp; Product Gap Analysis</h1>
+      <p class="sub">Klasifikasi fitur, gap requirement, dan pertanyaan validasi produk.</p>
+      <div class="stamp">Audit-only · tidak ada perubahan source aplikasi</div>
+    </div>
+    <div class="meta small">
+      <table class="kv">
+        <tr><th>Tanggal audit</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+        <tr><th>Branch / commit</th><td><code>develop</code> / <code>2eaf40a8745d</code></td></tr>
+        <tr><th>Environment</th><td>Local production build (next start), Neon development database, dummy accounts only</td></tr>
+        <tr><th>Stack</th><td>Next.js 16.3.0 · React 19.2.8 · Node 24.20.0 · pnpm 10.28.0</td></tr>
+        <tr><th>Data</th><td>Hanya akun dummy <code>*.dummy.hafta.test</code>; tidak ada data pasien nyata di laporan ini</td></tr>
+      </table>
+    </div>
+    <div class="foot">Dokumen internal. Temuan dan bukti harus ditinjau sebelum remediasi. Laporan tidak menyatakan kepatuhan hukum.</div>
+  </section>
+  <section class="section">
+    <h2>Daftar isi</h2>
+    <ul class="toc"><li><b>1.</b> Ringkasan</li><li><b>2.</b> Inventory</li><li><b>3.</b> Gap categories</li><li><b>4.</b> Temuan</li><li><b>5.</b> Product questions</li></ul>
+    <div class="callout small" style="margin-top:14px">
+      <b>Cara membaca:</b> setiap temuan memiliki ID unik yang sama pada seluruh laporan, findings.json/csv, backlog, dan Visual Atlas.
+      Status <i>Confirmed</i> berarti bukti source/runtime tersedia; <i>Suspected / measured locally</i> berarti masih memerlukan verifikasi tambahan.
+    </div>
+    <h3 style="margin-top:18px">Ringkasan audit</h3>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Commit / branch</td><td>2eaf40a8745d / develop</td></tr><tr><td>Route terinventarisasi</td><td>65 (49 page, 10 API)</td></tr><tr><td>Screenshot</td><td>164 record / 152 unik</td></tr><tr><td>Role</td><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER</td></tr><tr><td>Responsive checks</td><td>360 · overflow 0</td></tr><tr><td>Status temuan</td><td>33 confirmed · 3 perlu verifikasi</td></tr></tbody></table>
+    <div class="callout small"><b>Environment:</b> Local production build (next start), Neon development database, dummy accounts only. <b>Metode:</b> static review, inventory, production build lokal, browser walkthrough, axe-core 4.13, API probes read-only, DB metadata read-only. Write flow tidak dijalankan.</div>
+  </section>
+  
+  <section class="section">
+    <h2>1. Ringkasan completeness</h2>
+    <table class="tbl "><thead><tr><th>Status</th><th>Jumlah</th><th>Contoh</th></tr></thead><tbody><tr><td>COMPLETE</td><td>22</td><td>Landing, auth dasar, patient read, PDF, error system, audit viewer</td></tr><tr><td>PARTIAL</td><td>7</td><td>Email verification, MFA, booking submit, metadata, SA detail</td></tr><tr><td>PARTIAL / NOT IMPLEMENTED</td><td>1</td><td>SA roles/staff pages</td></tr><tr><td>MOCK/PLACEHOLDER</td><td>1</td><td>/therapy-analysis</td></tr><tr><td>NOT IMPLEMENTED</td><td>1</td><td>Backup/monitoring/health</td></tr><tr><td>NOT APPLICABLE</td><td>1</td><td>Finance</td></tr></tbody></table>
+    <h2>2. Inventory</h2>
+    <table class="tbl "><thead><tr><th>ID</th><th>Fitur</th><th>Status</th><th>Requirement</th><th>Catatan</th></tr></thead><tbody><tr><td>PUB-01</td><td>Landing page</td><td>COMPLETE</td><td>LP-001–LP-012</td><td>Visual &amp; links lulus; scroll-reveal bergantung JS (PERF-003).</td></tr><tr><td>PUB-02</td><td>Layanan &amp; detail layanan</td><td>COMPLETE</td><td>Route /layanan, /layanan/[slug]</td><td>Copy dan alur konsultasi tersedia.</td></tr><tr><td>PUB-03</td><td>Tentang, FAQ, Kontak &amp; peta</td><td>COMPLETE</td><td>LP-005, LP-010, LP-011</td><td>Map tiles perlu waktu render pada screenshot.</td></tr><tr><td>PUB-04</td><td>Privacy &amp; Terms</td><td>COMPLETE</td><td>LP-012</td><td>Perlu review legal owner.</td></tr><tr><td>AUTH-01</td><td>Login &amp; session cookie</td><td>COMPLETE</td><td>AUTH-003, AUTH-006</td><td>Secure flag tidak dapat diverifikasi pada http lokal.</td></tr><tr><td>AUTH-02</td><td>Registrasi akun</td><td>COMPLETE (not submitted)</td><td>AUTH-001</td><td>Write flow NOT TESTED (audit-only).</td></tr><tr><td>AUTH-03</td><td>Lupa/reset password</td><td>PARTIAL</td><td>AUTH-004</td><td>Reset end-to-end tidak dijalankan (mengirim email).</td></tr><tr><td>AUTH-04</td><td>Verifikasi email</td><td>PARTIAL</td><td>AUTH-002</td><td>SEC-002.</td></tr><tr><td>AUTH-05</td><td>MFA staf</td><td>PARTIAL</td><td>AUTH-005</td><td>SEC-001.</td></tr><tr><td>AUTH-06</td><td>Suspend/revoke session</td><td>COMPLETE (read/code)</td><td>AUTH-006, SA-001</td><td>Mutasi tidak dijalankan pada audit ini.</td></tr><tr><td>USER-01</td><td>Profil pasien</td><td>COMPLETE (read)</td><td>PT-001</td><td>Update write NOT TESTED.</td></tr><tr><td>USER-02</td><td>Patient intake</td><td>COMPLETE (read)</td><td>PT-002/PT-003</td><td>Submit/review write NOT TESTED.</td></tr><tr><td>USER-03</td><td>Jadwal &amp; pengajuan appointment</td><td>PARTIAL</td><td>PT-004, ADM-001</td><td>Race DATA-001; write NOT TESTED.</td></tr><tr><td>USER-04</td><td>Riwayat &amp; progres terapi</td><td>COMPLETE (read)</td><td>PT-004, ADM-005</td><td>Charts a11y A11Y-003.</td></tr><tr><td>USER-05</td><td>Dokumen pasien</td><td>COMPLETE</td><td>PT-004 + REMAINING-WORK §6</td><td>R2 configured; upload write NOT TESTED.</td></tr><tr><td>USER-06</td><td>Consent &amp; privasi</td><td>COMPLETE (read)</td><td>PT-002</td><td>Atomicity DATA-003; write NOT TESTED.</td></tr><tr><td>USER-07</td><td>Latihan mandiri (home program)</td><td>COMPLETE (read)</td><td>PT-004</td><td>Save program write NOT TESTED.</td></tr><tr><td>CLIN-01</td><td>Assessment, rencana terapi, sesi, SOAP</td><td>COMPLETE (code/read)</td><td>ADM-003/ADM-004/ADM-005</td><td>Write workflow NOT TESTED.</td></tr><tr><td>CLIN-02</td><td>Finalisasi, amandemen, versioning</td><td>COMPLETE (code/tests)</td><td>ADM-006</td><td>Race DATA-002.</td></tr><tr><td>CLIN-03</td><td>Cetak/PDF/export rekam medis</td><td>COMPLETE</td><td>ADM-008</td><td>PDF render local; cache 60s.</td></tr><tr><td>ADMIN-01</td><td>Manajemen pasien</td><td>COMPLETE (read)</td><td>ADM-001/ADM-002</td><td>Create/archive write NOT TESTED.</td></tr><tr><td>ADMIN-02</td><td>Manajemen pengguna &amp; role</td><td>PARTIAL</td><td>SA-001/SA-002</td><td>GAP: halaman detail/roles/staff belum ada.</td></tr><tr><td>ADMIN-03</td><td>Audit viewer</td><td>COMPLETE (read)</td><td>SA-004</td><td>Mobile table RESP-001; meta PII PRIV-001.</td></tr><tr><td>ADMIN-04</td><td>Kalender &amp; jadwal terapis</td><td>COMPLETE (read)</td><td>ADM-001/ADM-007</td><td>Write schedule NOT TESTED.</td></tr><tr><td>ADMIN-05</td><td>Pengaturan &amp; maintenance</td><td>COMPLETE (read)</td><td>SA-005, maintenance</td><td>Save settings/maintenance NOT TESTED.</td></tr><tr><td>SA-01</td><td>Detail pengguna, matrix role, staff page</td><td>PARTIAL / NOT IMPLEMENTED</td><td>SA-001/SA-002/SA-003</td><td>Perlu keputusan produk v1.</td></tr><tr><td>NOTIF-01</td><td>Notifikasi in-app &amp; cron reminder</td><td>COMPLETE</td><td>§14</td><td>Cron tidak dijalankan (menulis notifikasi).</td></tr><tr><td>ERR-01</td><td>Hafta Unified Error System</td><td>COMPLETE (public/dashboard)</td><td>Concept 01</td><td>500 boundary tidak diinjeksi ulang pada audit ini (audit-only).</td></tr><tr><td>ANA-01</td><td>Therapy analysis (AI analytics)</td><td>MOCK/PLACEHOLDER</td><td>Tidak ada requirement</td><td>GAP-001 — jangan ship.</td></tr><tr><td>FIN-01</td><td>Billing/payment/invoice</td><td>NOT APPLICABLE</td><td>Tidak ditemukan requirement</td><td>Tidak termasuk scope v1.</td></tr><tr><td>OPS-01</td><td>Backup, restore, monitoring, health</td><td>NOT IMPLEMENTED</td><td>SECURITY §20, REMAINING-WORK P0/P1</td><td>INFRA-001/INFRA-002.</td></tr><tr><td>TEST-01</td><td>Automated tests &amp; CI gates</td><td>PARTIAL</td><td>AGENTS §9</td><td>TEST-001.</td></tr><tr><td>SEO-01</td><td>Title/metadata per halaman</td><td>PARTIAL</td><td>SEO baseline</td><td>SEO-001.</td></tr></tbody></table>
+    <h2>3. Gap categories</h2>
+    <h3>A. Confirmed missing requirement</h3>
+    <ul><li>MFA wajib ADMIN/SA (AUTH-005) — SEC-001.</li><li>Verifikasi email sebelum operasi sensitif (AUTH-002) — SEC-002.</li><li>Backup/restore/retensi (SECURITY §20) — INFRA-001.</li><li>Monitoring error produksi (REMAINING-WORK §8) — INFRA-002.</li><li>Halaman SA detail/roles/staff (SA-001/002/003) — belum ada; detail drawer parsial.</li></ul>
+    <h3>B. Incomplete existing feature</h3>
+    <ul><li>Booking/approval: UI lengkap, race invariant belum DB-level.</li><li>Amandemen: workflow ada, uniqueness belum DB-level.</li><li>Consent: UI/read ada, transaksi dua tabel belum atomik.</li><li>Metadata dashboard: title generik.</li></ul>
+    <h3>C. Operational/reliability gap</h3>
+    <ul><li>Rate limit per akun/export/public endpoint.</li><li>Health check/alert.</li><li>CI lint/E2E.</li><li>Stale lockfile/dependency mati.</li></ul>
+    <h3>D. Proposed enhancement (bukan mandatory)</h3>
+    <ul><li>Onboarding terpadu menggantikan tour per halaman.</li><li>Card view audit log mobile.</li><li>Token/typography pass.</li><li>Kompresi aset dan RUM.</li></ul>
+    <h2>4. Temuan gap utama</h2>
+    <section class="finding">
+  <div class="finding-head"><span class="fid">GAP-001</span><span class="badge" style="background:#ea580c">P1</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Halaman /therapy-analysis menampilkan data klinis dummy dan klaim AI kepada pengguna</h3>
+  <p class="muted">Product / Clinical safety · Unreleased prototype</p>
+  <p>Route terproteksi tetapi tidak terhubung ke navigasi ini menampilkan vital signs, lab, resep, jadwal, dan &quot;AI Analytics — Fraktur Vertebral&quot; dari mock data. Tidak ada h1/main landmark dan desainnya berbeda dari Hafta.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Pasien dapat mengira data dummy sebagai kondisi medis nyata dan mengambil keputusan berdasarkan klaim AI palsu. Ini risiko kepercayaan dan keselamatan klinis, bukan sekadar UI prototype.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Prototype di-commit sebagai route produksi tanpa feature flag, label demo, atau integrasi data nyata.</td></tr>
+    <tr><th>Peran / route</th><td>USER, THERAPIST / /therapy-analysis</td></tr>
+    <tr><th>Komponen</th><td>app/therapy-analysis/page.tsx, components/therapy-analysis/data.ts, components/therapy-analysis/therapy-analysis-view.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>components/therapy-analysis/data.ts:1-5 — &quot;Semua nilai adalah dummy&quot;</li><li>app/therapy-analysis/page.tsx — requireSession + PROGRESS_READ, tanpa feature flag</li><li>Screenshot user_therapy-analysis_1440/390; axe: 0 h1, 0 main, 5 contrast violations, scrollable-region-focusable</li><li>GAP-001_therapy_mock annotated screenshot</li></ul></td></tr>
+    <tr><th>Source</th><td><code>app/therapy-analysis/page.tsx:14</code> <code>components/therapy-analysis/data.ts:2</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Nonaktifkan/remove route dari production sampai terhubung ke data nyata, atau beri label &quot;Demo&quot; yang jelas dan batasi ke development. Jika akan dijadikan fitur, definisikan requirement, data source, disclaimer AI, dan review klinis.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Production tidak menyajikan data klinis dummy sebagai data pengguna.</li><li>Jika fitur dilanjutkan: ada requirement, data nyata, disclaimer, dan h1/main/a11y.</li><li>Route tidak dapat diakses publik tanpa keputusan produk.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Route inventory + akses role + screenshot; product sign-off.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Product decision</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">SEC-001</span><span class="badge" style="background:#ea580c">P1</span><span class="conf">High</span><span class="chip ok">Confirmed requirement gap</span></div>
+  <h3>MFA belum diwajibkan untuk ADMIN dan SUPER_ADMIN</h3>
+  <p class="muted">Security / Authentication · Authentication</p>
+  <p>MFA TOTP tersedia sebagai opt-in, tetapi tidak ada enforcement untuk ADMIN/SUPER_ADMIN. Dokumen AUTH-005 menyebut MFA sebagai target wajib sebelum production.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Akun administratif dengan akses ke data pasien hanya dilindungi password; risiko account takeover lebih tinggi.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Plugin twoFactor aktif, tetapi tidak ada gate enrolment/verification pada login atau requireSession untuk role staf.</td></tr>
+    <tr><th>Peran / route</th><td>ADMIN, SUPER_ADMIN / /login, /dashboard/profile</td></tr>
+    <tr><th>Komponen</th><td>lib/auth/index.ts, components/dashboard/settings-form.tsx, components/auth/two-factor-card.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>lib/auth/index.ts:91 — plugin twoFactor</li><li>components/dashboard/settings-form.tsx:136 — teks &quot;MFA staf tersedia (opt-in ...)&quot;</li><li>docs/MASTER-PRD.md AUTH-005 — wajib sebelum production untuk ADMIN/SUPER_ADMIN</li></ul></td></tr>
+    <tr><th>Source</th><td><code>lib/auth/index.ts:91</code> <code>components/dashboard/settings-form.tsx:136</code> <code>docs/MASTER-PRD.md:214</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Wajibkan enrolment MFA bagi ADMIN/SUPER_ADMIN sebelum mengakses dashboard, dengan alur setup yang aman dan recovery code; dokumentasikan kebijakan.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>ADMIN/SUPER_ADMIN tanpa MFA tidak dapat menyelesaikan login ke dashboard.</li><li>Enrolment, verifikasi, dan recovery diuji.</li><li>Audit event enrolment/login MFA tersedia.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>E2E login per role + negative test tanpa MFA.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Auth policy approval</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">SEC-002</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed requirement gap</span></div>
+  <h3>Verifikasi email tidak diwajibkan sebelum operasi sensitif</h3>
+  <p class="muted">Security / Authentication · Authentication</p>
+  <p>requireEmailVerification=false dan tidak ada gate emailVerified pada requireSession/operasi sensitif; UI hanya menampilkan kartu verifikasi opsional.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Email salah/typo atau impersonasi tidak terhalang; reset password dan notifikasi dapat salah sasaran. Bertentangan dengan AUTH-002.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Email verification disediakan sebagai fitur opsional, bukan enforcement.</td></tr>
+    <tr><th>Peran / route</th><td>USER, STAFF, THERAPIST, ADMIN / /login, /register, /dashboard/profile</td></tr>
+    <tr><th>Komponen</th><td>lib/auth/index.ts, lib/auth/require-session.ts</td></tr>
+    <tr><th>Bukti</th><td><ul><li>lib/auth/index.ts:31</li><li>Tidak ada referensi emailVerified di requireSession/server actions</li></ul></td></tr>
+    <tr><th>Source</th><td><code>lib/auth/index.ts:31</code> <code>docs/MASTER-PRD.md:202</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Wajibkan verifikasi untuk operasi sensitif (booking, unggah dokumen, export, intake submit) atau sebelum akses portal; sediakan alur kirim ulang yang jelas.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Akun belum verifikasi tidak dapat melakukan operasi sensitif.</li><li>Alur verifikasi diuji end-to-end.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>E2E akun unverified + verified.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Email provider, Product policy</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">FUNC-001</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Route rule SUPER_ADMIN mengizinkan halaman yang justru menolak/redirect</h3>
+  <p class="muted">Functional / Authorization consistency · Route policy</p>
+  <p>SUPER_ADMIN lolos route allowlist untuk documents/progress, tetapi halaman menampilkan 404 (documents) atau redirect ke dashboard (progress) karena permission klinis tidak dimiliki (SA-005). Navigasi tidak menampilkan link, tetapi URL langsung menghasilkan state membingungkan.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Kontrak route tidak konsisten; 404/redirect yang tidak perlu dan potensi kebingungan saat audit akses.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Route rule dan page guard menggunakan matriks berbeda.</td></tr>
+    <tr><th>Peran / route</th><td>SUPER_ADMIN / /dashboard/documents, /dashboard/progress</td></tr>
+    <tr><th>Komponen</th><td>lib/permissions/dashboard-routes.ts, app/dashboard/documents/page.tsx, app/dashboard/progress/page.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>Akses SA /dashboard/documents → h1 &quot;Halaman tidak ditemukan&quot;</li><li>Akses SA /dashboard/progress → redirect /dashboard</li><li>route rules ALL_ROLES/CLINICAL_ROLES</li></ul></td></tr>
+    <tr><th>Source</th><td><code>lib/permissions/dashboard-routes.ts:15</code> <code>app/dashboard/documents/page.tsx:19</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Selaraskan route rules dengan permission klinis SA, atau tambahkan guard UI yang eksplisit.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Route rule dan page guard konsisten untuk semua role.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Matriks akses otomatis per role.</td></tr>
+    <tr><th>Effort / dependency</th><td>XS / SA-005 policy</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">DATA-003</span><span class="badge" style="background:#b45309">P2</span><span class="conf">Medium</span><span class="chip warn">Suspected</span></div>
+  <h3>Perubahan consent dan flag intake tidak atomik</h3>
+  <p class="muted">Data integrity · Consent</p>
+  <p>grantMyConsent/withdrawMyConsent menulis consents lalu syncIntakeConsentFlags pada statement terpisah tanpa transaksi; kegagalan di tengah dapat meninggalkan status consent dan form intake tidak sinkron.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Status persetujuan dapat berbeda antara halaman consent dan intake, memengaruhi bukti persetujuan.</td></tr>
+    <tr><th>Root cause</th><td><b>Suspected</b> — Tidak ada transaksi/batch untuk dua tabel terkait.</td></tr>
+    <tr><th>Peran / route</th><td>USER / /dashboard/consent, /dashboard/intake</td></tr>
+    <tr><th>Komponen</th><td>server/actions/consents.ts</td></tr>
+    <tr><th>Bukti</th><td><ul><li>server/actions/consents.ts:52-70 (update intake)</li><li>server/actions/consents.ts:71-120 (insert consent lalu sync)</li></ul></td></tr>
+    <tr><th>Source</th><td><code>server/actions/consents.ts:52</code> <code>server/actions/consents.ts:96</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Bungkus update consent + flag intake dalam db.batch/transaction; tambahkan rekonsiliasi.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Kedua tabel selalu konsisten setelah sukses/gagal.</li><li>Test kegagalan parsial.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Simulasi kegagalan update kedua.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / DB driver support</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">INFRA-001</span><span class="badge" style="background:#b91c1c">P0</span><span class="conf">High</span><span class="chip ok">Confirmed missing control</span></div>
+  <h3>Backup, restore, dan retensi rekam medis belum terbukti</h3>
+  <p class="muted">Infrastructure / Data lifecycle · Clinical records lifecycle</p>
+  <p>Belum ada prosedur backup/restore Neon + R2 yang terdokumentasi dan diuji, serta belum ada kebijakan retensi/arsip rekam medis. Ini adalah release blocker yang sudah tercatat di docs/REMAINING-WORK.md dan docs/SECURITY.md.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Kehilangan data klinis tidak dapat dipulihkan dengan prosedur yang terverifikasi; kesiapan operasional dan kepatuhan retensi tidak dapat dibuktikan.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed (documentation/process gap)</b> — Tidak ada runbook restore, bukti uji restore, atau kebijakan retensi. Audit tidak melakukan restore karena akan mengubah database.</td></tr>
+    <tr><th>Peran / route</th><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER / /dashboard, /dashboard/progress, /dashboard/documents</td></tr>
+    <tr><th>Komponen</th><td>Neon PostgreSQL, Cloudflare R2</td></tr>
+    <tr><th>Bukti</th><td><ul><li>docs/REMAINING-WORK.md §3 (P0) — backup/restore/retensi belum selesai</li><li>docs/SECURITY.md §20 — backup and recovery requirement</li><li>docs/DATABASE.md §10 — backup/recovery</li><li>Tidak ada health/backup runbook di repository</li></ul></td></tr>
+    <tr><th>Source</th><td><code>docs/REMAINING-WORK.md</code> <code>docs/SECURITY.md</code> <code>docs/DATABASE.md</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Tetapkan RPO/RTO, aktifkan backup terkelola Neon + versioning/lifecycle R2, tulis runbook restore, lakukan restore drill di environment terpisah, dan tetapkan retensi rekam medis bersama pemilik klinik.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Runbook backup/restore tersedia dan diuji dengan bukti tanggal, operator, dan hasil.</li><li>Kebijakan retensi/arsip disetujui pemilik klinik.</li><li>Restore drill menghasilkan data yang konsisten tanpa kehilangan rekam final.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Restore drill terjadwal + checklist rekonsiliasi jumlah rekam dan lampiran.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Infrastructure owner, Clinic owner (retention policy)</td></tr>
+  </table>
+</section>
+    <h2>5. Pertanyaan product validation</h2>
+    <ol>
+      <li>Apakah /therapy-analysis dilanjutkan sebagai fitur? Jika ya, siapa pemilik klinis dan data source-nya?</li>
+      <li>Apakah SA perlu halaman detail pengguna/roles/staff, atau drawer + matrix code-defined cukup untuk v1?</li>
+      <li>Apakah STAFF boleh mengunduh dokumen pasien? Saat ini 403 karena permission tidak diberikan.</li>
+      <li>Apakah semua pasien wajib verifikasi email, atau hanya sebelum booking/intake/export?</li>
+      <li>Apakah retensi rekam medis mengikuti kebijakan klinik tertentu? Belum ada requirement tertulis.</li>
+    </ol>
+  </section>
+  </body></html>
