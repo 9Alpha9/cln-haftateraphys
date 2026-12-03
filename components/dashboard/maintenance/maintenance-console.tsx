@@ -18,6 +18,8 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useToast } from '@/components/ui/toast';
 import { saveMaintenanceSettings } from '@/server/actions/maintenance';
 import type { MaintenanceFlags } from '@/lib/maintenance';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 
 function toLocalInput(value: string): string {
   if (!value) return '';
@@ -160,7 +162,7 @@ export function MaintenanceConsole({
             <label htmlFor="maintenance-title" className="text-xs font-semibold text-stone-700">
               Judul halaman
             </label>
-            <input
+            <Input
               id="maintenance-title"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
@@ -168,7 +170,7 @@ export function MaintenanceConsole({
               maxLength={120}
               required
               disabled={pending}
-              className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm text-[#181700] focus:border-[#181700] focus:outline-none focus:ring-4 focus:ring-[var(--hafta-300)]/35 disabled:opacity-60"
+              className="h-11 w-full rounded-xl border-stone-300 bg-white px-3 text-sm text-[#181700] focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-60"
             />
           </div>
 
@@ -176,7 +178,7 @@ export function MaintenanceConsole({
             <label htmlFor="maintenance-message" className="text-xs font-semibold text-stone-700">
               Pesan untuk pengguna
             </label>
-            <textarea
+            <Textarea
               id="maintenance-message"
               value={message}
               onChange={(event) => setMessage(event.target.value)}
@@ -185,7 +187,7 @@ export function MaintenanceConsole({
               rows={5}
               required
               disabled={pending}
-              className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm leading-relaxed text-[#181700] focus:border-[#181700] focus:outline-none focus:ring-4 focus:ring-[var(--hafta-300)]/35 disabled:opacity-60"
+              className="w-full rounded-xl border-stone-300 bg-white px-3 py-2.5 text-sm leading-relaxed text-[#181700] focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-60"
             />
             <p className="text-[11px] text-stone-500">{message.length}/600 karakter. Jangan memuat data pasien.</p>
           </div>
@@ -194,13 +196,13 @@ export function MaintenanceConsole({
             <label htmlFor="maintenance-until" className="text-xs font-semibold text-stone-700">
               Perkiraan selesai (opsional)
             </label>
-            <input
+            <Input
               id="maintenance-until"
               type="datetime-local"
               value={until}
               onChange={(event) => setUntil(event.target.value)}
               disabled={pending}
-              className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm text-[#181700] focus:border-[#181700] focus:outline-none focus:ring-4 focus:ring-[var(--hafta-300)]/35 disabled:opacity-60"
+              className="h-11 w-full rounded-xl border-stone-300 bg-white px-3 text-sm text-[#181700] focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-60"
             />
             <p className="text-[11px] text-stone-500">
               Setelah waktu ini, situs otomatis terbuka kembali tanpa perlu mematikan manual. Hitung

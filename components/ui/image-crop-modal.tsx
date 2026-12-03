@@ -398,7 +398,7 @@ export function ImageCropModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-stone-200/70 bg-white p-4 -[0_18px_50px_rgba(24,23,0,0.18)] outline-none sm:p-5"
+            className="hafta-scrollbar-inset relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-stone-200/70 bg-white p-4 -[0_18px_50px_rgba(24,23,0,0.18)] outline-none sm:p-5"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start gap-3">

@@ -6,7 +6,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select } from '@/components/ui/select';
+import { AppSelect } from '@/components/ui/app-select';
 import { useToast } from '@/components/ui/toast';
 import { createUser } from '@/server/actions/create-user';
 
@@ -79,7 +79,7 @@ export function CreateUserForm({ canCreateStaffAccounts }: { canCreateStaffAccou
         <div className="space-y-2">
           <Label htmlFor="password">Password</Label>
           <div className="relative">
-            <input
+            <Input
               id="password"
               name="password"
               type={showPassword ? 'text' : 'password'}
@@ -87,7 +87,7 @@ export function CreateUserForm({ canCreateStaffAccounts }: { canCreateStaffAccou
               minLength={12}
               placeholder="Minimal 12 karakter"
               disabled={pending}
-              className="flex h-10 w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-[var(--hafta-950)] focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 pr-10"
+              className="h-10 pr-10"
             />
             <button
               type="button"
@@ -136,13 +136,14 @@ export function CreateUserForm({ canCreateStaffAccounts }: { canCreateStaffAccou
         {canCreateStaffAccounts ? (
           <div className="space-y-2">
             <Label htmlFor="role">Role</Label>
-            <Select id="role" name="role" required defaultValue="USER" disabled={pending}>
-              {STAFF_ROLES.map((role) => (
-                <option key={role.value} value={role.value}>
-                  {role.label}
-                </option>
-              ))}
-            </Select>
+            <AppSelect
+              id="role"
+              name="role"
+              required
+              defaultValue="USER"
+              disabled={pending}
+              options={STAFF_ROLES}
+            />
           </div>
         ) : (
           <input type="hidden" name="role" value="USER" />

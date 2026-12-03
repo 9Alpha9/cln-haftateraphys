@@ -1,72 +1,127 @@
 'use client';
 
 import * as React from 'react';
-import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
+import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { Check, ChevronRight } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
-import { TOPBAR_SAFE_AREA_PX, useResponsiveCollisionPadding } from '@/components/ui/overlay-positioning';
+import {
+  OVERLAY_COLLISION_AVOIDANCE,
+  TOPBAR_SAFE_AREA_PX,
+  OverlayAnchorProvider,
+  useOverlayPositioning,
+  useOverlayTriggerRef,
+  type OverlaySide,
+} from '@/components/ui/overlay-positioning';
 
 export { TOPBAR_SAFE_AREA_PX };
 
-function DropdownMenu({ modal = false, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" modal={modal} {...props} />;
-}
+/**
+ * DropdownMenu global — shadcn/ui varian **Base UI** (`@base-ui/react/menu`).
+ *
+ * Positioning memakai API resmi Base UI (`Portal` → `Positioner` → `Popup`):
+ * - Sisi penempatan dipilih sekali dari geometri anchor (`resolvePreferredSide`)
+ *   lalu dikunci lewat `collisionAvoidance.side = 'none'` sehingga panel tidak
+ *   berpindah sisi saat halaman di-scroll.
+ * - `collisionAvoidance.align = 'shift'` hanya mengoreksi sumbu alignment dan
+ *   mengaktifkan `size()` Base UI, jadi `--available-height` bisa dipakai untuk
+ *   membatasi tinggi panel + internal scroll.
+ * - `data-anchor-hidden` dari Base UI menyembunyikan panel saat anchor tidak
+ *   lagi terlihat di area tampak.
+ */
 
-function DropdownMenuPortal({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
-  return <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />;
-}
-
-function DropdownMenuTrigger({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
-  return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />;
-}
-
-function DropdownMenuContent({
-  className,
-  sideOffset = 4,
-  collisionPadding,
-  container,
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & {
-  container?: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>['container'];
-}) {
-  const responsivePadding = useResponsiveCollisionPadding();
-
+function DropdownMenu({ modal = false, ...props }: MenuPrimitive.Root.Props) {
   return (
-    <DropdownMenuPrimitive.Portal container={container}>
-      <DropdownMenuPrimitive.Content
-        data-slot="dropdown-menu-content"
-        sideOffset={sideOffset}
-        updatePositionStrategy="always"
-        collisionPadding={collisionPadding ?? responsivePadding}
-        className={cn(
-          // z-[54]: di bawah topnav (z-[55]) dan sidebar (z-[58]) agar panel
-          // dropdown tidak pernah menembus chrome aplikasi, tetapi di atas
-          // konten halaman (bottom-nav z-40, tooltip z-50) dan di bawah
-          // dialog (z-[80]) serta drawer (z-60+).
-          // Opacity-only animation agar transform/scale/slide tidak bertabrakan dengan floating positioner.
-          'z-[54] max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-32 origin-[var(--radix-dropdown-menu-content-transform-origin)] overflow-x-hidden overflow-y-auto rounded-2xl bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:overflow-hidden',
-          className,
-        )}
-        {...props}
-      />
-    </DropdownMenuPrimitive.Portal>
+    <OverlayAnchorProvider>
+      <MenuPrimitive.Root data-slot="dropdown-menu" modal={modal} {...props} />
+    </OverlayAnchorProvider>
   );
 }
 
-function DropdownMenuGroup({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
-  return <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />;
+function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
+  return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />;
+}
+
+function DropdownMenuTrigger({ ref, ...props }: MenuPrimitive.Trigger.Props) {
+  const handleRef = useOverlayTriggerRef(ref);
+
+  return <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" ref={handleRef} {...props} />;
+}
+
+type DropdownMenuContentProps = MenuPrimitive.Popup.Props &
+  Pick<MenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
+    /** Padding collision viewport (default: token responsif HAFTA). */
+    collisionPadding?: number | Partial<Record<OverlaySide, number>>;
+    /** Elemen induk portal (mis. container fullscreen). */
+    container?: MenuPrimitive.Portal.Props['container'];
+    /** Override layer z-index untuk panel (mis. menu topbar di atas chrome). */
+    zIndex?: number;
+  };
+
+function DropdownMenuContent({
+  align = 'start',
+  alignOffset = 0,
+  side,
+  sideOffset = 4,
+  collisionPadding,
+  container,
+  zIndex,
+  className,
+  ...props
+}: DropdownMenuContentProps) {
+  const positioning = useOverlayPositioning({
+    layer: 'dropdown',
+    collisionPadding,
+    requestedSide: side ?? null,
+    sideOffset: typeof sideOffset === 'number' ? sideOffset : 0,
+    defaultTopPadding: TOPBAR_SAFE_AREA_PX,
+  });
+
+  return (
+    <MenuPrimitive.Portal container={container}>
+      <MenuPrimitive.Positioner
+        side={positioning.side}
+        align={align}
+        alignOffset={alignOffset}
+        sideOffset={sideOffset}
+        positionMethod={positioning.positionMethod}
+        collisionPadding={positioning.collisionPadding}
+        collisionAvoidance={OVERLAY_COLLISION_AVOIDANCE}
+        className={cn(
+          // z-[54]: di bawah topnav (z-[55]) dan sidebar (z-[58]), di atas
+          // konten halaman, di bawah dialog (z-[80]) dan drawer (z-60+).
+          // Trigger di dalam overlay dinaikkan ke z-[90] (lihat useOverlayPositioning).
+          'isolate z-[54] outline-none data-[anchor-hidden]:invisible',
+        )}
+        style={{ zIndex: zIndex ?? positioning.zIndex }}
+      >
+        <MenuPrimitive.Popup
+          data-slot="dropdown-menu-content"
+          className={cn(
+            // Animasi opacity-only: transform tetap milik Positioner engine.
+            'hafta-scrollbar-inset max-h-(--available-height) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-2xl bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:overflow-hidden',
+            className,
+          )}
+          {...props}
+        />
+      </MenuPrimitive.Positioner>
+    </MenuPrimitive.Portal>
+  );
+}
+
+function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
+  return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />;
 }
 
 function DropdownMenuLabel({
   className,
   inset,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Label> & {
+}: MenuPrimitive.GroupLabel.Props & {
   inset?: boolean;
 }) {
   return (
-    <DropdownMenuPrimitive.Label
+    <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn('px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7', className)}
@@ -79,30 +134,16 @@ function DropdownMenuItem({
   className,
   inset,
   variant = 'default',
-  disabled,
-  onClick,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {
+}: MenuPrimitive.Item.Props & {
   inset?: boolean;
   variant?: 'default' | 'destructive';
 }) {
   return (
-    <DropdownMenuPrimitive.Item
+    <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
       data-inset={inset}
       data-variant={variant}
-      disabled={disabled}
-      onClick={(event) => {
-        // Radix tidak memakai elemen <button> disabled secara native pada item,
-        // jadi blokir klik manual saat disabled agar pola consumer
-        // (`disabled` + `onClick`) tetap aman seperti pada implementasi lama.
-        if (disabled) {
-          event.preventDefault();
-          event.stopPropagation();
-          return;
-        }
-        onClick?.(event);
-      }}
       className={cn(
         "group/dropdown-menu-item relative flex cursor-default items-center gap-1.5 rounded-xl px-1.5 py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive",
         className,
@@ -112,8 +153,8 @@ function DropdownMenuItem({
   );
 }
 
-function DropdownMenuSub({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
-  return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />;
+function DropdownMenuSub({ ...props }: MenuPrimitive.SubmenuRoot.Props) {
+  return <MenuPrimitive.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />;
 }
 
 function DropdownMenuSubTrigger({
@@ -121,49 +162,46 @@ function DropdownMenuSubTrigger({
   inset,
   children,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger> & {
+}: MenuPrimitive.SubmenuTrigger.Props & {
   inset?: boolean;
 }) {
   return (
-    <DropdownMenuPrimitive.SubTrigger
+    <MenuPrimitive.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
       className={cn(
-        "flex cursor-default items-center gap-1.5 rounded-xl px-1.5 py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-7 data-[state=open]:bg-accent data-[state=open]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex cursor-default items-center gap-1.5 rounded-xl px-1.5 py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-7 data-popup-open:bg-accent data-popup-open:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
     >
       {children}
       <ChevronRight className="ml-auto" />
-    </DropdownMenuPrimitive.SubTrigger>
+    </MenuPrimitive.SubmenuTrigger>
   );
 }
 
 function DropdownMenuSubContent({
+  align = 'start',
   alignOffset = -3,
+  side = 'right',
   sideOffset = 2,
-  collisionPadding,
   className,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
-  const responsivePadding = useResponsiveCollisionPadding();
-
+}: React.ComponentProps<typeof DropdownMenuContent>) {
   return (
-    <DropdownMenuPrimitive.Portal>
-      <DropdownMenuPrimitive.SubContent
-        data-slot="dropdown-menu-sub-content"
-        alignOffset={alignOffset}
-        sideOffset={sideOffset}
-        updatePositionStrategy="always"
-        collisionPadding={collisionPadding ?? responsivePadding}
-        className={cn(
-          'z-[54] max-h-[var(--radix-dropdown-menu-content-available-height)] w-auto min-w-[96px] origin-[var(--radix-dropdown-menu-content-transform-origin)] overflow-x-hidden overflow-y-auto rounded-2xl bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100 outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=closed]:overflow-hidden',
-          className,
-        )}
-        {...props}
-      />
-    </DropdownMenuPrimitive.Portal>
+    <DropdownMenuContent
+      data-slot="dropdown-menu-sub-content"
+      className={cn(
+        'w-auto min-w-[96px] rounded-2xl bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100',
+        className,
+      )}
+      align={align}
+      alignOffset={alignOffset}
+      side={side}
+      sideOffset={sideOffset}
+      {...props}
+    />
   );
 }
 
@@ -173,11 +211,11 @@ function DropdownMenuCheckboxItem({
   checked,
   inset,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem> & {
+}: MenuPrimitive.CheckboxItem.Props & {
   inset?: boolean;
 }) {
   return (
-    <DropdownMenuPrimitive.CheckboxItem
+    <MenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       className={cn(
@@ -191,17 +229,17 @@ function DropdownMenuCheckboxItem({
         className="pointer-events-none absolute right-2 flex items-center justify-center"
         data-slot="dropdown-menu-checkbox-item-indicator"
       >
-        <DropdownMenuPrimitive.ItemIndicator>
+        <MenuPrimitive.CheckboxItemIndicator>
           <Check />
-        </DropdownMenuPrimitive.ItemIndicator>
+        </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
-    </DropdownMenuPrimitive.CheckboxItem>
+    </MenuPrimitive.CheckboxItem>
   );
 }
 
-function DropdownMenuRadioGroup({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>) {
-  return <DropdownMenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
+function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
+  return <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
 function DropdownMenuRadioItem({
@@ -209,11 +247,11 @@ function DropdownMenuRadioItem({
   children,
   inset,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem> & {
+}: MenuPrimitive.RadioItem.Props & {
   inset?: boolean;
 }) {
   return (
-    <DropdownMenuPrimitive.RadioItem
+    <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
       className={cn(
@@ -226,18 +264,18 @@ function DropdownMenuRadioItem({
         className="pointer-events-none absolute right-2 flex items-center justify-center"
         data-slot="dropdown-menu-radio-item-indicator"
       >
-        <DropdownMenuPrimitive.ItemIndicator>
+        <MenuPrimitive.RadioItemIndicator>
           <Check />
-        </DropdownMenuPrimitive.ItemIndicator>
+        </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}
-    </DropdownMenuPrimitive.RadioItem>
+    </MenuPrimitive.RadioItem>
   );
 }
 
-function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
+function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.Props) {
   return (
-    <DropdownMenuPrimitive.Separator
+    <MenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
       className={cn('-mx-1 my-1 h-px bg-border', className)}
       {...props}

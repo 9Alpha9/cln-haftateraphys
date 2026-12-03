@@ -215,68 +215,56 @@ Never include real patient data or secrets in prompts, fixtures, logs, or tests.
 
 ## 5. Git discipline
 
-### 5.1 Permanent branches
+### 5.1 Three-branch policy (hard constraint)
 
-| Branch       | Purpose                                                          |
-| ------------ | ---------------------------------------------------------------- |
-| `production` | Stable production releases.                                      |
-| `staging`    | Pre-production testing and quality assurance.                    |
-| `develop`    | Primary development integration branch.                          |
-| `master`     | Existing legacy/default branch until an explicit migration is approved. |
+Repository hanya boleh memiliki tiga branch, lokal maupun remote:
 
-### 5.2 Task branch naming
+| Branch       | Purpose                                                                 |
+| ------------ | ----------------------------------------------------------------------- |
+| `develop`    | Seluruh pekerjaan coding: feature, bug fix, refactor, testing, dokumentasi. |
+| `master`     | Integrasi kode stabil, final QA, dan pre-production.                     |
+| `production` | Versi stabil untuk live deployment.                                      |
 
-- `feature/<feature-name>`
-- `fix/<bug-name>`
-- `hotfix/<critical-production-bug>`
-- `refactor/<component-name>`
-- `ui/<page-or-component>`
-- `perf/<optimization-name>`
-- `security/<security-improvement>`
-- `docs/<documentation-name>`
-- `test/<test-name>`
-- `chore/<maintenance-task>`
-- `release/<version>`
+Branch tambahan — termasuk `staging`, `feature/*`, `fix/*`, `hotfix/*`, `docs/*`, `refactor/*`, `release/*`, `chore/*`, `ui/*`, `perf/*`, `security/*`, `test/*` — **dilarang** tanpa persetujuan eksplisit pemilik proyek.
 
-Use lowercase English kebab-case naming.
+### 5.2 Satu-satunya alur promosi
+
+```text
+develop -> master -> production
+```
+
+- Pekerjaan harian dilakukan pada `develop`.
+- Direct commit hanya diizinkan pada `develop`.
+- Dilarang direct commit ke `master` dan `production`.
+- Promosi `develop -> master` dan `master -> production` wajib melalui Pull Request dan melewati quality gates.
+- Hotfix produksi tetap dikerjakan di `develop`, lalu dipromosikan lewat `master` ke `production`.
 
 ### 5.3 Mandatory workflow
 
 Before implementing any task:
 
 1. Check git status.
-2. Identify the current branch.
+2. Pastikan berada di branch `develop` (atau branch yang disetujui pemilik proyek).
 3. Fetch the latest remote references.
-4. Inspect existing uncommitted changes.
-5. Use the appropriate task branch.
-6. Preserve existing user changes.
+4. Inspeksi perubahan yang belum di-commit dan pertahankan perubahan pengguna.
+5. Jalankan quality gates sebelum commit.
+6. Commit ke `develop` dan push.
 
-New feature and regular bug-fix branches should originate from `develop`.
+Jangan membuat branch baru tanpa persetujuan eksplisit. Jika pemilik proyek menyetujui branch sementara, branch tersebut wajib dihapus setelah di-merge.
 
-Critical production hotfix branches should originate from `production`.
+### 5.4 Restrictions
 
-Never discard uncommitted changes without explicit authorization.
-
-### 5.4 Merge flow
-
-```text
-task branch -> develop -> staging -> production
-```
-
-Use Pull Requests for integration and release promotion.
-
-### 5.5 Restrictions
-
-- Do not commit directly to `production`.
-- Do not force-push protected branches.
+- Do not commit directly to `master` or `production`.
+- Do not create extra branches without explicit approval.
+- Do not force-push any branch.
 - Do not use `git reset --hard` without explicit authorization.
-- Do not delete branches without explicit authorization.
-- Do not merge unrelated features into a task branch.
+- Do not delete branches without explicit authorization (kecuali branch sementara yang sudah disetujui untuk dihapus setelah merge).
+- Do not merge unrelated features into a promotion PR.
 - Do not commit credentials, environment secrets, tokens, or sensitive patient data.
 - Do not push or merge automatically unless authorized.
 - Do not report testing as successful unless tests were actually executed.
 
-### 5.6 Commit convention
+### 5.5 Commit convention
 
 Use Conventional Commits:
 

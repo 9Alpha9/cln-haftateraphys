@@ -92,7 +92,7 @@ export function ForgotPasswordForm() {
             autoComplete="email"
             disabled={pending}
             placeholder="nama@email.com"
-            className="h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-[#181700] transition-all duration-200 placeholder:text-stone-400 hover:border-stone-400 focus:border-[#181700] focus:outline-none focus:ring-4 focus:ring-[var(--hafta-org-200)]/30 disabled:opacity-50"
+            className="h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-[#181700] transition-all duration-200 placeholder:text-stone-400 hover:border-stone-400 focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-50"
           />
         </div>
 

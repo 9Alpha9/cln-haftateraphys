@@ -17,6 +17,7 @@ import {
 } from '@/server/actions/therapy-progress';
 import type { TherapyProgressView } from '@/server/queries/therapy-progress';
 import { uploadDocument, removeOwnDocument } from '@/server/actions/documents';
+import { Textarea } from '@/components/ui/textarea';
 import {
   attachDocumentToRecord,
   fetchRecordAttachmentMeta,
@@ -647,14 +648,14 @@ function MedicalRecordForm({
             <label htmlFor={field.name} className="text-xs font-semibold text-foreground">
               {field.label}
             </label>
-            <textarea
+            <Textarea
               id={field.name}
               name={field.name}
               rows={['anamnesis', 'physicalExamination', 'medicalHistory', 'summary'].includes(field.name) ? 4 : 3}
               defaultValue={record?.[field.name as keyof TherapyProgressView] as string | null | undefined ?? ''}
               placeholder={field.placeholder}
               disabled={fieldsDisabled}
-              className="w-full resize-y rounded-xl border border-border bg-[var(--hafta-50)]/40 px-3.5 py-3 text-sm leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:bg-card focus:ring-4 focus:ring-[var(--hafta-org-100)]"
+              className="w-full resize-y rounded-xl bg-[var(--hafta-50)]/40 px-3.5 py-3 leading-relaxed focus:bg-card"
             />
           </div>
         ))}

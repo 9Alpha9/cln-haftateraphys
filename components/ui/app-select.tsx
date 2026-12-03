@@ -1,10 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { Select as SelectPrimitive } from '@base-ui/react/select';
-import { Check, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { TOPBAR_SAFE_AREA_PX, useResponsiveCollisionPadding } from '@/components/ui/overlay-positioning';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 export type AppSelectOption = {
   value: string;
@@ -14,7 +20,7 @@ export type AppSelectOption = {
 
 export type AppSelectGroup = {
   label: string;
-  options: AppSelectOption[];
+  options: readonly AppSelectOption[];
 };
 
 type AppSelectProps = {
@@ -23,12 +29,14 @@ type AppSelectProps = {
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
-  options?: AppSelectOption[];
-  groups?: AppSelectGroup[];
+  options?: readonly AppSelectOption[];
+  groups?: readonly AppSelectGroup[];
   placeholder?: string;
   disabled?: boolean;
   required?: boolean;
   className?: string;
+  /** Kelas tambahan untuk elemen trigger (mis. tinggi mengikuti input di form). */
+  triggerClassName?: string;
   menuClassName?: string;
   size?: 'default' | 'sm' | 'compact';
   align?: 'left' | 'right';
@@ -37,6 +45,19 @@ type AppSelectProps = {
   'aria-label'?: string;
 };
 
+const SIZE_CLASS: Record<NonNullable<AppSelectProps['size']>, string> = {
+  default: 'h-11 rounded-xl px-3 text-sm',
+  sm: 'h-8 rounded-full px-3 text-[11px] font-semibold',
+  compact: 'h-9 rounded-lg px-2.5 text-xs font-semibold',
+};
+
+/**
+ * Select aplikasi (form field).
+ *
+ * Implementasi memakai primitif `Select` global (shadcn/ui Base UI), bukan
+ * dropdown menu: kontrak form (`name`, `value`, `defaultValue`, `required`,
+ * `disabled`) dan submission tetap ditangani engine.
+ */
 export function AppSelect({
   id,
   name,
@@ -49,6 +70,7 @@ export function AppSelect({
   disabled = false,
   required = false,
   className,
+  triggerClassName,
   menuClassName,
   size = 'default',
   align = 'left',
@@ -60,104 +82,58 @@ export function AppSelect({
   const isControlled = value !== undefined;
   const currentValue = isControlled ? value : internalValue;
   const selected = allOptions.find((option) => option.value === currentValue);
-  const collisionPadding = useResponsiveCollisionPadding(TOPBAR_SAFE_AREA_PX);
+
+  function selectOption(nextValue: string) {
+    if (!isControlled) setInternalValue(nextValue);
+    onChange?.(nextValue);
+  }
 
   return (
     <div className={cn('relative w-full', className)}>
-      <SelectPrimitive.Root
-        value={currentValue || null}
-        onValueChange={(next) => {
-          const nextValue = next == null ? '' : String(next);
-          if (!isControlled) setInternalValue(nextValue);
-          onChange?.(nextValue);
-        }}
+      <Select
+        value={currentValue === '' ? null : currentValue}
+        onValueChange={(next) => selectOption(next == null ? '' : String(next))}
         name={name}
         required={required}
         disabled={disabled}
-        modal={false}
       >
-        <SelectPrimitive.Trigger
+        <SelectTrigger
           id={id}
           aria-label={ariaLabel}
-          className={cn(
-            'group flex w-full cursor-pointer items-center justify-between gap-2 border border-stone-200/90 bg-white text-left text-[#181700] transition-colors hover:border-stone-300 focus-visible:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 disabled:cursor-not-allowed disabled:opacity-60',
-            size === 'sm'
-              ? 'h-8 rounded-full px-3 text-[11px] font-semibold'
-              : size === 'compact'
-                ? 'h-9 rounded-lg px-2.5 text-xs font-semibold'
-                : 'h-11 rounded-xl px-3 text-sm',
-          )}
+          className={cn(SIZE_CLASS[size], triggerClassName)}
         >
-          <span className={cn('min-w-0 flex-1 truncate', !selected && 'text-stone-400')}>
-            {selected?.label ?? placeholder}
-          </span>
-          <SelectPrimitive.Icon>
-            <ChevronDown
-              aria-hidden="true"
-              className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-data-[popup-open]:rotate-180"
-            />
-          </SelectPrimitive.Icon>
-        </SelectPrimitive.Trigger>
+          <SelectValue placeholder={placeholder}>{selected?.label ?? placeholder}</SelectValue>
+        </SelectTrigger>
 
-        <SelectPrimitive.Portal>
-          <SelectPrimitive.Positioner
-            className="isolate z-[70] outline-none"
-            align={align === 'right' ? 'end' : 'start'}
-            side="bottom"
-            sideOffset={6}
-            collisionPadding={collisionPadding}
-          >
-            <SelectPrimitive.Popup
-              data-slot="app-select-content"
-              className={cn(
-                'z-[70] max-h-[min(280px,var(--available-height))] w-(--anchor-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-2xl border border-stone-200/90 bg-white p-1.5 text-[#181700] shadow-[0_12px_32px_rgba(24,23,0,0.14)] outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 duration-100',
-                menuClassName,
-              )}
-            >
-              <SelectPrimitive.List className="flex flex-col gap-1">
-                {allOptions.length === 0 ? (
-                  <p className="px-3 py-2.5 text-xs leading-relaxed text-stone-500">{emptyMessage}</p>
-                ) : null}
-                {groups
-                  ? groups.map((group) => (
-                      <SelectPrimitive.Group key={group.label} className="flex flex-col gap-1">
-                        <SelectPrimitive.GroupLabel className="px-2.5 pb-0.5 pt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-stone-400">
-                          {group.label}
-                        </SelectPrimitive.GroupLabel>
-                        {group.options.map((option) => (
-                          <OptionItem key={option.value} option={option} />
-                        ))}
-                      </SelectPrimitive.Group>
-                    ))
-                  : options.map((option) => <OptionItem key={option.value} option={option} />)}
-              </SelectPrimitive.List>
-            </SelectPrimitive.Popup>
-          </SelectPrimitive.Positioner>
-        </SelectPrimitive.Portal>
-      </SelectPrimitive.Root>
+        <SelectContent
+          align={align === 'right' ? 'end' : 'start'}
+          sideOffset={6}
+          className={cn('w-(--anchor-width) min-w-(--anchor-width)', menuClassName)}
+        >
+          {allOptions.length === 0 ? (
+            <p className="px-3 py-2.5 text-xs leading-relaxed text-stone-500">{emptyMessage}</p>
+          ) : groups ? (
+            groups.map((group) => (
+              <SelectGroup key={group.label}>
+                <SelectLabel>{group.label}</SelectLabel>
+                {group.options.map((option) => (
+                  <OptionItem key={option.value} option={option} />
+                ))}
+              </SelectGroup>
+            ))
+          ) : (
+            options.map((option) => <OptionItem key={option.value} option={option} />)
+          )}
+        </SelectContent>
+      </Select>
     </div>
   );
 }
 
 function OptionItem({ option }: { option: AppSelectOption }) {
   return (
-    <SelectPrimitive.Item
-      value={option.value}
-      disabled={option.disabled}
-      className={cn(
-        'flex w-full cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs transition-colors outline-none sm:text-[13px]',
-        'border-transparent font-medium text-stone-600',
-        'data-highlighted:bg-stone-100 data-highlighted:text-[#181700]',
-        'data-[selected]:border-stone-200 data-[selected]:bg-[#F4F4F1] data-[selected]:font-bold data-[selected]:text-[#181700]',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-40',
-      )}
-    >
-      <SelectPrimitive.ItemText className="min-w-0 flex-1 truncate">
-        {option.label}
-      </SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator>
-        <Check className="h-3.5 w-3.5 shrink-0" />
-      </SelectPrimitive.ItemIndicator>
-    </SelectPrimitive.Item>
+    <SelectItem value={option.value} disabled={option.disabled}>
+      {option.label}
+    </SelectItem>
   );
 }

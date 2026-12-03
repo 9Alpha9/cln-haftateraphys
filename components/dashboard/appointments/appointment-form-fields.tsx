@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Label } from '@/components/ui/label';
 import { AppSelect } from '@/components/ui/app-select';
 import { DatePicker } from '@/components/ui/date-picker';
+import { Textarea } from '@/components/ui/textarea';
 
 export type AppointmentSelectOption = { id: string; label: string };
 
@@ -137,7 +138,7 @@ export function AppointmentFormFields({
       </div>
       <div className="space-y-2">
         <Label htmlFor="administrativeNote">Catatan Administratif</Label>
-        <textarea
+        <Textarea
           id="administrativeNote"
           name="administrativeNote"
           disabled={pending}
@@ -145,7 +146,7 @@ export function AppointmentFormFields({
           placeholder="Contoh: permintaan jadwal khusus, koordinasi dengan pihak lain, atau catatan billing (opsional)"
           className={
             noteClassName ??
-            'flex min-h-28 w-full resize-none rounded-xl border border-border bg-card px-3 py-2 text-sm leading-relaxed text-foreground focus:outline-none focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35'
+            'min-h-28 w-full resize-none rounded-xl bg-card px-3 py-2 leading-relaxed'
           }
         />
       </div>

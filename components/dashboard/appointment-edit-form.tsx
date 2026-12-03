@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useToast } from '@/components/ui/toast';
 import { updateAppointment } from '@/server/actions/appointments';
 import type { AppointmentDetail } from '@/server/queries/appointments';
+import { Textarea } from '@/components/ui/textarea';
 import {
   AppointmentFormFields,
   type AppointmentSelectOption,
@@ -77,7 +78,7 @@ export function AppointmentEditForm({
         defaultDuration={String(appointment.durationMinutes)}
         defaultNote={appointment.administrativeNote ?? ''}
         durationRequired
-        noteClassName="flex min-h-28 w-full resize-none rounded-xl border border-border bg-card px-3 py-2 text-sm leading-relaxed text-foreground focus:outline-none focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/30"
+        noteClassName="min-h-28 w-full resize-none rounded-xl bg-card px-3 py-2 leading-relaxed"
         patientField={
           <>
             <input type="hidden" name="patientId" value={appointment.patientId} />

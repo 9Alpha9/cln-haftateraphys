@@ -343,7 +343,7 @@ export function DocumentsManager({
             }}
             placeholder="Cari nama file, pasien, atau No. RM"
             aria-label="Cari dokumen"
-            className="h-11 w-full rounded-full border border-border bg-card pl-10 pr-3 sm:h-10 text-xs text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[var(--hafta-950)] focus:ring-4 focus:ring-[var(--hafta-org-200)]/35 sm:text-[13px]"
+            className="h-11 w-full rounded-full border border-border bg-card pl-10 pr-3 sm:h-10 text-xs text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-input-focus focus:ring-4 focus:ring-input-ring sm:text-[13px]"
           />
         </div>
         <SmartFilterMenu

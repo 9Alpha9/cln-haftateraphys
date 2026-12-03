@@ -320,6 +320,39 @@ Error state must include:
 
 Healthcare/patient forms prioritize clarity over compactness.
 
+### 11.1 Kontrak state form control (WAJIB)
+
+Golden Reference: **Data Saya → Kontak Darurat → Hubungan** (disetujui pemilik proyek).
+Nilai di bawah diambil dari computed style implementasi yang berjalan.
+
+| State | Token | Nilai | Pemakaian |
+| --- | --- | --- | --- |
+| Border default | `--input` / HAFTA 200 | `#FFD093` | `border-input` |
+| Border hover | `--color-input-hover` / HAFTA 300 | `#FF951C` (opacity 50%) | `hover:border-input-hover/50` |
+| Border aktif (focus) | `--color-input-focus` / HAFTA 300 | `#FF951C` | `focus-visible:border-input-focus` |
+| Focus ring | `--color-input-ring` / HAFTA 100 | `#FFE8C7`, 4px | `focus-visible:ring-4 focus-visible:ring-input-ring` |
+| Error / invalid | `--destructive` | semantic existing | `aria-invalid:border-destructive` + ring destructive/20 |
+| Disabled | existing semantic | — | `disabled:` utilities global |
+
+Aturan:
+
+- State form control diwarisi dari komponen global
+  (`components/ui/input.tsx`, `textarea.tsx`, `select.tsx`, `date-picker.tsx`).
+  Consumer **tidak** menulis ulang `focus:border-*` / `focus-visible:ring-*` /
+  `focus:ring-*` untuk kontrol teks.
+- Border aktif **wajib oranye (HAFTA 300)**. Warna hitam
+  (`--hafta-950` / `#181700`) **dilarang** dipakai sebagai border aktif input.
+- Error state harus tetap berbeda dari state fokus (destructive), tidak boleh
+  menjadi oranye.
+- Disabled tidak boleh menampilkan border aktif.
+- Fokus keyboard (`:focus-visible`) tetap dijaga; indikator fokus tambahan hanya
+  lewat implementasi global.
+- Styling state untuk tombol/link/navigasi bukan bagian kontrak ini — focus ring
+  hitam pada elemen non-input tetap dipakai sebagai indikator aksesibilitas.
+
+Token tersedia di `app/globals.css` (`@theme inline`):
+`--color-input-focus`, `--color-input-ring`, `--color-input-hover`.
+
 ## 12. Cards
 
 Supported card families:
