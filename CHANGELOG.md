@@ -43,6 +43,17 @@
   conflict messages.
 - `/therapy-analysis` returns 404 in production (prototype with dummy data).
 
+### Batch 3 — security, health, dependency, docs
+
+- Production-only MFA gate for ADMIN/SUPER_ADMIN; profile remains available for
+  enrolment (`lib/auth/mfa.ts`, dashboard layout).
+- `GET /api/health` readiness probe (DB check, no user data).
+- `docs/OPERATIONS.md` backup/restore/retention/monitoring/incident runbook.
+- Removed unused `jspdf`, `html2canvas`, `@radix-ui/react-slot`; deleted stale
+  `package-lock.json`; pinned Next.js `16.3.0`.
+- Patient dashboard definition-list semantics fixed; H1 weight aligned.
+- Full lint now 0 problems; CI lint gate enabled.
+
 ### Not included
 
 - Database migrations (booking exclusion constraint, amendment unique index,

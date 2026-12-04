@@ -276,7 +276,7 @@ export function PatientDashboardOverview({
           <CalendarDays className="h-3 w-3" />
           {formatLongDate(today)}
         </p>
-        <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Halo, {userName?.split(' ')[0] || 'Pasien'}
         </h1>
         <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -561,7 +561,7 @@ export function PatientDashboardOverview({
                 Menunggu hasil evaluasi pertama.
               </p>
             ) : null}
-            <dl className="mt-3 space-y-2.5">
+            <div className="mt-3 space-y-2.5">
               {CONDITION_METRICS.map((metric) => {
                 const value = latestRecord ? Number(latestRecord[metric.field] ?? 0) : null;
                 const previous = previousRecord ? Number(previousRecord[metric.field] ?? 0) : null;
@@ -582,9 +582,9 @@ export function PatientDashboardOverview({
                           <Icon aria-hidden="true" className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
-                          <dt className="text-[11px] font-semibold leading-tight text-foreground">
+                          <span className="block text-[11px] font-semibold leading-tight text-foreground">
                             {metric.label}
-                          </dt>
+                          </span>
                           {tone ? (
                             <span className={cn('mt-1 inline-flex rounded-full px-1.5 py-0.5 text-[9px] font-semibold', TONE_PILL[tone.tone])}>
                               {tone.label}
@@ -592,7 +592,7 @@ export function PatientDashboardOverview({
                           ) : null}
                         </div>
                       </div>
-                      <dd
+                      <span
                         className={cn(
                           'shrink-0 text-lg font-extrabold tabular-nums',
                           value === null
@@ -612,7 +612,7 @@ export function PatientDashboardOverview({
                         ) : (
                           '—'
                         )}
-                      </dd>
+                      </span>
                     </div>
                     {change ? (
                       <p
@@ -648,7 +648,7 @@ export function PatientDashboardOverview({
                   </div>
                 );
               })}
-            </dl>
+            </div>
           </section>
         </aside>
 

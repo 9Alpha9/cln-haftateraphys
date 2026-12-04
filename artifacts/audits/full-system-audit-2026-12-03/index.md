@@ -41,6 +41,7 @@ Total 133 halaman PDF.
 
 - [Batch 1 (2026-12-04)](remediation/batch-1.md) — a11y form/tabs/tour, rate-limit UX, consent batch, mobile audit hint, lint gate.
 - [Batch 2 (2026-12-04)](remediation/batch-2.md) — booking exclusion constraint, amendment unique index, reschedule FK, prototype production gate.
+- [Batch 3 (2026-12-04)](remediation/batch-3.md) — MFA production gate, health endpoint, operations runbook, dependency cleanup, a11y/lint gate.
 
 ## Limitations
 

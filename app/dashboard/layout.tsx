@@ -10,6 +10,7 @@ import { headers } from "next/headers";
 import { canAccessDashboardPath, isKnownDashboardPath } from "@/lib/permissions/dashboard-routes";
 import DashboardNotFound from './not-found';
 import { getMaintenanceFlags, decideMaintenance } from "@/lib/maintenance";
+import { getTwoFactorEnabled, requiresMfaEnrollment } from "@/lib/auth/mfa";
 import { redirect } from "next/navigation";
 
 export const dynamic = 'force-dynamic';
@@ -33,6 +34,22 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const maintenance = decideMaintenance({ flags: await getMaintenanceFlags() });
   if (maintenance.mode === 'maintenance' && role !== 'SUPER_ADMIN') {
     redirect('/maintenance');
+  }
+
+  // MFA wajib untuk akun administratif di production. Profil dikecualikan agar
+  // pengguna dapat melakukan enrolment; development tetap bebas untuk QA.
+  if (role === 'ADMIN' || role === 'SUPER_ADMIN') {
+    const twoFactorEnabled = await getTwoFactorEnabled(session.user.id);
+    if (
+      requiresMfaEnrollment({
+        role,
+        twoFactorEnabled,
+        pathname,
+        nodeEnv: process.env.NODE_ENV,
+      })
+    ) {
+      redirect('/dashboard/profile?tab=keamanan&mfa=required');
+    }
   }
 
   const [unreadCount, recentNotifications, avatarResult, navCounts] = await Promise.all([
