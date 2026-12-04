@@ -312,6 +312,16 @@ Development seed must use obviously fictitious names and complaints.
 
 Do not seed from real Instagram patient stories.
 
+## 8A. Invariant database yang wajib
+
+- Jadwal aktif (`SCHEDULED`/`CONFIRMED`) tidak boleh overlap untuk terapis yang
+  sama pada tanggal yang sama. Ditegakkan oleh exclusion constraint
+  `appointments_no_overlap_per_therapist` (btree_gist + int4range menit).
+- Hanya satu amandemen aktif per rekam final; ditegakkan oleh partial unique
+  index `therapy_progress_one_active_amendment_idx`.
+- `appointments.rescheduled_from_id` memiliki FK ke `appointments(id)` dengan
+  `ON DELETE SET NULL`.
+
 ## 9. Migration rules
 
 Every schema change:

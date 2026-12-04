@@ -33,6 +33,16 @@
 - Axe: login and settings 0 violations; patient dashboard only remaining
   definition-list/dlitem (P3) violations.
 
+### Database migrations (applied to development Neon)
+
+- `0037_data_integrity_constraints.sql`: FK `appointments.rescheduled_from_id`
+  (ON DELETE SET NULL) and partial unique index for one active amendment.
+- `0038_appointments_no_overlap.sql`: `btree_gist` exclusion constraint
+  preventing overlapping SCHEDULED/CONFIRMED appointments per therapist/date.
+- Application actions now convert DB exclusion/unique violations into clear
+  conflict messages.
+- `/therapy-analysis` returns 404 in production (prototype with dummy data).
+
 ### Not included
 
 - Database migrations (booking exclusion constraint, amendment unique index,

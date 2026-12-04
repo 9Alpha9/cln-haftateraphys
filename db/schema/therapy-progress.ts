@@ -1,4 +1,5 @@
-import { index, integer, pgEnum, pgTable, text, timestamp, uuid, type AnyPgColumn } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import { index, integer, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid, type AnyPgColumn } from 'drizzle-orm/pg-core';
 import { patients } from './patients';
 import { appointments } from './appointments';
 import { users } from './auth';
@@ -47,5 +48,8 @@ export const therapyProgressRecords = pgTable(
     index('therapy_progress_records_therapist_idx').on(table.therapistId),
     index('therapy_progress_records_appointment_idx').on(table.appointmentId),
     index('therapy_progress_records_amended_from_idx').on(table.amendedFromId),
+    uniqueIndex('therapy_progress_one_active_amendment_idx')
+      .on(table.amendedFromId)
+      .where(sql`${table.amendedFromId} is not null and ${table.supersededAt} is null`),
   ],
 );

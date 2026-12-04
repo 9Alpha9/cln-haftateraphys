@@ -1,0 +1,2 @@
+ALTER TABLE "appointments" ADD CONSTRAINT "appointments_rescheduled_from_id_appointments_id_fk" FOREIGN KEY ("rescheduled_from_id") REFERENCES "public"."appointments"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+CREATE UNIQUE INDEX "therapy_progress_one_active_amendment_idx" ON "therapy_progress_records" USING btree ("amended_from_id") WHERE "therapy_progress_records"."amended_from_id" is not null and "therapy_progress_records"."superseded_at" is null;
