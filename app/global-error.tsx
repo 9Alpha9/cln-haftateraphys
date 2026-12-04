@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import * as Sentry from '@sentry/nextjs';
 import { GlobalFatalFallback } from '@/components/errors/global-fatal-fallback';
 
 /**
@@ -22,6 +23,7 @@ export default function GlobalError({
       name: error.name,
       message: process.env.NODE_ENV === 'production' ? undefined : error.message,
     });
+    Sentry.captureException(error);
   }, [error]);
 
   return (
