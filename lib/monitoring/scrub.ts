@@ -66,6 +66,13 @@ type PlainEvent = {
   tags?: Record<string, unknown>;
   extra?: Record<string, unknown>;
   contexts?: Record<string, unknown>;
+  exception?: {
+    values?: Array<{ type?: string; value?: string }>;
+  };
+  logentry?: {
+    message?: string;
+    params?: unknown[];
+  };
   request?: {
     url?: string;
     query_string?: unknown;
@@ -101,6 +108,24 @@ export function scrubSentryEvent<T extends PlainEvent>(event: T): T {
   }
 
   if (event.message) event.message = redactText(event.message);
+
+  // Nilai exception menjadi judul issue di Sentry, jadi wajib diredaksi di sini.
+  if (event.exception?.values) {
+    event.exception.values = event.exception.values.map((value) => ({
+      ...value,
+      value: value.value ? stripQueryInText(redactText(value.value)) : value.value,
+    }));
+  }
+
+  if (event.logentry) {
+    event.logentry = {
+      ...event.logentry,
+      message: event.logentry.message
+        ? stripQueryInText(redactText(event.logentry.message))
+        : event.logentry.message,
+    };
+  }
+
   if (event.transaction) event.transaction = stripQueryString(event.transaction);
   if (event.tags) event.tags = scrubRecord(event.tags);
   if (event.extra) event.extra = scrubRecord(event.extra);

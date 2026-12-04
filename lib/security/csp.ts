@@ -17,7 +17,9 @@ export function buildContentSecurityPolicy(nonce: string, isDev: boolean): strin
     "style-src 'self' 'unsafe-inline'",
     // `lh3.googleusercontent.com` = avatar ulasan Google di landing/kontak.
     "img-src 'self' data: blob: https://lh3.googleusercontent.com",
-    "connect-src 'self' data: blob:",
+    // `connect-src` juga mengizinkan ingest Sentry (error monitoring).
+    // Host regional memakai pola `*.ingest.sentry.io` / `*.ingest.us.sentry.io`.
+    "connect-src 'self' data: blob: https://*.ingest.sentry.io https://*.ingest.us.sentry.io",
     "font-src 'self' data:",
     "worker-src 'self' blob:",
     "frame-src 'self' blob: https://www.google.com",

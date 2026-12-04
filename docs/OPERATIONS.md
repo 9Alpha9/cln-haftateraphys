@@ -61,6 +61,51 @@ Minimal yang perlu diaktifkan:
 Redaksi wajib: tanpa nama pasien, kontak, diagnosis, isi rekam, cookie, token,
 atau secret. Korelasikan `digest` error boundary dengan referensi insiden.
 
+### 4.1 Sentry (error monitoring)
+
+Integrasi ada di `instrumentation.ts`, `instrumentation-client.ts`,
+`sentry.server.config.ts`, `sentry.edge.config.ts`, dan `lib/monitoring/`.
+Project Sentry: `hafta-fisioterapi` (org `hafta-fisioterapi`).
+
+Env yang dipakai:
+
+```bash
+SENTRY_DSN=                 # opsional; fallback NEXT_PUBLIC_SENTRY_DSN
+NEXT_PUBLIC_SENTRY_DSN=     # DSN write-only untuk browser
+SENTRY_AUTH_TOKEN=          # hanya CI/build, untuk upload source map
+NEXT_PUBLIC_SENTRY_ENVIRONMENT=production
+NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE=0.1
+```
+
+Pengamanan data yang sudah aktif:
+
+- `dataCollection`: user info, cookie, header, query param, HTTP body, query
+  database, dan variabel stack frame tidak dikirim;
+- `lib/monitoring/scrub.ts` menghapus user, query string, header/cookie, nilai
+  exception, breadcrumb `console`, serta meredaksi email/telepon/NIK pada
+  `message`, `extra`, `contexts`, dan `tags`;
+- error alur normal (`NEXT_REDIRECT`, `forbidden`, verifikasi email, MFA) tidak
+  dikirim;
+- `connect-src` CSP mengizinkan hanya `*.ingest.sentry.io` dan
+  `*.ingest.us.sentry.io`. Tanpa ini event browser diblokir CSP (sudah diuji).
+
+Aktivasi setelah deploy:
+
+1. Set env di platform deploy, lalu deploy ulang.
+2. Buka halaman mana pun, picu error uji, dan pastikan event muncul di project
+   Sentry dengan pesan yang sudah diredaksi.
+3. Aktifkan alert: issue baru, error rate 5xx, dan kegagalan cron. Kirim ke email
+   operasional + eskalasi owner.
+4. Jalankan uptime monitor eksternal ke `https://<domain>/api/health` tiap 1
+   menit (Sentry Uptime atau vendor lain), alert bila non-200 > 2 menit.
+
+### 4.2 Backup database dan storage
+
+- Neon: aktifkan PITR/backup sesuai paket project production, lalu lakukan
+  restore drill ke branch baru (lihat §3).
+- R2: aktifkan object versioning + lifecycle rule, dan uji unduh versi lama.
+- Catat tanggal, operator, RPO/RTO aktual pada catatan operasional.
+
 ## 5. Maintenance mode
 
 - Aktifkan dari `/dashboard/maintenance` (SUPER_ADMIN) atau `MAINTENANCE_MODE=force`

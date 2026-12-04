@@ -61,6 +61,25 @@ describe('Sentry scrubber', () => {
     expect(event.breadcrumbs?.[0]?.message).toBe('GET /api/patients');
   });
 
+  it('meredaksi nilai exception dan logentry', () => {
+    const event = scrubSentryEvent({
+      exception: {
+        values: [
+          {
+            type: 'Error',
+            value: 'Gagal menyimpan ahmad@example.com 081234567890 dari /api/patients?q=Ahmad',
+          },
+        ],
+      },
+      logentry: { message: 'Kirim email ke ahmad@example.com' },
+    });
+
+    expect(event.exception?.values?.[0]?.value).toBe(
+      'Gagal menyimpan [email] [telepon] dari /api/patients',
+    );
+    expect(event.logentry?.message).toBe('Kirim email ke [email]');
+  });
+
   it('membuang breadcrumb console', () => {
     expect(scrubSentryBreadcrumb({ category: 'console', message: 'debug' })).toBeNull();
     expect(scrubSentryBreadcrumb({ category: 'navigation', message: '/dashboard' })).toEqual({
