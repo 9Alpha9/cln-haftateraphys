@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — remediation batch 1 (2026-12-04)
+## Unreleased — remediation batches 1–3 (2026-12-04)
 
 ### Fixed
 
@@ -27,11 +27,10 @@
 
 ### Verified
 
-- `pnpm typecheck`, `pnpm lint` (0 problems), `pnpm build`, 159 unit tests.
+- `pnpm typecheck`, `pnpm lint` (0 problems), `pnpm build`, 167 unit tests.
 - `pnpm test:e2e:errors` 8/8, `pnpm test:e2e:overlays` 4/4,
   `pnpm test:e2e:forms` 5/5.
-- Axe: login and settings 0 violations; patient dashboard only remaining
-  definition-list/dlitem (P3) violations.
+- Axe: login, settings, and patient dashboard 0 violations.
 
 ### Database migrations (applied to development Neon)
 
@@ -45,23 +44,31 @@
 
 ### Batch 3 — security, health, dependency, docs
 
-- Production-only MFA gate for ADMIN/SUPER_ADMIN; profile remains available for
-  enrolment (`lib/auth/mfa.ts`, dashboard layout).
+- Production-only MFA enforcement for ADMIN/SUPER_ADMIN across pages, server
+  actions, and API (`lib/auth/mfa.ts`, `requireSession`); profile remains available
+  for enrolment.
+- Production-only email-verification policy for sensitive mutations, document
+  downloads, PDF, and print (`lib/auth/email-verification.ts`).
 - `GET /api/health` readiness probe (DB check, no user data).
 - `docs/OPERATIONS.md` backup/restore/retention/monitoring/incident runbook.
 - Removed unused `jspdf`, `html2canvas`, `@radix-ui/react-slot`; deleted stale
   `package-lock.json`; pinned Next.js `16.3.0`.
 - Patient dashboard definition-list semantics fixed; H1 weight aligned.
+- `@base-ui/react` 1.9.0 and `drizzle-kit` 0.31.11 to satisfy peer compatibility;
+  overlay/form E2E pass.
+- 257 dummy sessions revoked after evidence cookie exposure.
 - Full lint now 0 problems; CI lint gate enabled.
 
-### Not included
+### Still requires environment access / owner decision
 
-- Database migrations (booking exclusion constraint, amendment unique index,
-  `rescheduled_from_id` FK).
-- MFA enforcement, email-verification enforcement, backup/restore, monitoring.
-- Removal/protection decision for `/therapy-analysis`.
+- Run migrations and enable backup/retention/monitoring on **production**
+  (development already migrated; production needs backup + `btree_gist` permission).
+- Git history rewrite for old dummy session-cookie evidence (PRIV-002); sessions
+  are already revoked.
+- Remaining P3 polish: hardcoded hex/token consolidation and some 40px controls.
+- Production policy confirmation for MFA/email-verification rollout.
 
-These require explicit owner approval; see
+See
 `artifacts/audits/full-system-audit-2026-12-03/`.
 
 ## 0.3.0 — 2026-08-12

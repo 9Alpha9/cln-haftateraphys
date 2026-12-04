@@ -178,7 +178,7 @@ export function PatientTableClient({
                     setSelectedPatientId(patient.id);
                     setDrawerOpen(true);
                   }}
-                  className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-foreground transition-colors hover:bg-[var(--hafta-400)] whitespace-nowrap"
+                  className="tap-target inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-foreground transition-colors hover:bg-[var(--hafta-400)] whitespace-nowrap"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Lihat Detail

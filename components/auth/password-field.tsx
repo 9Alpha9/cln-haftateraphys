@@ -126,7 +126,7 @@ export function PasswordField({
           aria-label={visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
           aria-pressed={visible}
           tabIndex={-1}
-          className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hafta-org-300)]"
+          className="tap-target absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hafta-org-300)]"
         >
           {visible ? (
             <EyeOff className="size-4" aria-hidden="true" />

@@ -6,7 +6,9 @@ import { eq } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
-import { UnauthenticatedError } from '@/lib/permissions/policy';
+import { ForbiddenError, UnauthenticatedError } from '@/lib/permissions/policy';
+import { getTwoFactorEnabled, requiresMfaEnrollment } from '@/lib/auth/mfa';
+import { requiresVerifiedEmail } from '@/lib/auth/email-verification';
 import type { Role } from '@/lib/permissions';
 
 // Single source of truth: re-export the shared error class so every caller
@@ -16,8 +18,10 @@ import type { Role } from '@/lib/permissions';
 export { UnauthenticatedError };
 
 async function loadSession(redirectToLogin: boolean) {
+  const requestHeaders = await headers();
+  const pathname = requestHeaders.get('x-pathname') ?? '';
   const session = await getAuth().api.getSession({
-    headers: await headers(),
+    headers: requestHeaders,
   });
 
   if (!session?.user?.id) {
@@ -25,7 +29,6 @@ async function loadSession(redirectToLogin: boolean) {
       // Dashboard adalah pintu masuk pasien. Pengunjung tanpa akun diarahkan
       // untuk membuat akun terlebih dahulu, dengan tautan login tersedia di
       // halaman pendaftaran bagi pasien yang sudah memiliki akun.
-      const pathname = (await headers()).get('x-pathname') ?? '';
       if (pathname.startsWith('/dashboard')) {
         redirect('/register?reason=portal');
       }
@@ -53,6 +56,42 @@ async function loadSession(redirectToLogin: boolean) {
   }
 
   const role = (account?.accountType as Role) ?? 'USER';
+
+  const isServerAction = Boolean(requestHeaders.get('next-action'));
+
+  // MFA wajib untuk akun administratif di production. Enrolment tetap bisa
+  // dilakukan dari halaman profil (satu-satunya path yang dikecualikan).
+  // Server action/API tidak boleh melakukan redirect HTML; gunakan 403.
+  if (process.env.NODE_ENV === 'production' && (role === 'ADMIN' || role === 'SUPER_ADMIN')) {
+    const twoFactorEnabled = await getTwoFactorEnabled(session.user.id);
+    if (
+      requiresMfaEnrollment({
+        role,
+        twoFactorEnabled,
+        pathname,
+        nodeEnv: process.env.NODE_ENV,
+      })
+    ) {
+      if (isServerAction || pathname.startsWith('/api/')) {
+        throw new ForbiddenError('Aktifkan autentikasi dua faktor sebelum melanjutkan.');
+      }
+      redirect('/dashboard/profile?tab=keamanan&mfa=required');
+    }
+  }
+
+  if (
+    requiresVerifiedEmail({
+      pathname,
+      isServerAction,
+      emailVerified: Boolean(session.user.emailVerified),
+      nodeEnv: process.env.NODE_ENV,
+    })
+  ) {
+    if (redirectToLogin && pathname.endsWith('/print')) {
+      redirect('/dashboard/profile?tab=keamanan&verify=required');
+    }
+    throw new ForbiddenError('Verifikasi email Anda sebelum melakukan operasi ini.');
+  }
 
   return { session, role };
 }

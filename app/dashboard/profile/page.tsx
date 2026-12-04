@@ -17,10 +17,10 @@ function formatDateForInput(value: Date | null | undefined) {
 export default async function ProfilePage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string; mfa?: string }>;
+  searchParams: Promise<{ tab?: string; mfa?: string; verify?: string }>;
 }) {
   const { session, role } = await requireSession({ redirectToLogin: true });
-  const { tab, mfa } = await searchParams;
+  const { tab, mfa, verify } = await searchParams;
   const initialTab = ['identitas', 'alamat', 'darurat', 'keamanan'].includes(tab ?? '')
     ? (tab as 'identitas' | 'alamat' | 'darurat' | 'keamanan')
     : 'identitas';
@@ -37,12 +37,27 @@ export default async function ProfilePage({
     />
   );
 
+  const verificationBanner =
+    verify === 'required' ? (
+      <div
+        role="alert"
+        className="rounded-2xl border border-[var(--hafta-org-200)] bg-[var(--hafta-50)] p-4 text-sm leading-relaxed text-foreground"
+      >
+        <p className="font-bold">Verifikasi email diperlukan</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Verifikasi email sebelum melakukan operasi sensitif seperti menyimpan data,
+          mengunggah dokumen, atau mencetak rekam medis.
+        </p>
+      </div>
+    ) : null;
+
   if (role === 'USER') {
     await requirePermission(PERMISSIONS.PATIENT_UPDATE_DEMOGRAPHICS);
     const profile = await getCurrentPatientProfile(session.user.id);
     return (
       <div className="space-y-4 sm:space-y-5">
         {header}
+        {verificationBanner}
         <PatientProfileTabs
           initialTab={initialTab}
           email={session.user.email}
@@ -75,6 +90,7 @@ export default async function ProfilePage({
   return (
     <div className="space-y-4 sm:space-y-5">
       {header}
+      {verificationBanner}
       {mfa === 'required' ? (
         <div
           role="alert"

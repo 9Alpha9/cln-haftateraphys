@@ -22,6 +22,7 @@ Total 133 halaman PDF.
 - [10-remediation-roadmap.pdf](reports/10-remediation-roadmap.pdf) — 6 hlm, 0.36 MB
 - [11-visual-atlas.pdf](reports/11-visual-atlas.pdf) — 30 hlm, 12.02 MB
 - [master-audit-report.pdf](reports/master-audit-report.pdf) — 5 hlm, 0.34 MB
+- [12-remediation-report.pdf](reports/12-remediation-report.pdf) — remediation batch 1–3
 
 ## Data & inventories
 
