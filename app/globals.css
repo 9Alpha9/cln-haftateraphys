@@ -79,6 +79,11 @@
 
   /* ── Semantic / shadcn tokens ── */
   --background: #fcfcfb;
+  /* Token netral hasil migrasi P3. Nilai lama dipertahankan agar identik
+     secara visual; lihat docs/DESIGN-SYSTEM.md. */
+  --hafta-ink: #181700;
+  --hafta-surface-soft: #fafaf8;
+  --hafta-line: #e7e5e4;
   --foreground: var(--hafta-950);
   --card: #ffffff;
   --card-foreground: var(--hafta-950);
@@ -117,6 +122,9 @@
    ═══════════════════════════════════════════════════ */
 @theme inline {
   /* ── Hafta palette → Tailwind utilities ── */
+  --color-hafta-ink: var(--hafta-ink);
+  --color-hafta-surface-soft: var(--hafta-surface-soft);
+  --color-hafta-line: var(--hafta-line);
   --color-hafta-org-50: var(--hafta-org-50);
   --color-hafta-org-100: var(--hafta-org-100);
   --color-hafta-org-200: var(--hafta-org-200);

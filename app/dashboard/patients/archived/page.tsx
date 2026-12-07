@@ -41,10 +41,10 @@ export default async function ArchivedPatientsPage({
 
       {result.items.length === 0 ? (
         <div className="flex min-h-[260px] flex-col items-center justify-center rounded-3xl border border-dashed border-stone-200 bg-white p-3.5 text-center sm:p-5">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[#181700]">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[var(--hafta-ink)]">
             <Archive className="h-6 w-6" />
           </span>
-          <p className="mt-3 text-sm font-bold text-[#181700]">Tidak ada pasien diarsipkan</p>
+          <p className="mt-3 text-sm font-bold text-[var(--hafta-ink)]">Tidak ada pasien diarsipkan</p>
           <p className="mt-1 max-w-sm text-xs text-stone-500">
             Belum ada data pasien yang diarsipkan.
           </p>

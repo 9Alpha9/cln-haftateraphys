@@ -44,17 +44,17 @@ export function ForgotPasswordForm() {
   if (sent) {
     return (
       <div className="space-y-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--hafta-org-100)] text-[#181700]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--hafta-org-100)] text-[var(--hafta-ink)]">
           <Mail className="h-7 w-7" />
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#181700]">Periksa email Anda</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--hafta-ink)]">Periksa email Anda</h1>
         <p className="text-sm leading-relaxed text-stone-600">
           Jika alamat email terdaftar, kami telah mengirim tautan untuk mengatur ulang kata sandi.
           Tautan berlaku selama 1 jam.
         </p>
         <Link
           href="/login"
-          className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--hafta-300)] px-5 text-sm font-bold text-[#181700] transition-colors hover:bg-[var(--hafta-400)]"
+          className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--hafta-300)] px-5 text-sm font-bold text-[var(--hafta-ink)] transition-colors hover:bg-[var(--hafta-400)]"
         >
           Kembali ke halaman masuk
         </Link>
@@ -65,7 +65,7 @@ export function ForgotPasswordForm() {
   return (
     <div>
       <div className="mb-7">
-        <h1 className="text-2xl font-bold tracking-tight text-[#181700] sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--hafta-ink)] sm:text-3xl">
           Lupa Kata Sandi
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-stone-600">
@@ -92,14 +92,14 @@ export function ForgotPasswordForm() {
             autoComplete="email"
             disabled={pending}
             placeholder="nama@email.com"
-            className="h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-[#181700] transition-all duration-200 placeholder:text-stone-400 hover:border-stone-400 focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-50"
+            className="h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-[var(--hafta-ink)] transition-all duration-200 placeholder:text-stone-400 hover:border-stone-400 focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-50"
           />
         </div>
 
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--hafta-300)] text-sm font-bold text-[#181700] transition-all duration-200 hover:bg-[var(--hafta-400)] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60"
+          className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--hafta-300)] text-sm font-bold text-[var(--hafta-ink)] transition-all duration-200 hover:bg-[var(--hafta-400)] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60"
         >
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           Kirim Tautan Reset
@@ -108,7 +108,7 @@ export function ForgotPasswordForm() {
 
       <p className="mt-5 text-xs text-stone-500">
         Ingat kata sandi?{' '}
-        <Link href="/login" className="font-bold text-[#181700] underline underline-offset-2">
+        <Link href="/login" className="font-bold text-[var(--hafta-ink)] underline underline-offset-2">
           Masuk di sini
         </Link>
       </p>

@@ -135,7 +135,7 @@ export function MaintenanceConsole({
         >
           <div className="flex items-center justify-between gap-3 border-b border-stone-100 pb-4">
             <div>
-              <h2 className="text-sm font-bold text-[#181700]">Kontrol akses</h2>
+              <h2 className="text-sm font-bold text-[var(--hafta-ink)]">Kontrol akses</h2>
               <p className="mt-0.5 text-[11px] text-stone-500">
                 Berlaku untuk seluruh halaman publik dan dashboard.
               </p>
@@ -170,7 +170,7 @@ export function MaintenanceConsole({
               maxLength={120}
               required
               disabled={pending}
-              className="h-11 w-full rounded-xl border-stone-300 bg-white px-3 text-sm text-[#181700] focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-60"
+              className="h-11 w-full rounded-xl border-stone-300 bg-white px-3 text-sm text-[var(--hafta-ink)] focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-60"
             />
           </div>
 
@@ -187,7 +187,7 @@ export function MaintenanceConsole({
               rows={5}
               required
               disabled={pending}
-              className="w-full rounded-xl border-stone-300 bg-white px-3 py-2.5 text-sm leading-relaxed text-[#181700] focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-60"
+              className="w-full rounded-xl border-stone-300 bg-white px-3 py-2.5 text-sm leading-relaxed text-[var(--hafta-ink)] focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-60"
             />
             <p className="text-[11px] text-stone-500">{message.length}/600 karakter. Jangan memuat data pasien.</p>
           </div>
@@ -202,7 +202,7 @@ export function MaintenanceConsole({
               value={until}
               onChange={(event) => setUntil(event.target.value)}
               disabled={pending}
-              className="h-11 w-full rounded-xl border-stone-300 bg-white px-3 text-sm text-[#181700] focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-60"
+              className="h-11 w-full rounded-xl border-stone-300 bg-white px-3 text-sm text-[var(--hafta-ink)] focus:border-input-focus focus:outline-none focus:ring-4 focus:ring-input-ring disabled:opacity-60"
             />
             <p className="text-[11px] text-stone-500">
               Setelah waktu ini, situs otomatis terbuka kembali tanpa perlu mematikan manual. Hitung
@@ -214,7 +214,7 @@ export function MaintenanceConsole({
             <button
               type="submit"
               disabled={pending}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#181700] px-5 text-xs font-bold text-white transition-colors hover:bg-[#2c2a10] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--hafta-ink)] px-5 text-xs font-bold text-white transition-colors hover:bg-[#2c2a10] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Power className="h-4 w-4" />}
               {pending ? 'Menyimpan…' : 'Simpan pengaturan'}

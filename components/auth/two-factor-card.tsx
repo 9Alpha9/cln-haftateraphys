@@ -111,11 +111,11 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
     <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--hafta-org-50)] text-[#181700]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--hafta-org-50)] text-[var(--hafta-ink)]">
             <ShieldCheck className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-bold text-[#181700]">Autentikasi Dua Faktor (MFA)</p>
+            <p className="text-sm font-bold text-[var(--hafta-ink)]">Autentikasi Dua Faktor (MFA)</p>
             <p className="mt-1 text-xs leading-relaxed text-stone-500">
               Gunakan aplikasi authenticator (Google Authenticator, 1Password, Authy) untuk
               mengamankan akun staf.
@@ -140,7 +140,7 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
           <button
             type="button"
             onClick={startEnable}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--hafta-300)] px-4 text-[11px] font-bold text-[#181700] hover:bg-[var(--hafta-400)]"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--hafta-300)] px-4 text-[11px] font-bold text-[var(--hafta-ink)] hover:bg-[var(--hafta-400)]"
           >
             <KeyRound className="h-3.5 w-3.5" />
             Aktifkan 2FA
@@ -151,7 +151,7 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
       <Dialog open={open} onOpenChange={(value) => (value ? null : finish())}>
         <DialogContent className="max-w-md gap-0 overflow-hidden rounded-3xl p-0">
           <DialogHeader className="border-b border-stone-100 p-5 text-left">
-            <DialogTitle className="text-base font-bold text-[#181700]">
+            <DialogTitle className="text-base font-bold text-[var(--hafta-ink)]">
               {enabled ? 'Nonaktifkan 2FA' : 'Aktifkan 2FA'}
             </DialogTitle>
             <DialogDescription className="text-xs text-stone-500">
@@ -178,7 +178,7 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
                 <button
                   type="submit"
                   disabled={pending}
-                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] text-xs font-bold text-[#181700] hover:bg-[var(--hafta-400)] disabled:opacity-60"
+                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] text-xs font-bold text-[var(--hafta-ink)] hover:bg-[var(--hafta-400)] disabled:opacity-60"
                 >
                   {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Lanjutkan
@@ -194,7 +194,7 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
                   </div>
                 ) : null}
                 {secret ? (
-                  <p className="break-all rounded-xl bg-[#FAFAF8] px-3 py-2 font-mono text-[11px] text-stone-600">
+                  <p className="break-all rounded-xl bg-[var(--hafta-surface-soft)] px-3 py-2 font-mono text-[11px] text-stone-600">
                     {secret}
                   </p>
                 ) : null}
@@ -216,7 +216,7 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
                 <button
                   type="submit"
                   disabled={pending || code.length !== 6}
-                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] text-xs font-bold text-[#181700] hover:bg-[var(--hafta-400)] disabled:opacity-60"
+                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] text-xs font-bold text-[var(--hafta-ink)] hover:bg-[var(--hafta-400)] disabled:opacity-60"
                 >
                   {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Verifikasi & Aktifkan
@@ -226,7 +226,7 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
 
             {stage === 'recovery' ? (
               <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[#FAFAF8] p-3 font-mono text-[11px] text-stone-700">
+                <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[var(--hafta-surface-soft)] p-3 font-mono text-[11px] text-stone-700">
                   {backupCodes.map((item) => (
                     <span key={item}>{item}</span>
                   ))}
@@ -243,7 +243,7 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
                   <button
                     type="button"
                     onClick={finish}
-                    className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-[var(--hafta-300)] text-[11px] font-bold text-[#181700] hover:bg-[var(--hafta-400)]"
+                    className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-[var(--hafta-300)] text-[11px] font-bold text-[var(--hafta-ink)] hover:bg-[var(--hafta-400)]"
                   >
                     Selesai
                   </button>

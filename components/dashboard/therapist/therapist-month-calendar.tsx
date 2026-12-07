@@ -189,7 +189,7 @@ export function TherapistMonthCalendar({
                           : 'text-stone-600'
                         : 'text-stone-600 group-hover:bg-accent',
                     isToday && !isSelected && 'ring-1 ring-[#181700]/25',
-                    isSelected && 'ring-2 ring-[#181700] ring-offset-2 ring-offset-white',
+                    isSelected && 'ring-2 ring-[var(--hafta-ink)] ring-offset-2 ring-offset-white',
                   )}
                 >
                   {day.getDate()}
@@ -255,7 +255,7 @@ export function TherapistMonthCalendar({
         <div className="space-y-3">
           {selectedAppointments.length === 0 ? (
             <div className="rounded-2xl border border-border bg-card px-4 py-8 text-center">
-              <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#FAFAF8] text-stone-600">
+              <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[var(--hafta-surface-soft)] text-stone-600">
                 <CalendarX2 className="h-5 w-5" />
               </span>
               <p className="mt-2 text-sm font-semibold text-foreground">Tidak ada sesi</p>

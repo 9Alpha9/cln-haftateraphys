@@ -881,7 +881,7 @@ export function PatientDashboardShell({
                           onClick={() => setMobileOpenId(open ? null : key)}
                           className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-border bg-card px-3 py-2.5 text-left transition-colors hover:bg-[var(--hafta-50)]"
                         >
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FAFAF8] text-foreground">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--hafta-surface-soft)] text-foreground">
                             <item.icon className="h-4 w-4" />
                           </span>
                           <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">
@@ -931,7 +931,7 @@ export function PatientDashboardShell({
                         onClick={() => setMoreOpen(false)}
                         className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-border bg-card px-3 py-2.5 text-left transition-colors hover:bg-[var(--hafta-50)]"
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FAFAF8] text-foreground">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--hafta-surface-soft)] text-foreground">
                           <item.icon className="h-4 w-4" />
                         </span>
                         <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">
@@ -961,7 +961,7 @@ export function PatientDashboardShell({
                   onClick={() => setMoreOpen(false)}
                   className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-border bg-card px-3 py-2.5 text-left transition-colors hover:bg-[var(--hafta-50)]"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FAFAF8] text-foreground">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--hafta-surface-soft)] text-foreground">
                     <Bell className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">

@@ -70,6 +70,9 @@ See `docs/DESIGN-REFERENCES.md` for reference precedence and usage rules.
 | `text-primary`   | `#111827` | primary body/headings on light surface |
 | `text-secondary` | `#374151` | secondary copy                         |
 | `text-muted`     | `#6B7280` | helper/meta text                       |
+| `ink`            | `#181700` | teks hangat di atas oranye / heading gelap (token `--hafta-ink`) |
+| `surface-soft`   | `#FAFAF8` | panel/hover surface (token `--hafta-surface-soft`) |
+| `line`           | `#E7E5E4` | divider/border netral, bukan border input (token `--hafta-line`) |
 | `border`         | `#E5E7EB` | default border                         |
 | `border-strong`  | `#CBD5E1` | stronger separator/control border      |
 

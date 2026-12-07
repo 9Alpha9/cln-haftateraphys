@@ -256,7 +256,7 @@ export function TherapyHistoryPage({
                     className="group relative flex items-start gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3.5 transition-all hover:border-[var(--hafta-300)] sm:gap-4 sm:px-5 sm:py-4"
                   >
                     {/* Date badge */}
-                    <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-[var(--hafta-org-50)] text-[#181700]">
+                    <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-[var(--hafta-org-50)] text-[var(--hafta-ink)]">
                       <span className="text-base font-extrabold leading-none">{date.getDate()}</span>
                       <span className="text-[8px] font-bold uppercase">
                         {date.toLocaleDateString('id-ID', { month: 'short' })}
@@ -266,7 +266,7 @@ export function TherapyHistoryPage({
                     {/* Content — compact */}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <h3 className="text-sm font-bold text-[#181700]">Evaluasi Sesi {visitNum}</h3>
+                        <h3 className="text-sm font-bold text-[var(--hafta-ink)]">Evaluasi Sesi {visitNum}</h3>
                         <span
                           className={cn(
                             'inline-flex rounded-full px-2 py-0.5 text-[9.5px] font-semibold',

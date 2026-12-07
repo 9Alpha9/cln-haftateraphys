@@ -12,8 +12,8 @@ const STATUS_META: Record<
   { label: string; tone: string }
 > = {
   DRAFT: { label: 'Draft', tone: 'bg-white text-stone-600 border-stone-200' },
-  SUBMITTED: { label: 'Terkirim', tone: 'bg-[var(--hafta-org-50)]/70 text-[#181700] border-[var(--hafta-org-200)]' },
-  UNDER_REVIEW: { label: 'Sedang ditinjau', tone: 'bg-[var(--hafta-org-50)]/70 text-[#181700] border-[var(--hafta-org-200)]' },
+  SUBMITTED: { label: 'Terkirim', tone: 'bg-[var(--hafta-org-50)]/70 text-[var(--hafta-ink)] border-[var(--hafta-org-200)]' },
+  UNDER_REVIEW: { label: 'Sedang ditinjau', tone: 'bg-[var(--hafta-org-50)]/70 text-[var(--hafta-ink)] border-[var(--hafta-org-200)]' },
   NEEDS_REVISION: { label: 'Perlu perbaikan', tone: 'bg-[var(--hafta-red-50)] text-[var(--hafta-red-700)] border-[var(--hafta-red-200)]' },
   ACCEPTED: { label: 'Diterima', tone: 'bg-[var(--hafta-grn-50)] text-[var(--hafta-grn-700)] border-[var(--hafta-grn-200)]' },
   ARCHIVED: { label: 'Diarsipkan', tone: 'bg-stone-100 text-stone-500 border-stone-200' },

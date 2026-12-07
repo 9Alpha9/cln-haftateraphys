@@ -474,7 +474,7 @@ export function PatientTherapyCalendar({
                                 : 'border-transparent text-muted-foreground/50'
                               : 'border-transparent text-muted-foreground hover:bg-[var(--hafta-50)]',
                     isToday && !isSelected && 'ring-1 ring-[#181700]/25',
-                    isSelected && 'ring-2 ring-[#181700] ring-offset-2 ring-offset-white',
+                    isSelected && 'ring-2 ring-[var(--hafta-ink)] ring-offset-2 ring-offset-white',
                   )}
                 >
                   <span className="leading-none">{day.getDate()}</span>
@@ -628,7 +628,7 @@ export function PatientTherapyCalendar({
             {selectedRequests.length > 0 ? (
               <div className="space-y-2">
                 {selectedRequests.map((request) => (
-                  <div key={request.id} className="rounded-2xl border border-border bg-[#FAFAF8] p-3">
+                  <div key={request.id} className="rounded-2xl border border-border bg-[var(--hafta-surface-soft)] p-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-card text-foreground">
@@ -719,7 +719,7 @@ export function PatientTherapyCalendar({
                   ))
                 ) : (
                   <div className="rounded-2xl border border-border bg-card px-4 py-4 sm:py-6 text-center">
-                    <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#FAFAF8] text-muted-foreground">
+                    <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[var(--hafta-surface-soft)] text-muted-foreground">
                       <CalendarX2 className="h-5 w-5" />
                     </span>
                     <p className="mt-2 text-sm font-semibold text-foreground">
@@ -738,7 +738,7 @@ export function PatientTherapyCalendar({
             {selectedDate && showAvailability && selectedAppointments.length === 0 ? (
               <div className="space-y-2">
                 {effectiveTime && effectiveTherapist ? (
-                  <div className="rounded-2xl border border-border bg-[#FAFAF8] p-3">
+                  <div className="rounded-2xl border border-border bg-[var(--hafta-surface-soft)] p-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
@@ -795,7 +795,7 @@ export function PatientTherapyCalendar({
                                 className={cn(
                                   'flex w-[220px] shrink-0 snap-start cursor-pointer items-center gap-2.5 rounded-2xl border p-2.5 text-left transition-colors focus-visible:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 sm:w-auto sm:min-w-0',
                                   isActive
-                                    ? 'border-[var(--hafta-900)] bg-[#FAFAF8] ring-2 ring-[var(--hafta-org-200)]/35'
+                                    ? 'border-[var(--hafta-900)] bg-[var(--hafta-surface-soft)] ring-2 ring-[var(--hafta-org-200)]/35'
                                     : 'border-border bg-card hover:bg-[var(--hafta-50)]',
                                 )}
                               >
@@ -872,7 +872,7 @@ export function PatientTherapyCalendar({
                             key={time}
                             type="button"
                             onClick={() => selectTimeSlot(time)}
-                            className="flex cursor-pointer flex-col items-start gap-1 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-[var(--hafta-900)] hover:bg-[#FAFAF8]"
+                            className="flex cursor-pointer flex-col items-start gap-1 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-[var(--hafta-900)] hover:bg-[var(--hafta-surface-soft)]"
                           >
                             <span className="flex w-full items-center justify-between gap-2">
                               <span className="text-sm font-bold text-foreground">

@@ -17,7 +17,7 @@ export default async function NewCalendarEventPage() {
         action={
           <Link
             href="/dashboard"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone-200/90 bg-white px-4 text-xs font-semibold text-[#181700] transition-colors hover:bg-stone-100 sm:w-auto sm:px-5 sm:text-[13px]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone-200/90 bg-white px-4 text-xs font-semibold text-[var(--hafta-ink)] transition-colors hover:bg-stone-100 sm:w-auto sm:px-5 sm:text-[13px]"
           >
             <ArrowLeft className="h-4 w-4" /> Kembali
           </Link>

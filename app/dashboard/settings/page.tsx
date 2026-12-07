@@ -30,11 +30,11 @@ export default async function SettingsPage() {
         }`}
       >
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#181700] ring-1 ring-stone-200">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[var(--hafta-ink)] ring-1 ring-stone-200">
             <Wrench className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <p className="text-sm font-bold text-[#181700]">
+            <p className="text-sm font-bold text-[var(--hafta-ink)]">
               Mode pemeliharaan: {maintenance.enabled ? 'aktif' : 'tidak aktif'}
             </p>
             <p className="mt-0.5 text-xs leading-relaxed text-stone-600">
@@ -46,7 +46,7 @@ export default async function SettingsPage() {
         </div>
         <Link
           href="/dashboard/maintenance"
-          className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white px-4 text-xs font-bold text-[#181700] transition-colors hover:bg-stone-50"
+          className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white px-4 text-xs font-bold text-[var(--hafta-ink)] transition-colors hover:bg-stone-50"
         >
           Kelola pemeliharaan
         </Link>

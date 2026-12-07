@@ -108,7 +108,7 @@ export default async function AppointmentsPage({
               <NewAppointmentButton
                 patientOptions={formOptions.patientOptions}
                 therapistOptions={formOptions.therapistOptions}
-                className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--hafta-300)] px-4 sm:px-5 text-xs font-bold text-[#181700]  transition-all hover:bg-[var(--hafta-400)] sm:text-[13px]"
+                className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--hafta-300)] px-4 sm:px-5 text-xs font-bold text-[var(--hafta-ink)]  transition-all hover:bg-[var(--hafta-400)] sm:text-[13px]"
               >
                 <Plus className="h-4 w-4" /> Buat Appointment
               </NewAppointmentButton>
@@ -127,10 +127,10 @@ export default async function AppointmentsPage({
       {filteredItems.length === 0 ? (
         <Card className="rounded-3xl border-dashed border-stone-200 bg-white ring-0 -none">
           <CardContent className="flex min-h-[260px] flex-col items-center justify-center p-3.5 sm:p-5 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[#181700]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[var(--hafta-ink)]">
               <CalendarDays className="h-6 w-6" />
             </span>
-            <h2 className="mt-3 text-sm font-bold text-[#181700]">Tidak ada jadwal yang sesuai</h2>
+            <h2 className="mt-3 text-sm font-bold text-[var(--hafta-ink)]">Tidak ada jadwal yang sesuai</h2>
             <p className="mt-1 max-w-sm text-xs text-stone-500">
               Ubah filter status atau buat appointment baru melalui tombol di atas.
             </p>
