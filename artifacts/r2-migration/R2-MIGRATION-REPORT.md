@@ -1,9 +1,9 @@
-# Laporan Audit, Konfigurasi, dan Migrasi Cloudflare R2
+# Laporan Audit, Konfigurasi, dan Keputusan Data Cloudflare R2
 
 **Proyek:** Hafta Fisioterapi
 **Tanggal:** 12 Desember 2026
 **Bucket target:** `haftafisio-documents`
-**Status keseluruhan:** **PARTIAL — konfigurasi & bucket target PASS; migrasi data production BLOCKED**
+**Status keseluruhan:** **PARTIAL — konfigurasi & bucket target PASS; bucket baru sengaja kosong; cutover production belum dilakukan**
 
 > Tidak ada data pasien yang digunakan, dikirim, atau dicetak dalam pengujian ini.
 > Semua berkas uji adalah data sintetis di bawah prefix `_system-checks/` dan sudah dihapus.
@@ -20,9 +20,13 @@
   browser tidak pernah memanggil R2 secara langsung.
 - Integritas SHA-256, metadata, penolakan akses publik, presigned URL valid,
   dan penolakan presigned URL kedaluwarsa semuanya terverifikasi.
-- **Migrasi data belum dijalankan.** Kredensial bucket lama (`R2_SOURCE_*`)
-  belum tersedia, sehingga inventaris objek bucket lama dan copy data
-  **BLOCKED**.
+- **Tidak ada migrasi data.** Pemilik proyek memutuskan bucket baru
+  **dikosongkan**; objek dari bucket lama tidak disalin. Bucket lama tidak
+  dihapus dan tidak diubah.
+- Karena bucket baru kosong, dokumen lama yang masih direferensikan database
+  production tidak akan tersedia. Verifikasi referensi production wajib
+  menunjukkan 0 referensi, atau referensi lama harus diarsipkan melalui
+  prosedur yang disetujui.
 - **Cutover production belum dilakukan.** Environment Vercel production tidak
   diakses/diubah. Ini memerlukan persetujuan eksplisit pemilik proyek.
 - Lint, typecheck, 193 test, dan production build lulus (exit code 0).
@@ -37,9 +41,10 @@
 | Region | `auto` |
 | Endpoint | diturunkan dari Account ID (mode `account-derived`) |
 | Bucket publik | Tidak (probe tanpa signature tidak mengembalikan objek) |
-| Objek di bucket target saat audit | 0 |
+| Objek di bucket target saat audit | 0 (sengaja kosong) |
 | Referensi dokumen di database terkonfigurasi | 0 |
-| Kredensial bucket lama | Tidak tersedia di environment |
+| Data dari bucket lama | Tidak dimigrasikan (keputusan pemilik) |
+| Bucket lama | Tidak dihapus, tidak diubah |
 | Vercel production | Tidak diakses |
 
 Catatan: database yang terhubung pada environment lokal berisi 0 referensi
@@ -90,13 +95,8 @@ Nilai tidak dicetak. Nama existing dipertahankan.
 | `R2_SECRET_ACCESS_KEY` | Ya | server | Secret token R2 |
 | `R2_BUCKET_NAME` | Ya | server | `haftafisio-documents` |
 | `R2_ENDPOINT` | Tidak | server | Opsional; default `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` |
-| `R2_SOURCE_ACCOUNT_ID` | Migrasi | script | Akun lama |
-| `R2_SOURCE_ACCESS_KEY_ID` | Migrasi | script | Access key akun lama |
-| `R2_SOURCE_SECRET_ACCESS_KEY` | Migrasi | script | Secret akun lama |
-| `R2_SOURCE_BUCKET_NAME` | Migrasi | script | Bucket lama |
-| `R2_SOURCE_ENDPOINT` | Migrasi | script | Opsional |
-
-Tidak ada `NEXT_PUBLIC_R2_*`. Variabel migrasi tidak boleh diisi di runtime Vercel.
+Tidak ada `NEXT_PUBLIC_R2_*`. Variabel migrasi `R2_SOURCE_*` tidak dipakai dan
+tidak perlu diisi karena tidak ada migrasi data.
 
 ## 5. File terdampak
 
@@ -106,14 +106,14 @@ Tidak ada `NEXT_PUBLIC_R2_*`. Variabel migrasi tidak boleh diisi di runtime Verc
 | `lib/storage/r2-migration.ts` | Perencanaan copy non-destruktif, checksum SHA-256, verifikasi, redaksi error |
 | `server/actions/documents.ts` | Simpan checksum upload; cleanup objek bila insert metadata gagal |
 | `scripts/r2/verify.ts` | Uji live sintetis: PUT/HEAD/GET/SHA-256/public probe/presign/delete |
-| `scripts/r2/migrate.ts` | CLI copy bucket lama → baru; dry-run default; butuh `--approval` |
+| `scripts/r2/migrate.ts` | Tooling opsional; tidak dijalankan pada keputusan ini |
 | `scripts/r2/verify-references.ts` | Verifikasi `patient_documents.storage_key` (read-only) |
 | `tests/storage/r2-migration.test.ts` | 14 test unit untuk encoding, XML, keputusan copy, redaksi, checksum |
-| `docs/R2-STORAGE-MIGRATION.md` | Runbook konfigurasi, migrasi, cutover, rollback |
+| `docs/R2-STORAGE-MIGRATION.md` | Runbook konfigurasi, keputusan tanpa migrasi, cutover, rollback |
 | `docs/SECURITY.md` | Klarifikasi unduhan terproteksi / presigned short-lived |
 | `docs/ARCHITECTURE.md` | Klarifikasi akses storage server-side |
 | `docs/OPERATIONS.md` | Larangan lifecycle delete dokumen medis sebelum retensi disetujui |
-| `.env.example` | Dokumentasi variabel R2 dan variabel migrasi |
+| `.env.example` | Dokumentasi variabel R2; menandai bahwa migrasi tidak dipakai |
 | `.gitignore` | Manifest migrasi & laporan referensi tidak masuk git |
 | `package.json` | Script `r2:verify`, `r2:migrate`, `r2:verify-references` |
 
@@ -150,68 +150,44 @@ authentication) **tidak diubah** oleh pekerjaan ini.
 | Redeploy setelah perubahan env | BLOCKED | Belum ada cutover |
 | Verifikasi `/dashboard/settings` | BLOCKED | Butuh sesi production |
 
-## 8. Rencana migrasi data
+## 8. Keputusan data: bucket baru kosong
 
-Prinsip: **copy-only, non-destruktif, idempotent, terverifikasi.**
+**Keputusan pemilik:** tidak ada objek yang diambil dari bucket lama. Bucket
+`haftafisio-documents` sengaja dibiarkan kosong dan akan mulai diisi hanya oleh
+upload baru setelah aplikasi diarahkan ke akun baru.
 
-1. Isi `R2_SOURCE_*` dengan kredensial akun lama (read-only cukup).
-2. Jalankan dry-run:
-   ```bash
-   pnpm r2:migrate -- --prefix=patients/
-   ```
-3. Tinjau manifest: jumlah `planned`, `identical`, `conflict`, total byte.
-4. Eksekusi dengan approval:
-   ```bash
-   pnpm r2:migrate -- --execute --approval "CHG-XXX" --prefix=patients/
-   ```
-5. Verifikasi checksum seluruh objek:
-   ```bash
-   pnpm r2:migrate -- --verify-only \
-     --manifest artifacts/r2-migration/manifests/<file>.json \
-     --against-source
-   ```
-6. Verifikasi referensi database:
-   ```bash
-   pnpm r2:verify-references -- --confirm
-   ```
-7. Hentikan upload sementara, ulangi dry-run + final sync.
-8. Cutover setelah semua PASS dan approval production.
+Konsekuensi:
 
-Jaminan script:
-
-- Object key tidak diubah.
-- Metadata `Content-Type`, `Cache-Control`, `Content-Disposition`,
-  `Content-Encoding`, `Content-Language`, `Expires`, dan `x-amz-meta-*`
-  dipertahankan.
-- Tidak ada panggilan DELETE.
-- Target yang identik dilewati.
-- Target yang berbeda menjadi `conflict` dan tidak ditimpa tanpa `--overwrite`.
-- Objek target yang tidak ada di sumber tidak dihapus.
-- Batas aman default: 20.000 objek / 50 GiB; bisa dinaikkan eksplisit.
-- Eksekusi tanpa `--approval` ditolak.
-
-Status saat ini: **BLOCKED** — `R2_SOURCE_*` belum tersedia. Dry-run yang
-dijalankan berhenti dengan aman dan tidak menulis apa pun:
-
-```text
-Migrasi R2 gagal: Konfigurasi belum lengkap:
-R2_SOURCE_ACCOUNT_ID, R2_SOURCE_ACCESS_KEY_ID,
-R2_SOURCE_SECRET_ACCESS_KEY, R2_SOURCE_BUCKET_NAME
-```
+- Dokumen lama yang masih direferensikan `patient_documents.storage_key` tidak
+  akan tersedia di bucket baru. Jika database production memiliki referensi
+  lama, unduhan akan gagal.
+- Bukti pada environment kerja: 0 referensi dokumen, 0 objek target. Ini bukan
+  bukti untuk database production.
+- Sebelum cutover, jalankan:
+  ```bash
+  pnpm r2:verify-references -- --confirm
+  ```
+  Target hasil: 0 referensi rusak. Jika ada referensi lama, putuskan apakah
+  dokumen diarsipkan (soft archive) atau dibiarkan tidak dapat diunduh; jangan
+  hard delete data klinis.
+- Bucket lama tidak dihapus dan tidak diubah. Jangan menghapusnya tanpa
+  persetujuan baru.
+- Script `scripts/r2/migrate.ts` dan variabel `R2_SOURCE_*` tetap tersedia
+  sebagai tooling opsional, tetapi **tidak dijalankan** pada keputusan ini.
 
 ## 9. Cutover dan rollback
 
 ### Cutover
 
-1. Maintenance window singkat; hentikan upload.
-2. Final sync + verifikasi checksum.
-3. Ganti environment production Vercel ke akun/bucket baru.
-4. Redeploy.
-5. `pnpm r2:verify -- --write --presign`
-6. `pnpm r2:verify-references -- --confirm`
-7. Uji manual sintetis: upload, pratinjau PNG/PDF, unduh, arsip.
-8. Uji role: ADMIN, THERAPIST assigned/unassigned, USER owned/non-owned/internal.
-9. Buka upload; pantau error rate.
+1. Pastikan database production tidak memiliki referensi dokumen yang
+   mengharapkan objek dari bucket lama.
+2. Ganti environment production Vercel ke akun/bucket baru.
+3. Redeploy.
+4. `pnpm r2:verify -- --write --presign`
+5. `pnpm r2:verify-references -- --confirm`
+6. Uji manual sintetis: upload, pratinjau PNG/PDF, unduh, arsip.
+7. Uji role: ADMIN, THERAPIST assigned/unassigned, USER owned/non-owned/internal.
+8. Pantau error rate.
 
 ### Rollback
 
@@ -220,9 +196,10 @@ R2_SOURCE_SECRET_ACCESS_KEY, R2_SOURCE_BUCKET_NAME
 3. `pnpm r2:verify -- --write` pada bucket lama.
 4. `pnpm r2:verify-references -- --confirm`.
 
-Bucket lama tidak dihapus dan objek lama tidak diubah. Jika sudah ada upload
-baru setelah cutover, jalankan copy terbalik dengan approval terpisah. Rollback
-belum diuji live karena kredensial akun lama belum tersedia — status **BLOCKED**.
+Bucket lama tidak dihapus dan objek lama tidak diubah. Karena tidak ada
+migrasi, rollback ke bucket lama tidak akan menampilkan dokumen yang diunggah
+setelah cutover. Jangan menghapus bucket baru. Rollback live belum diuji sampai
+environment production diakses dan disetujui — status **BLOCKED**.
 
 ## 10. Audit keamanan
 
@@ -264,7 +241,7 @@ Residual risk:
 | `pnpm build` | exit 0 (isolated copy; dev server user tidak dihentikan) | PASS |
 | `pnpm r2:verify -- --write --presign` | 16 PASS, 1 N/A | PASS |
 | `pnpm r2:verify-references -- --confirm` | 0 referensi, 0 gagal | PASS |
-| `pnpm r2:migrate -- --prefix=patients/` | exit 2, BLOCKED tanpa source credentials | BLOCKED |
+| Migrasi bucket lama | Tidak dijalankan — keputusan pemilik | N/A |
 | Client bundle secret scan | 0 kemunculan | PASS |
 | Source secret scan | 0 kemunculan | PASS |
 
@@ -307,14 +284,14 @@ Tidak menampilkan credential, Account ID, atau data pasien.
 | AC-R12 | Credential di client bundle | 0 | PASS | Scan `.next/static` + server: 0 |
 | AC-R13 | Hardcoded production credentials | 0 | PASS | Scan source: 0 |
 | AC-R14 | Duplicate storage service | 0 | PASS | Hanya 1 `AwsClient` |
-| AC-R15 | Referensi dokumen rusak | 0 | BLOCKED | DB lokal 0/0; DB production belum diverifikasi |
-| AC-R16 | Objek hilang setelah migrasi | 0 | BLOCKED | Migrasi belum dijalankan |
-| AC-R17 | Integritas file setelah migrasi | 0 mismatch | BLOCKED | Verifikasi pasca-migrasi belum ada objek |
-| AC-R18 | Endpoint akun lama setelah cutover | 0 | BLOCKED | Cutover belum dilakukan |
+| AC-R15 | Referensi dokumen rusak | 0 | BLOCKED | DB kerja 0/0; DB production belum diverifikasi. Bucket baru kosong. |
+| AC-R16 | Objek hilang setelah migrasi | 0 | N/A | Tidak ada migrasi; bucket baru sengaja kosong |
+| AC-R17 | Integritas file setelah migrasi | 0 mismatch | N/A | Tidak ada objek yang dimigrasikan |
+| AC-R18 | Endpoint akun lama setelah cutover | 0 | BLOCKED | Cutover production belum dilakukan |
 | AC-R19 | Regresi fitur dokumen | 0 | PASS | 193 test + build; UI e2e tidak dijalankan |
 | AC-R20 | Regresi seluruh role | 0 | PASS | Test policy/otorisasi lulus |
 | AC-R21 | Penghapusan production tanpa approval | 0 | PASS | Tidak ada delete production; script tanpa DELETE |
-| AC-R22 | Rollback strategy | Terdokumentasi & terverifikasi | BLOCKED | Dokumen lengkap; verifikasi live butuh akun lama |
+| AC-R22 | Rollback strategy | Terdokumentasi & terverifikasi | BLOCKED | Dokumen lengkap; drill production belum dilakukan |
 | AC-R23 | Linting | Exit 0 | PASS | `pnpm lint` |
 | AC-R24 | Type checking | Exit 0 | PASS | `pnpm typecheck` |
 | AC-R25 | Related automated testing | 100% PASS | PASS | 193/193 |
@@ -324,24 +301,24 @@ Tidak menampilkan credential, Account ID, atau data pasien.
 
 | # | Severity | Urgency | Isu | Status | Tindakan |
 |---|---|---|---|---|---|
-| 1 | Critical | High | Objek bucket lama belum diinventarisasi | BLOCKED | Sediakan `R2_SOURCE_*`, lalu dry-run |
-| 2 | Critical | High | Migrasi & verifikasi checksum belum dijalankan | BLOCKED | Setelah #1 dan approval |
-| 3 | Critical | High | Cutover Vercel production belum dilakukan | BLOCKED | Perlu approval pemilik |
-| 4 | High | High | Referensi dokumen database production belum diverifikasi | BLOCKED | Jalankan `r2:verify-references` di production |
-| 5 | Medium | Medium | Rollback reverse-sync belum diuji live | BLOCKED | Uji setelah kedua akun tersedia |
-| 6 | Medium | Low | MIME belum diverifikasi via magic bytes | OPEN | Peningkatan keamanan terpisah |
-| 7 | Low | Low | Celah objek yatim bila proses crash setelah upload | OPEN | Cleanup best-effort sudah ada; pertimbangkan status pending |
-| 8 | Low | Low | Scope token, public access, versioning dashboard belum diaudit | NOT TESTED | Attestation operator Cloudflare |
+| 1 | Critical | High | Bucket baru kosong; dokumen lama di DB production (jika ada) tidak akan tersedia | BLOCKED | Verifikasi referensi production; putuskan soft archive/pengecualian |
+| 2 | Critical | High | Cutover Vercel production belum dilakukan | BLOCKED | Perlu approval pemilik |
+| 3 | High | High | Referensi dokumen database production belum diverifikasi | BLOCKED | Jalankan `r2:verify-references` di production |
+| 4 | Medium | Medium | Rollback production belum diuji live | BLOCKED | Uji setelah environment production diakses |
+| 5 | Medium | Low | MIME belum diverifikasi via magic bytes | OPEN | Peningkatan keamanan terpisah |
+| 6 | Low | Low | Celah objek yatim bila proses crash setelah upload | OPEN | Cleanup best-effort sudah ada; pertimbangkan status pending |
+| 7 | Low | Low | Scope token, public access, versioning dashboard belum diaudit | NOT TESTED | Attestation operator Cloudflare |
 
 ## 15. Approval yang diperlukan
 
 Pekerjaan berikut **tidak** dijalankan dan memerlukan persetujuan eksplisit:
 
-1. Migrasi objek dari bucket lama ke `haftafisio-documents`.
-2. Final sync dan cutover environment Vercel production.
-3. Perubahan/penghapusan environment R2 lama di Vercel.
-4. Penghapusan bucket lama (tidak disarankan sampai masa rollback selesai).
-5. Aktivasi lifecycle/versioning yang memengaruhi retensi dokumen medis.
+1. Cutover environment Vercel production ke akun/bucket baru.
+2. Perubahan/penghapusan environment R2 lama di Vercel.
+3. Penghapusan bucket lama (tidak disarankan sampai masa rollback selesai).
+4. Aktivasi lifecycle/versioning yang memengaruhi retensi dokumen medis.
+5. Keputusan soft archive/pengecualian jika database production masih memiliki
+   referensi dokumen lama. Tidak ada migrasi data yang akan dijalankan.
 
 ## 16. Batasan laporan
 
@@ -355,6 +332,7 @@ Pekerjaan berikut **tidak** dijalankan dan memerlukan persetujuan eksplisit:
   verifikasi dilakukan pada kontrak storage/API dan test otorisasi otomatis.
 
 **Kesimpulan:** fondasi R2 baru, keamanan akses, integritas objek sintetis, dan
-kualitas kode sudah terverifikasi. Pekerjaan **belum selesai** sampai migrasi
-data, verifikasi referensi production, cutover, dan rollback drill disetujui dan
-dijalankan.
+kualitas kode sudah terverifikasi. Bucket baru sengaja kosong dan tidak ada
+migrasi data. Pekerjaan **belum selesai** sampai referensi dokumen production
+diverifikasi, cutover production disetujui, dan rollback drill diuji. Bucket
+lama tetap utuh sebagai arsip/rollback.
