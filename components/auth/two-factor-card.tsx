@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/components/ui/toast';
 import { authClient } from '@/lib/auth/client';
@@ -166,9 +167,9 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
               <form onSubmit={beginEnable} method="post" className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="mfa-password">Kata Sandi</Label>
-                  <Input
+                  <PasswordInput
                     id="mfa-password"
-                    type="password"
+                    autoComplete="current-password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     required
@@ -255,9 +256,9 @@ export function TwoFactorCard({ enabled }: { enabled: boolean }) {
               <form onSubmit={confirmDisable} method="post" className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="mfa-disable-password">Kata Sandi</Label>
-                  <Input
+                  <PasswordInput
                     id="mfa-disable-password"
-                    type="password"
+                    autoComplete="current-password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     required

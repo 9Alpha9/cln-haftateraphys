@@ -378,8 +378,12 @@
     @apply rounded-xl bg-[var(--hafta-50)];
   }
 
-  /* Area sentuh minimum 44px tanpa mengubah ukuran visual tombol ikon. */
-  .tap-target {
+  /* Area sentuh minimum 44px tanpa mengubah ukuran visual tombol ikon.
+     Spesifisitas sengaja diturunkan lewat `:where()` agar utilitas posisi
+     (`absolute`, `fixed`, `sticky`) pada elemen tetap menang. Tanpa ini,
+     `position: relative` menimpa `absolute` dan tombol ikon (mis. toggle
+     kata sandi) keluar dari input lalu jatuh di aliran normal. */
+  :where(.tap-target) {
     position: relative;
   }
 

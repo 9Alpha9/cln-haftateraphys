@@ -337,6 +337,10 @@ components/auth/
 
 Avoid creating one generic mega-form that conditionally handles every auth route if it harms clarity.
 
+`PasswordField.tsx` hanya menyusun label, hint, deskripsi, dan indikator kekuatan.
+Kontrol kata sandi serta toggle Eye/EyeOff berasal dari komponen global
+`components/ui/password-input.tsx` dan tidak boleh diduplikasi di halaman.
+
 ## 11. Server-side authorization post-auth
 
 Authentication success is not authorization.

@@ -1,8 +1,9 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { AlertCircle, Check, Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, Check } from 'lucide-react';
 import { Label } from '@/components/ui/label';
+import { PasswordInput } from '@/components/ui/password-input';
 import { FieldError } from '@/components/auth/auth-alert';
 import { cn } from '@/lib/utils';
 import {
@@ -64,7 +65,6 @@ export function PasswordField({
   defaultValue,
   showStrength = false,
 }: PasswordFieldProps) {
-  const [visible, setVisible] = useState(false);
   const [value, setValue] = useState(defaultValue ?? '');
   const descriptionId = useId();
   const strengthId = useId();
@@ -96,45 +96,28 @@ export function PasswordField({
         </Label>
         {hint}
       </div>
-      <div className="relative">
-        <input
-          id={id}
-          name={name}
-          type={visible ? 'text' : 'password'}
-          placeholder={placeholder}
-          required={required}
-          autoComplete={autoComplete}
-          disabled={disabled}
-          defaultValue={defaultValue}
-          onChange={(event) => {
-            if (showStrength) setValue(event.target.value);
-            onChange?.();
-          }}
-          aria-invalid={Boolean(error)}
-          aria-describedby={describedBy || undefined}
-          aria-errormessage={error ? errorId : undefined}
-          className={cn(
-            'h-12 w-full rounded-xl border bg-white px-4 pr-12 text-base text-[var(--hafta-950)] placeholder:text-sm placeholder:text-stone-400 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm',
-            error
-              ? 'border-[var(--hafta-red-400)] bg-[var(--hafta-red-50)]/40 focus:border-[var(--hafta-red-500)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-red-200)]/50'
-              : 'border-stone-300 hover:border-stone-400 focus:border-input-focus focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-input-ring'
-          )}
-        />
-        <button
-          type="button"
-          onClick={() => setVisible((current) => !current)}
-          aria-label={visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-          aria-pressed={visible}
-          tabIndex={-1}
-          className="tap-target absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hafta-org-300)]"
-        >
-          {visible ? (
-            <EyeOff className="size-4" aria-hidden="true" />
-          ) : (
-            <Eye className="size-4" aria-hidden="true" />
-          )}
-        </button>
-      </div>
+      <PasswordInput
+        id={id}
+        name={name}
+        placeholder={placeholder}
+        required={required}
+        autoComplete={autoComplete}
+        disabled={disabled}
+        defaultValue={defaultValue}
+        onChange={(event) => {
+          if (showStrength) setValue(event.target.value);
+          onChange?.();
+        }}
+        aria-invalid={Boolean(error)}
+        aria-describedby={describedBy || undefined}
+        aria-errormessage={error ? errorId : undefined}
+        className={cn(
+          'h-12 rounded-xl pl-4 pr-12 text-base placeholder:text-sm placeholder:text-stone-400 sm:text-sm',
+          error
+            ? 'bg-[var(--hafta-red-50)]/40 aria-invalid:border-[var(--hafta-red-400)] aria-invalid:focus-visible:border-[var(--hafta-red-500)] aria-invalid:ring-4 aria-invalid:ring-[var(--hafta-red-200)]/50'
+            : 'border-stone-300 hover:border-stone-400',
+        )}
+      />
 
       {strength ? (
         <div id={strengthId} className="space-y-1.5 pt-1">
