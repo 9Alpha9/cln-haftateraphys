@@ -1,10 +1,10 @@
 'use client';
 
-import { useTransition, useState } from 'react';
+import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Label } from '@/components/ui/label';
 import { AppSelect } from '@/components/ui/app-select';
 import { useToast } from '@/components/ui/toast';
@@ -19,7 +19,6 @@ const STAFF_ROLES = [
 
 export function CreateUserForm({ canCreateStaffAccounts }: { canCreateStaffAccounts: boolean }) {
   const [pending, startTransition] = useTransition();
-  const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   const { showToast } = useToast();
 
@@ -78,30 +77,15 @@ export function CreateUserForm({ canCreateStaffAccounts }: { canCreateStaffAccou
         </div>
         <div className="space-y-2">
           <Label htmlFor="password">Password</Label>
-          <div className="relative">
-            <Input
-              id="password"
-              name="password"
-              type={showPassword ? 'text' : 'password'}
-              required
-              minLength={12}
-              placeholder="Minimal 12 karakter"
-              disabled={pending}
-              className="h-10 pr-10"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-foreground transition-colors"
-              tabIndex={-1}
-            >
-              {showPassword ? (
-                <EyeOff className="h-4 w-4" />
-              ) : (
-                <Eye className="h-4 w-4" />
-              )}
-            </button>
-          </div>
+          <PasswordInput
+            id="password"
+            name="password"
+            required
+            minLength={12}
+            placeholder="Minimal 12 karakter"
+            disabled={pending}
+            className="h-10"
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="phone">Telepon (opsional)</Label>
