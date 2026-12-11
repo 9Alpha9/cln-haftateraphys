@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { KeyRound, Eye, EyeOff } from 'lucide-react';
+import { KeyRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { PasswordInput } from '@/components/ui/password-input';
 import { toast } from 'sonner';
 import { authClient } from '@/lib/auth/client';
 import { notifyPasswordChanged } from '@/server/actions/security';
@@ -13,9 +14,6 @@ export function ChangePasswordForm() {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [showCurrent, setShowCurrent] = useState(false);
-  const [showNew, setShowNew] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -54,73 +52,49 @@ export function ChangePasswordForm() {
   return (
     <form onSubmit={submit} className="space-y-4" data-testid="change-password-form">
       <div className="space-y-3">
-        <span className="text-sm font-medium">Kata sandi saat ini</span>
-        <div className="relative">
-          <Input
-            type={showCurrent ? 'text' : 'password'}
-            autoComplete="current-password"
-            placeholder="Masukkan kata sandi Anda saat ini"
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            disabled={pending}
-            required
-            className="h-10 pr-10"
-          />
-          <button
-            type="button"
-            onClick={() => setShowCurrent(!showCurrent)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-foreground transition-colors"
-            tabIndex={-1}
-          >
-            {showCurrent ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </button>
-        </div>
+        <Label htmlFor="current-password" className="text-sm font-medium">
+          Kata sandi saat ini
+        </Label>
+        <PasswordInput
+          id="current-password"
+          autoComplete="current-password"
+          placeholder="Masukkan kata sandi Anda saat ini"
+          value={currentPassword}
+          onChange={(e) => setCurrentPassword(e.target.value)}
+          disabled={pending}
+          required
+          className="h-10"
+        />
       </div>
       <div className="space-y-3">
-        <span className="text-sm font-medium">Kata sandi baru</span>
-        <div className="relative">
-          <Input
-            type={showNew ? 'text' : 'password'}
-            autoComplete="new-password"
-            placeholder="Buat kata sandi baru yang kuat"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            disabled={pending}
-            required
-            className="h-10 pr-10"
-          />
-          <button
-            type="button"
-            onClick={() => setShowNew(!showNew)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-foreground transition-colors"
-            tabIndex={-1}
-          >
-            {showNew ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </button>
-        </div>
+        <Label htmlFor="new-password" className="text-sm font-medium">
+          Kata sandi baru
+        </Label>
+        <PasswordInput
+          id="new-password"
+          autoComplete="new-password"
+          placeholder="Buat kata sandi baru yang kuat"
+          value={newPassword}
+          onChange={(e) => setNewPassword(e.target.value)}
+          disabled={pending}
+          required
+          className="h-10"
+        />
       </div>
       <div className="space-y-3">
-        <span className="text-sm font-medium">Konfirmasi kata sandi baru</span>
-        <div className="relative">
-          <Input
-            type={showConfirm ? 'text' : 'password'}
-            autoComplete="new-password"
-            placeholder="Ulangi kata sandi baru untuk konfirmasi"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            disabled={pending}
-            required
-            className="h-10 pr-10"
-          />
-          <button
-            type="button"
-            onClick={() => setShowConfirm(!showConfirm)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-foreground transition-colors"
-            tabIndex={-1}
-          >
-            {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </button>
-        </div>
+        <Label htmlFor="confirm-new-password" className="text-sm font-medium">
+          Konfirmasi kata sandi baru
+        </Label>
+        <PasswordInput
+          id="confirm-new-password"
+          autoComplete="new-password"
+          placeholder="Ulangi kata sandi baru untuk konfirmasi"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          disabled={pending}
+          required
+          className="h-10"
+        />
       </div>
       <Button type="submit" disabled={pending} className="h-11">
         <KeyRound className="h-4 w-4" aria-hidden="true" />

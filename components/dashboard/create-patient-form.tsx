@@ -3,11 +3,12 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { GlobalSlideOver } from '@/components/ui/global-slide-over';
-import { Loader2, UserPlus, ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { Loader2, UserPlus, ArrowLeft } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Label } from '@/components/ui/label';
 import { AppSelect } from '@/components/ui/app-select';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { createPatientFromUser } from '@/server/actions/patients';
 import { createUser } from '@/server/actions/create-user';
 import { cn } from '@/lib/utils';
@@ -39,7 +40,6 @@ export function CreatePatientForm({
   const [newEmail, setNewEmail] = useState('');
   const [newPhone, setNewPhone] = useState('');
   const [newPassword, setNewPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [nameError, setNameError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
@@ -268,27 +268,20 @@ export function CreatePatientForm({
             </div>
             <div className="space-y-1">
               <Label htmlFor="create-password">Kata sandi (minimal 12 karakter)</Label>
-              <div className="relative flex items-center">
-                <Input
-                  id="create-password"
-                  type={showPassword ? 'text' : 'password'}
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className={cn(
-                    'text-xs sm:text-sm border rounded-xl p-2.5 pr-10',
-                    passwordError ? 'border-red-500 focus:ring-red-500' : 'border-border focus:border-[var(--hafta-400)]'
-                  )}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-2 my-auto p-1 text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
+              <PasswordInput
+                id="create-password"
+                autoComplete="new-password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="••••••••••••"
+                aria-invalid={Boolean(passwordError)}
+                className={cn(
+                  'text-xs sm:text-sm rounded-xl py-2.5 pl-2.5',
+                  passwordError
+                    ? 'aria-invalid:border-red-500 aria-invalid:focus-visible:border-red-500 aria-invalid:ring-4 aria-invalid:ring-red-200'
+                    : 'border-border focus:border-[var(--hafta-400)]'
+                )}
+              />
               {passwordError && <p className="text-[11px] text-red-600">{passwordError}</p>}
             </div>
             <p className="text-[11px] text-muted-foreground">
