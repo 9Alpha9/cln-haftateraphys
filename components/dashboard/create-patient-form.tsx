@@ -270,13 +270,16 @@ export function CreatePatientForm({
               <Label htmlFor="create-password">Kata sandi (minimal 12 karakter)</Label>
               <PasswordInput
                 id="create-password"
+                autoComplete="new-password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="••••••••••••"
                 aria-invalid={Boolean(passwordError)}
                 className={cn(
                   'text-xs sm:text-sm rounded-xl py-2.5 pl-2.5',
-                  passwordError ? 'border-red-500 focus:ring-red-500' : 'border-border focus:border-[var(--hafta-400)]'
+                  passwordError
+                    ? 'aria-invalid:border-red-500 aria-invalid:focus-visible:border-red-500 aria-invalid:ring-4 aria-invalid:ring-red-200'
+                    : 'border-border focus:border-[var(--hafta-400)]'
                 )}
               />
               {passwordError && <p className="text-[11px] text-red-600">{passwordError}</p>}

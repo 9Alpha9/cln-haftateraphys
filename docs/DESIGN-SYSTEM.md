@@ -343,6 +343,9 @@ Aturan:
   (`components/ui/input.tsx`, `textarea.tsx`, `select.tsx`, `date-picker.tsx`).
   Consumer **tidak** menulis ulang `focus:border-*` / `focus-visible:ring-*` /
   `focus:ring-*` untuk kontrol teks.
+- Seluruh input kata sandi memakai komponen global
+  `components/ui/password-input.tsx`. Toggle Eye/EyeOff berada di dalam field
+  (aksi trailing) dan tidak boleh diduplikasi di halaman/feature.
 - Komponen global `components/ui/label.tsx` **wajib** merender elemen
   `<label>` dan meneruskan `htmlFor`; jangan memakai `<span>` sebagai label
   form karena menghilangkan asosiasi programatik untuk screen reader.

@@ -82,6 +82,7 @@ export function CreateUserForm({ canCreateStaffAccounts }: { canCreateStaffAccou
             name="password"
             required
             minLength={12}
+            autoComplete="new-password"
             placeholder="Minimal 12 karakter"
             disabled={pending}
             className="h-10"

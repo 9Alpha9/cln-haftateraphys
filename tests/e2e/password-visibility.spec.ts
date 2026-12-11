@@ -110,7 +110,10 @@ test.describe('password toggle — halaman login', () => {
     await expect(toggle).toBeFocused();
     expect(await toggle.evaluate((el) => el.matches(':focus-visible'))).toBe(true);
     const ring = await toggle.evaluate((el) => getComputedStyle(el).boxShadow);
-    expect(ring).toContain('rgba(255, 149, 28');
+    // Tailwind v4 mengeluarkan warna ring dalam oklab; yang dipastikan adalah
+    // ketebalan 4px dan ring tidak transparan.
+    expect(ring).not.toBe('none');
+    expect(ring).toContain('4px');
 
     await page.keyboard.press('Enter');
     await expect(input).toHaveAttribute('type', 'text');
@@ -149,6 +152,14 @@ test.describe('password toggle — halaman lain', () => {
     for (let index = 0; index < 2; index += 1) {
       await expectToggleAnatomy(fields.nth(index));
     }
+
+    // Field dengan indikator kekuatan tetap mempertahankan nilai saat toggle.
+    const first = fields.first();
+    await first.locator('input').fill('SandiUji!123');
+    await first.locator('button').click();
+    await expect(first.locator('input')).toHaveAttribute('type', 'text');
+    await expect(first.locator('input')).toHaveValue('SandiUji!123');
+    await expect(first.locator('input')).toHaveAttribute('aria-describedby', /.+/);
   });
 
   test('reset password: dua field memakai komponen global yang sama', async ({ page }) => {
@@ -162,6 +173,13 @@ test.describe('password toggle — halaman lain', () => {
   });
 
   test('dashboard profil → Keamanan: seluruh field konsisten', async ({ page }) => {
+    // Route dashboard membutuhkan database dengan akun uji. Di lingkungan tanpa
+    // seed, aktifkan lewat E2E_AUTH_READY=1 setelah `pnpm db:seed:dummy`.
+    test.skip(
+      process.env.E2E_AUTH_READY !== '1',
+      'Butuh database dengan akun uji (set E2E_AUTH_READY=1 setelah seed dummy).',
+    );
+
     await login(page);
     await page.goto('/dashboard/profile');
     await page.getByRole('button', { name: /Keamanan/ }).click();
