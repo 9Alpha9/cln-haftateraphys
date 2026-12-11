@@ -1,6 +1,6 @@
 # Cloudflare R2 — Audit, Konfigurasi, dan Runbook Migrasi
 
-Status: **implementasi siap; verifikasi live menunggu credentials akun baru**
+Status: **konfigurasi + bucket target PASS; migrasi data production BLOCKED**
 Versi: 1.0.0
 Tanggal: 2026-12-12
 
@@ -229,10 +229,21 @@ tidak pernah menyentuh key pasien.
 
 ## 10. Status verifikasi live
 
-Lihat `artifacts/r2-migration/R2-MIGRATION-REPORT.md`. Pekerjaan **belum boleh
-dinyatakan selesai** bila:
+Lihat `artifacts/r2-migration/R2-MIGRATION-REPORT.md`.
 
-- credentials akun baru belum tersedia;
-- `pnpm r2:verify -- --write` belum PASS;
-- referensi database belum diverifikasi;
-- cutover production belum disetujui pemilik proyek.
+Sudah PASS:
+
+- koneksi ke bucket `haftafisio-documents`;
+- upload, metadata, download, checksum, delete objek sintetis;
+- penolakan akses publik dan presigned URL kedaluwarsa;
+- lint, typecheck, test, dan production build.
+
+Masih BLOCKED:
+
+- inventaris objek bucket lama (`R2_SOURCE_*` belum tersedia);
+- migrasi + verifikasi checksum seluruh objek;
+- verifikasi referensi database production;
+- cutover production dan rollback drill (butuh persetujuan pemilik).
+
+Pekerjaan **belum boleh dinyatakan selesai** sampai seluruh item BLOCKED di
+atas diselesaikan dan disetujui.

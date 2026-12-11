@@ -25,7 +25,7 @@
   **BLOCKED**.
 - **Cutover production belum dilakukan.** Environment Vercel production tidak
   diakses/diubah. Ini memerlukan persetujuan eksplisit pemilik proyek.
-- Lint, typecheck, 191 test, dan production build lulus (exit code 0).
+- Lint, typecheck, 193 test, dan production build lulus (exit code 0).
 
 ## 2. Lingkup dan environment
 
@@ -108,7 +108,7 @@ Tidak ada `NEXT_PUBLIC_R2_*`. Variabel migrasi tidak boleh diisi di runtime Verc
 | `scripts/r2/verify.ts` | Uji live sintetis: PUT/HEAD/GET/SHA-256/public probe/presign/delete |
 | `scripts/r2/migrate.ts` | CLI copy bucket lama → baru; dry-run default; butuh `--approval` |
 | `scripts/r2/verify-references.ts` | Verifikasi `patient_documents.storage_key` (read-only) |
-| `tests/storage/r2-migration.test.ts` | 12 test unit untuk encoding, XML, keputusan copy, redaksi, checksum |
+| `tests/storage/r2-migration.test.ts` | 14 test unit untuk encoding, XML, keputusan copy, redaksi, checksum |
 | `docs/R2-STORAGE-MIGRATION.md` | Runbook konfigurasi, migrasi, cutover, rollback |
 | `docs/SECURITY.md` | Klarifikasi unduhan terproteksi / presigned short-lived |
 | `docs/ARCHITECTURE.md` | Klarifikasi akses storage server-side |
@@ -260,7 +260,7 @@ Residual risk:
 |---|---|---|
 | `pnpm lint` | exit 0, tanpa error | PASS |
 | `pnpm typecheck` | exit 0 | PASS |
-| `pnpm test` | 22 file, 191 test lulus | PASS |
+| `pnpm test` | 22 file, 193 test lulus | PASS |
 | `pnpm build` | exit 0 (isolated copy; dev server user tidak dihentikan) | PASS |
 | `pnpm r2:verify -- --write --presign` | 16 PASS, 1 N/A | PASS |
 | `pnpm r2:verify-references -- --confirm` | 0 referensi, 0 gagal | PASS |
@@ -311,13 +311,13 @@ Tidak menampilkan credential, Account ID, atau data pasien.
 | AC-R16 | Objek hilang setelah migrasi | 0 | BLOCKED | Migrasi belum dijalankan |
 | AC-R17 | Integritas file setelah migrasi | 0 mismatch | BLOCKED | Verifikasi pasca-migrasi belum ada objek |
 | AC-R18 | Endpoint akun lama setelah cutover | 0 | BLOCKED | Cutover belum dilakukan |
-| AC-R19 | Regresi fitur dokumen | 0 | PASS | 191 test + build; UI e2e tidak dijalankan |
+| AC-R19 | Regresi fitur dokumen | 0 | PASS | 193 test + build; UI e2e tidak dijalankan |
 | AC-R20 | Regresi seluruh role | 0 | PASS | Test policy/otorisasi lulus |
 | AC-R21 | Penghapusan production tanpa approval | 0 | PASS | Tidak ada delete production; script tanpa DELETE |
 | AC-R22 | Rollback strategy | Terdokumentasi & terverifikasi | BLOCKED | Dokumen lengkap; verifikasi live butuh akun lama |
 | AC-R23 | Linting | Exit 0 | PASS | `pnpm lint` |
 | AC-R24 | Type checking | Exit 0 | PASS | `pnpm typecheck` |
-| AC-R25 | Related automated testing | 100% PASS | PASS | 191/191 |
+| AC-R25 | Related automated testing | 100% PASS | PASS | 193/193 |
 | AC-R26 | Production build | Exit 0 | PASS | Isolated build `BUILD_EXIT=0` |
 
 ## 14. Unresolved issues

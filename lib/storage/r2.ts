@@ -73,6 +73,9 @@ export function resolveR2Endpoint(accountId: string, explicitEndpoint?: string) 
   if (parsed.search || parsed.hash) {
     throw new Error('R2_ENDPOINT tidak boleh memuat query atau fragment.');
   }
+  if (parsed.username || parsed.password) {
+    throw new Error('R2_ENDPOINT tidak boleh memuat credential.');
+  }
 
   return endpoint;
 }

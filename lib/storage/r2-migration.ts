@@ -195,7 +195,33 @@ async function copyOne(params: {
       return { ...entry, targetEtag: targetHead.etag, status: 'identical' };
     }
     if (decision === 'conflict') {
-      return { ...entry, targetEtag: targetHead.etag, status: 'conflict' };
+      // ETag multipart tidak selalu MD5. Bandingkan byte sebenarnya sebelum
+      // menyatakan konflik agar final sync tidak menghasilkan false positive.
+      const [sourceResponse, targetResponse] = await Promise.all([
+        getObjectFrom(source, entry.key),
+        getObjectFrom(target, entry.key),
+      ]);
+      const [sourceHash, targetHash] = await Promise.all([
+        sourceResponse.arrayBuffer().then(sha256Hex),
+        targetResponse.arrayBuffer().then(sha256Hex),
+      ]);
+      if (sourceHash === targetHash) {
+        return {
+          ...entry,
+          sourceSha256: sourceHash,
+          targetSha256: targetHash,
+          targetEtag: targetHead.etag,
+          status: 'identical',
+        };
+      }
+      return {
+        ...entry,
+        sourceSha256: sourceHash,
+        targetSha256: targetHash,
+        targetEtag: targetHead.etag,
+        status: 'conflict',
+        error: 'Objek target sudah ada dengan checksum berbeda.',
+      };
     }
   }
 

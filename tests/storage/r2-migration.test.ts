@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { encodeObjectKey, extractPreservedHeaders, parseListObjectsXml } from '@/lib/storage/r2';
+import {
+  encodeObjectKey,
+  extractPreservedHeaders,
+  parseListObjectsXml,
+  resolveR2Endpoint,
+} from '@/lib/storage/r2';
 import {
   decideCopy,
   normalizeEtag,
@@ -18,6 +23,21 @@ describe('R2 object key encoding', () => {
     expect(encodeObjectKey('patients/abc/ruang#1?.png')).toBe(
       'patients/abc/ruang%231%3F.png',
     );
+  });
+});
+
+describe('resolveR2Endpoint', () => {
+  it('menurunkan endpoint dari Account ID dan menerima override tanpa slash akhir', () => {
+    expect(resolveR2Endpoint('abc123')).toBe('https://abc123.r2.cloudflarestorage.com');
+    expect(resolveR2Endpoint('abc123', 'https://storage.example.test/')).toBe(
+      'https://storage.example.test',
+    );
+  });
+
+  it('menolak endpoint dengan credential, query, atau fragment', () => {
+    expect(() => resolveR2Endpoint('abc123', 'https://user:pass@storage.example.test')).toThrow();
+    expect(() => resolveR2Endpoint('abc123', 'https://storage.example.test?x=1')).toThrow();
+    expect(() => resolveR2Endpoint('abc123', 'https://storage.example.test#x')).toThrow();
   });
 });
 
