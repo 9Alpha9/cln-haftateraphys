@@ -122,7 +122,9 @@ When document upload is enabled:
 - never trust original extension;
 - malware scanning strategy for production if feasible;
 - do not execute uploaded content;
-- signed, short-lived download URL after authorization;
+- download hanya setelah authorization, melalui endpoint server terproteksi
+  (streaming) atau signed URL berumur pendek bila benar-benar diperlukan;
+- jangan menyimpan URL bertanda tangan yang akan kedaluwarsa di database;
 - no public directory listing;
 - audit sensitive downloads where policy requires.
 
