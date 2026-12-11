@@ -1,0 +1,127 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>10 — Prioritized Remediation Roadmap</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, Arial, sans-serif; color:#231c14; font-size:10.2pt; line-height:1.55; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing:-.02em; }
+h2 { font-size: 15pt; margin: 0 0 8px; color:#181700; border-left:4px solid #ff951c; padding-left:10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+p { margin: 7px 0; }
+.muted { color:#7f6f5e; }
+.small { font-size:8.6pt; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:8.4pt; background:#faf7f2; padding:1px 4px; border-radius:4px; }
+.cover { min-height: 240mm; display:flex; flex-direction:column; justify-content:space-between; border-top:10px solid #ff951c; padding:26mm 0 0; }
+.cover .eyebrow { font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#7f4100; font-weight:700; }
+.cover h1 { margin-top:10px; max-width: 150mm; }
+.cover .sub { font-size:13pt; color:#5e5044; max-width:150mm; margin-top:10px; }
+.cover .meta { margin-top: 22mm; }
+.cover .stamp { display:inline-block; margin-top:16mm; padding:8px 14px; border:1px solid #ffd093; border-radius:999px; color:#7f4100; font-weight:700; font-size:9pt; }
+.cover .foot { border-top:1px solid #e7e5e4; padding-top:8px; color:#8a8175; font-size:8.5pt; }
+.toc { margin: 8px 0 0; padding:0; list-style:none; columns:2; column-gap: 16mm; }
+.toc li { padding:4px 0; border-bottom:1px dotted #e7e5e4; break-inside:avoid; }
+.toc b { color:#7f4100; }
+.section { break-before: page; }
+.section:first-of-type { break-before: auto; }
+.badge { display:inline-block; color:#fff; font-weight:800; font-size:8pt; padding:2px 7px; border-radius:999px; letter-spacing:.03em; }
+.chip { display:inline-block; font-size:8pt; font-weight:600; border-radius:999px; padding:2px 7px; margin-left:4px; }
+.chip.ok { background:#e8f5e9; color:#1b5e20; }
+.chip.warn { background:#fff3e0; color:#8a4b00; }
+.tbl { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:8.8pt; }
+.tbl th { background:#faf5ed; color:#5e2f00; text-align:left; font-size:8.2pt; text-transform:uppercase; letter-spacing:.06em; }
+.tbl th,.tbl td { border:1px solid #ece4d9; padding:5px 6px; vertical-align:top; }
+.tbl tr { break-inside:avoid; }
+.tbl.findings td:nth-child(2) { white-space:nowrap; }
+.kv { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; }
+.kv th { width:32mm; text-align:left; vertical-align:top; padding:5px 8px 5px 0; color:#7f4100; font-size:8.4pt; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #f0e9df; }
+.kv td { padding:5px 0; border-bottom:1px solid #f0e9df; }
+.kv ul { margin:0; padding-left:16px; }
+.finding { break-inside:auto; border:1px solid #ece4d9; border-left:4px solid #ff951c; border-radius:8px; padding:10px 12px; margin:10px 0 14px; }
+.finding-head { display:flex; align-items:center; gap:6px; break-after:avoid; }
+.fid { font-family:monospace; font-weight:800; color:#7f4100; }
+.conf { margin-left:auto; font-size:8pt; color:#8a8175; }
+.fig { margin: 10px 0 14px; break-inside: avoid; text-align:center; }
+.fig img { max-width:100%; max-height: 165mm; object-fit: contain; border:1px solid #e7e5e4; border-radius:6px; }
+.fig figcaption { font-size:8.2pt; color:#7f6f5e; margin-top:4px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid .fig { margin:0; }
+.grid .fig img { width:100%; height:52mm; object-fit:contain; }
+.callout { background:#faf5ed; border:1px solid #ffd093; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.callout.danger { background:#fdf2f2; border-color:#f5b5b5; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 12px; }
+.kpi div { border:1px solid #ece4d9; border-radius:8px; padding:8px; }
+.kpi b { display:block; font-size:18pt; color:#181700; }
+.kpi span { font-size:8pt; color:#7f6f5e; text-transform:uppercase; letter-spacing:.08em; }
+.bar { height:9px; background:#f1e8dc; border-radius:99px; overflow:hidden; margin-top:3px; }
+.bar > i { display:block; height:100%; background:#ff951c; }
+ul,ol { margin:6px 0 8px; padding-left:18px; }
+li { margin:2px 0; }
+.pagebreak { break-before:page; }
+.avoid { break-inside:avoid; }
+.center { text-align:center; }
+.tiny { font-size:7.8pt; color:#8a8175; }
+.arch { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+.arch .row { display:flex; gap:5px; }
+.arch .node { flex:1; border:1px solid #e7e5e4; border-radius:6px; padding:6px; font-size:8pt; background:#fff; }
+.arch .node b { display:block; color:#7f4100; }
+</style></head><body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Hafta Fisioterapi · Audit Sistem Menyeluruh</div>
+      <h1>10 — Prioritized Remediation Roadmap</h1>
+      <p class="sub">Wave 0–5, paket remediasi, dependency, effort, dan acceptance gate.</p>
+      <div class="stamp">Audit-only · tidak ada perubahan source aplikasi</div>
+    </div>
+    <div class="meta small">
+      <table class="kv">
+        <tr><th>Tanggal audit</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+        <tr><th>Branch / commit</th><td><code>develop</code> / <code>2eaf40a8745d</code></td></tr>
+        <tr><th>Environment</th><td>Local production build (next start), Neon development database, dummy accounts only</td></tr>
+        <tr><th>Stack</th><td>Next.js 16.3.0 · React 19.2.8 · Node 24.20.0 · pnpm 10.28.0</td></tr>
+        <tr><th>Data</th><td>Hanya akun dummy <code>*.dummy.hafta.test</code>; tidak ada data pasien nyata di laporan ini</td></tr>
+      </table>
+    </div>
+    <div class="foot">Dokumen internal. Temuan dan bukti harus ditinjau sebelum remediasi. Laporan tidak menyatakan kepatuhan hukum.</div>
+  </section>
+  <section class="section">
+    <h2>Daftar isi</h2>
+    <ul class="toc"><li><b>1.</b> Urutan remediasi</li><li><b>2.</b> Register prioritas</li><li><b>3.</b> Acceptance gate</li><li><b>4.</b> Catatan eksekusi</li></ul>
+    <div class="callout small" style="margin-top:14px">
+      <b>Cara membaca:</b> setiap temuan memiliki ID unik yang sama pada seluruh laporan, findings.json/csv, backlog, dan Visual Atlas.
+      Status <i>Confirmed</i> berarti bukti source/runtime tersedia; <i>Suspected / measured locally</i> berarti masih memerlukan verifikasi tambahan.
+    </div>
+    <h3 style="margin-top:18px">Ringkasan audit</h3>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Commit / branch</td><td>2eaf40a8745d / develop</td></tr><tr><td>Route terinventarisasi</td><td>65 (49 page, 10 API)</td></tr><tr><td>Screenshot</td><td>164 record / 152 unik</td></tr><tr><td>Role</td><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER</td></tr><tr><td>Responsive checks</td><td>360 · overflow 0</td></tr><tr><td>Status temuan</td><td>33 confirmed · 3 perlu verifikasi</td></tr></tbody></table>
+    <div class="callout small"><b>Environment:</b> Local production build (next start), Neon development database, dummy accounts only. <b>Metode:</b> static review, inventory, production build lokal, browser walkthrough, axe-core 4.13, API probes read-only, DB metadata read-only. Write flow tidak dijalankan.</div>
+  </section>
+  
+  <section class="section">
+    <h2>1. Urutan remediasi</h2>
+    <p>Urutan mempertimbangkan risiko, dependency, dan root cause. Satu paket dapat menutup banyak temuan. Jangan memulai implementasi tanpa persetujuan pemilik proyek.</p>
+    <table class="tbl "><thead><tr><th>Paket</th><th>Wave</th><th>Prioritas</th><th>Judul</th><th>Finding</th><th>Effort</th><th>Risiko</th></tr></thead><tbody><tr><td>RP-0</td><td>Wave 0 — Immediate risk mitigation</td><td><span class="badge" style="background:#b91c1c">P0</span></td><td>Tetapkan kontrol backup/restore dan nonaktifkan prototype klinis</td><td>INFRA-001, GAP-001</td><td>S–M</td><td>Sedang (operasional)</td></tr><tr><td>RP-1</td><td>Wave 1 — Critical reliability &amp; security</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Perbaiki label form global, booking atomik, MFA, observability</td><td>A11Y-001, DATA-001, SEC-001, INFRA-002</td><td>L–XL</td><td>Tinggi (auth &amp; booking)</td></tr><tr><td>RP-2</td><td>Wave 2 — Engineering foundation</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Tutup race condition data, perkuat quality gate, dan konsolidasi dependency</td><td>DATA-002, DATA-003, DATA-004, TEST-001, ARCH-001, PERF-001</td><td>M–L</td><td>Sedang</td></tr><tr><td>RP-3</td><td>Wave 3 — Authentication &amp; abuse hardening</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Verifikasi email, rate limit per akun/export, dan redaksi audit metadata</td><td>SEC-002, SEC-003, PRIV-001, PRIV-002, UX-004</td><td>M</td><td>Sedang</td></tr><tr><td>RP-4</td><td>Wave 4 — Accessibility &amp; UX</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Perbaiki tabs, tour ARIA, touch target, onboarding, dan search label</td><td>A11Y-002, A11Y-003, A11Y-004, A11Y-005, A11Y-006, UX-001, UX-002</td><td>M</td><td>Rendah–sedang</td></tr><tr><td>RP-5</td><td>Wave 5 — Polish &amp; optimization</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Token/typography, metadata, mobile audit table, aset, progressive enhancement</td><td>UI-001, UI-002, RESP-001, FUNC-001, FUNC-002, DATA-005, PERF-002, PERF-003, SEO-001, INFRA-003, UX-003, ARCH-002</td><td>M</td><td>Rendah</td></tr></tbody></table>
+    <div class="arch">
+      <div class="row"><div class="node"><b>RP-0</b>Backup/retensi + nonaktifkan prototype</div></div>
+      <div class="row"><div class="node"><b>RP-1</b>Label · booking · MFA · observability</div></div>
+      <div class="row"><div class="node"><b>RP-2</b>Constraint/transaksi · CI · dependency</div><div class="node"><b>RP-3</b>Verifikasi email · rate limit · audit redaksi</div></div>
+      <div class="row"><div class="node"><b>RP-4</b>A11y · tour · touch target</div><div class="node"><b>RP-5</b>Token · metadata · mobile table · aset</div></div>
+    </div>
+    <h2>2. Register prioritas</h2>
+    <table class="tbl "><thead><tr><th>ID</th><th>Prioritas</th><th>Temuan</th><th>Urgency</th><th>Effort</th><th>Dependency</th></tr></thead><tbody><tr><td>INFRA-001</td><td><span class="badge" style="background:#b91c1c">P0</span></td><td>Backup, restore, dan retensi rekam medis belum terbukti</td><td>Immediate</td><td>M</td><td>Infrastructure owner, Clinic owner (retention policy)</td></tr><tr><td>A11Y-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Komponen Label merender &lt;span&gt;, seluruh label form tidak terasosiasi</td><td>High</td><td>S</td><td>A11Y-002</td></tr><tr><td>DATA-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Cek konflik jadwal dan insert appointment tidak atomik</td><td>High</td><td>M</td><td>Database migration, Booking flow</td></tr><tr><td>SEC-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>MFA belum diwajibkan untuk ADMIN dan SUPER_ADMIN</td><td>High</td><td>M</td><td>Auth policy approval</td></tr><tr><td>GAP-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Halaman /therapy-analysis menampilkan data klinis dummy dan klaim AI kepada pengguna</td><td>High</td><td>S</td><td>Product decision</td></tr><tr><td>INFRA-002</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Tidak ada monitoring error produksi, alert, atau health check</td><td>High</td><td>M</td><td>Vendor/observability decision</td></tr><tr><td>TEST-001</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Quality gate tidak lengkap: lint gagal dan CI melewatkan lint serta E2E</td><td>High</td><td>S</td><td>Lint fixes</td></tr><tr><td>SEC-002</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Verifikasi email tidak diwajibkan sebelum operasi sensitif</td><td>Medium</td><td>S</td><td>Email provider, Product policy</td></tr><tr><td>DATA-002</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Amandemen rekam dapat dibuat ganda karena check-then-insert tanpa constraint</td><td>Medium</td><td>S</td><td>Migration</td></tr><tr><td>DATA-003</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Perubahan consent dan flag intake tidak atomik</td><td>Medium</td><td>S</td><td>DB driver support</td></tr><tr><td>DATA-004</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Penghapusan akun memakai banyak raw SQL non-transaksional dan membocorkan pesan error internal</td><td>Medium</td><td>M</td><td>DB transaction strategy</td></tr><tr><td>A11Y-002</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Input pencarian pasien/progress hanya memakai placeholder</td><td>Medium</td><td>XS</td><td>A11Y-001</td></tr><tr><td>A11Y-003</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Tabs grafik pasien memakai aria-controls tanpa tabpanel dan kontras tab tidak aktif gagal</td><td>Medium</td><td>S</td><td></td></tr><tr><td>A11Y-004</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Product tour menambahkan atribut ARIA tidak valid ke elemen header</td><td>Medium</td><td>S</td><td>UX-001</td></tr><tr><td>A11Y-005</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Banyak target sentuh 40px, di bawah standar 44px proyek</td><td>Medium</td><td>S</td><td>Design system review</td></tr><tr><td>UX-001</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Product tour otomatis muncul terpisah di setiap halaman dan menutupi tugas</td><td>Medium</td><td>S</td><td>Product decision</td></tr><tr><td>PERF-001</td><td><span class="badge" style="background:#b45309">P2</span></td><td>TTFB dashboard dingin 1,4 dtk dan LCP hingga 2,95 dtk; JS 579–608 KB</td><td>Medium</td><td>M</td><td>Production telemetry</td></tr><tr><td>SEC-003</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Rate limit belum mencakup per akun, export/download, dan endpoint publik</td><td>Medium</td><td>M</td><td>Rate limit store</td></tr><tr><td>ARCH-001</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Reproducibility dependency: next &quot;latest&quot;, dua lockfile, dan dependency tidak terpakai</td><td>Medium</td><td>S</td><td>Dependency review</td></tr><tr><td>UX-004</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Rate limit login ditampilkan sebagai &quot;email atau kata sandi tidak sesuai&quot;</td><td>Medium</td><td>S</td><td>TEST-001</td></tr><tr><td>RESP-001</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Tabel Log Audit di mobile hanya dapat di-scroll horizontal tanpa affordance</td><td>Low</td><td>S</td><td></td></tr><tr><td>FUNC-001</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Route rule SUPER_ADMIN mengizinkan halaman yang justru menolak/redirect</td><td>Low</td><td>XS</td><td>SA-005 policy</td></tr><tr><td>UI-001</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Design token drift: 466 hardcoded hex pada 68 file</td><td>Low</td><td>M</td><td>Design system owner</td></tr><tr><td>UI-002</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Hierarki H1 tidak konsisten (600/700/800; 28/30/48px)</td><td>Low</td><td>S</td><td>UI-001</td></tr><tr><td>UX-002</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Indikator kekuatan kata sandi menampilkan &quot;Kurang Kuat&quot; sebelum pengguna mengetik</td><td>Low</td><td>XS</td><td></td></tr><tr><td>ARCH-002</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Delapan UI primitive tidak terpakai dan dua animation engine berjalan paralel</td><td>Low</td><td>M</td><td>Design system decisions</td></tr><tr><td>PRIV-001</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Audit metadata memuat email target dan catatan/reason bebas</td><td>Low</td><td>S</td><td>Audit policy</td></tr><tr><td>PRIV-002</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>File cookie sesi akun dummy sempat masuk git history melalui commit otomatis</td><td>Low</td><td>S</td><td>Git history approval</td></tr><tr><td>DATA-005</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Kolom appointments.rescheduled_from_id tidak memiliki foreign key</td><td>Low</td><td>XS</td><td>Migration approval</td></tr><tr><td>PERF-002</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Aset gambar sumber besar (44 MB; logo/model 1–2 MB)</td><td>Low</td><td>S</td><td>Design assets</td></tr><tr><td>A11Y-006</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Tidak ada skip link; hierarki heading footer melompat ke h3</td><td>Low</td><td>XS</td><td></td></tr><tr><td>UX-003</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Floating WhatsApp menutupi konten landing di 390px</td><td>Low</td><td>XS</td><td></td></tr><tr><td>PERF-003</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Konten landing di bawah fold dirender opacity:0 sampai JS/scroll</td><td>Low</td><td>S</td><td></td></tr><tr><td>SEO-001</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Judul dokumen dashboard generik; judul login menduplikasi brand</td><td>Low</td><td>S</td><td></td></tr><tr><td>INFRA-003</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>PUBLIC_APP_HOST tidak terdokumentasi di .env.example; isolasi host belum diuji</td><td>Low</td><td>S</td><td>Deployment config</td></tr><tr><td>FUNC-002</td><td><span class="badge" style="background:#4b5563">P3</span></td><td>Tombol &quot;Tambah Pengguna&quot; untuk ADMIN membuka halaman &quot;Daftarkan Pasien&quot;</td><td>Low</td><td>XS</td><td></td></tr></tbody></table>
+    <h2>3. Acceptance gate per wave</h2>
+    <table class="tbl "><thead><tr><th>Wave</th><th>Gate</th></tr></thead><tbody><tr><td>0</td><td>Runbook restore + drill; route prototype tidak dapat diakses production; sign-off klinik</td></tr><tr><td>1</td><td>Booking invariant DB; label axe 0; MFA wajib; error monitoring + alert; health check</td></tr><tr><td>2</td><td>Amandemen/consent atomic; delete transactional; lint+E2E CI hijau; dependency pinned</td></tr><tr><td>3</td><td>Email verification policy; rate limit per akun/export; audit meta redacted</td></tr><tr><td>4</td><td>Axe 0 pada halaman utama; touch target 44; tour tidak menghalangi; skip link</td></tr><tr><td>5</td><td>Token/typography pass; title unik; audit mobile; aset <300KB; RUM baseline</td></tr></tbody></table>
+    <h2>4. Catatan eksekusi</h2>
+    <ul>
+      <li>Jangan mengubah data klinis saat remediasi; gunakan migration additive dan backup.</li>
+      <li>Booking constraint memerlukan keputusan representasi waktu (date + start + duration) dan migration data.</li>
+      <li>Perbaikan Label bersifat global; regression test axe wajib.</li>
+      <li>Prototype /therapy-analysis sebaiknya dinonaktifkan lebih dulu (XS) sebelum perbaikan besar.</li>
+    </ul>
+  </section>
+  </body></html>

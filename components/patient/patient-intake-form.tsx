@@ -202,7 +202,7 @@ function PhotoUploader({
         {photos.map((photo, index) => (
           <div
             key={`${photo.name}-${index}`}
-            className="relative overflow-hidden rounded-2xl border border-border bg-[#FAFAF8]"
+            className="relative overflow-hidden rounded-2xl border border-border bg-[var(--hafta-surface-soft)]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo.data} alt={photo.name} className="h-24 w-full object-cover" />

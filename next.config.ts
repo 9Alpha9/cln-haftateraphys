@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 const nextConfig: NextConfig = {
   devIndicators: false,
@@ -58,4 +59,16 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  org: 'hafta-fisioterapi',
+  project: 'hafta-fisioterapi',
+
+  // Hanya cetak log upload source map di CI.
+  silent: !process.env.CI,
+
+  // Token auth untuk upload source map (jangan di-commit).
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+
+  // Upload source map lebih luas agar stack trace produksi lebih terbaca.
+  widenClientFileUpload: true,
+});

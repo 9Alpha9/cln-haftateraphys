@@ -1,179 +1,217 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Loader2, RotateCcw } from 'lucide-react';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { CopyReferenceButton } from '@/components/errors/copy-reference-button';
+import { ErrorIllustration } from '@/components/errors/error-illustration';
+import { cn } from '@/lib/utils';
 import {
-  AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ClipboardCopy,
-  Home,
-  LifeBuoy,
-  RefreshCcw,
-  ShieldAlert,
-  Wrench,
-} from 'lucide-react';
-import { getErrorInfo, createIncidentReference, type AppErrorCode } from '@/lib/error-catalog';
+  buildIncidentStatusHref,
+  createIncidentReference,
+  getErrorInfo,
+  type AppErrorCode,
+  type ErrorIllustration as ErrorIllustrationVariant,
+  type ErrorOrigin,
+} from '@/lib/error-catalog';
 
-type ErrorStateProps = {
-  code: AppErrorCode;
-  digest?: string | null;
-  pathname?: string | null;
-  title?: string;
-  description?: string;
-  onRetry?: () => void;
-  retryLabel?: string;
-  primaryAction?: { href: string; label: string };
-  showHome?: boolean;
-  homeHref?: string;
-  compact?: boolean;
+export type ErrorAction = {
+  href: string;
+  label: string;
+  /** Link keluar aplikasi (mis. WhatsApp) dibuka di tab baru. */
+  external?: boolean;
 };
 
-const TONE_ICON = {
-  danger: AlertTriangle,
-  warning: ShieldAlert,
-  info: Wrench,
-} as const;
+export type ErrorStateProps = {
+  code: AppErrorCode;
+  title?: string;
+  description?: string;
+  illustration?: ErrorIllustrationVariant;
+  digest?: string | null;
+  /** Tampilkan referensi insiden (disarankan hanya untuk 500). */
+  showReference?: boolean;
+  /** Recovery in-place (Next.js error boundary `reset`). */
+  onRetry?: () => void;
+  /**
+   * `reload` dipakai halaman yang tidak berada di dalam error boundary
+   * (mis. pemeliharaan) sehingga tombol recovery memuat ulang halaman.
+   */
+  retryMode?: 'reset' | 'reload';
+  retryLabel?: string;
+  primaryAction?: ErrorAction;
+  secondaryAction?: ErrorAction;
+  /**
+   * Tautan Informasi Kendala dengan referensi yang sama. Lebih disarankan
+   * daripada `secondaryAction` untuk error 500/403 agar referensi terbawa.
+   */
+  incidentAction?: { origin: ErrorOrigin; from?: string | null };
+  /** Supporting information di bawah action group (mis. countdown 503). */
+  supporting?: ReactNode;
+  className?: string;
+  /**
+   * `role="alert"` hanya untuk error runtime (boundary), bukan halaman error
+   * statis yang memang sengaja dibuka pengguna.
+   */
+  announce?: boolean;
+};
 
-const TONE_STYLE = {
-  danger: 'bg-[var(--hafta-red-50)] text-[var(--hafta-red-600)]',
-  warning: 'bg-amber-50 text-amber-600',
-  info: 'bg-[var(--hafta-ble-50)] text-[var(--hafta-ble-600)]',
-} as const;
+function ActionLink({ action, variant }: { action: ErrorAction; variant: 'primary' | 'secondary' }) {
+  const className =
+    variant === 'primary'
+      ? buttonVariants({ className: 'w-full min-w-[11rem] sm:w-auto' })
+      : 'inline-flex min-h-11 items-center rounded-full px-3 text-xs font-semibold text-[var(--hafta-700)] underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35';
 
-export function ErrorState({
-  code,
-  digest,
-  pathname,
-  title,
-  description,
-  onRetry,
-  retryLabel = 'Coba Lagi',
-  primaryAction,
-  showHome = true,
-  homeHref = '/',
-  compact = false,
-}: ErrorStateProps) {
-  const info = getErrorInfo(code);
-  const reference = useMemo(() => createIncidentReference(code, digest), [code, digest]);
-  const [copied, setCopied] = useState(false);
-  const Icon = TONE_ICON[info.tone];
-
-  const statusHref = `/status?code=${code}&ref=${encodeURIComponent(reference)}${digest ? `&digest=${encodeURIComponent(digest)}` : ''}${pathname ? `&from=${encodeURIComponent(pathname)}` : ''}`;
-
-  async function copyReference() {
-    try {
-      await navigator.clipboard.writeText(reference);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
+  if (action.external) {
+    return (
+      <a href={action.href} target="_blank" rel="noopener noreferrer" className={className}>
+        {action.label}
+      </a>
+    );
   }
 
   return (
-    <div className={compact ? 'w-full' : 'flex min-h-[60vh] w-full items-center justify-center py-10'}>
-      <div className="w-full max-w-xl">
-        <div className="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-[0_18px_50px_-32px_rgba(24,23,0,0.35)] sm:p-7">
-          <div className="flex items-start gap-4">
-            <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${TONE_STYLE[info.tone]}`}>
-              <Icon className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-400">
-                Error {code}
-              </p>
-              <h1 className="mt-1 text-xl font-bold tracking-tight text-[#181700] sm:text-2xl">
-                {title ?? info.title}
-              </h1>
-            </div>
-          </div>
+    <Link href={action.href} className={className}>
+      {action.label}
+    </Link>
+  );
+}
 
-          <p className="mt-4 text-sm leading-relaxed text-stone-600">
-            {description ?? info.description}
-          </p>
+export function ErrorState({
+  code,
+  title,
+  description,
+  illustration,
+  digest,
+  showReference = false,
+  onRetry,
+  retryMode = 'reset',
+  retryLabel = 'Coba lagi',
+  primaryAction,
+  secondaryAction,
+  incidentAction,
+  supporting,
+  className,
+  announce = false,
+}: ErrorStateProps) {
+  const info = getErrorInfo(code);
+  const headingId = useId();
+  const descriptionId = useId();
+  const [retrying, setRetrying] = useState(false);
+  const retryTimer = useRef<number | null>(null);
 
-          <div className="mt-4 rounded-2xl border border-stone-200/80 bg-[#FAFAF8] p-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
-                Referensi insiden
-              </p>
-              <button
-                type="button"
-                onClick={() => void copyReference()}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-stone-200 bg-white px-2.5 text-[11px] font-semibold text-stone-600 transition-colors hover:bg-stone-50"
-              >
-                {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <ClipboardCopy className="h-3.5 w-3.5" />}
-                {copied ? 'Tersalin' : 'Salin'}
-              </button>
-            </div>
-            <p className="mt-1 break-all font-mono text-xs text-[#181700]">{reference}</p>
-            {digest ? (
-              <p className="mt-1 break-all text-[10px] text-stone-400">Digest: {digest}</p>
-            ) : null}
-            {pathname ? (
-              <p className="mt-1 break-all text-[10px] text-stone-400">Halaman: {pathname}</p>
-            ) : null}
-          </div>
+  // Referensi harus stabil untuk occurrence yang sama: memo per digest/error.
+  // `headingId` dipakai sebagai seed deterministik bila server tidak memberi
+  // digest, sehingga SSR dan hydration menghasilkan referensi yang sama.
+  const reference = useMemo(
+    () => (showReference ? createIncidentReference(code, digest, headingId) : null),
+    [showReference, code, digest, headingId],
+  );
 
-          <p className="mt-3 text-[11.5px] leading-relaxed text-stone-500">{info.hint}</p>
+  const incidentHref = incidentAction
+    ? buildIncidentStatusHref({
+        code,
+        origin: incidentAction.origin,
+        reference,
+        from: incidentAction.from,
+      })
+    : null;
 
-          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-            {onRetry ? (
-              <button
-                type="button"
-                onClick={onRetry}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-[#181700] transition-colors hover:bg-[var(--hafta-400)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
-              >
-                <RefreshCcw className="h-4 w-4" aria-hidden="true" />
-                {retryLabel}
-              </button>
-            ) : null}
-            {primaryAction ? (
-              <Link
-                href={primaryAction.href}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-[#181700] transition-colors hover:bg-[var(--hafta-400)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                {primaryAction.label}
-              </Link>
-            ) : null}
-            {showHome ? (
-              <Link
-                href={homeHref}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-stone-200 bg-white px-4 text-xs font-semibold text-stone-700 transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
-              >
-                <Home className="h-4 w-4" aria-hidden="true" />
-                Kembali ke beranda
-              </Link>
-            ) : null}
-            <Link
-              href={statusHref}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-stone-200 bg-white px-4 text-xs font-semibold text-stone-700 transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
-            >
-              <LifeBuoy className="h-4 w-4" aria-hidden="true" />
-              Informasi kendala
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
+  useEffect(() => {
+    return () => {
+      if (retryTimer.current) window.clearTimeout(retryTimer.current);
+    };
+  }, []);
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-stone-100 pt-4 text-[11px] text-stone-500">
-            <Link href="/kontak" className="inline-flex items-center gap-1.5 font-semibold text-stone-600 hover:text-[#181700]">
-              <LifeBuoy className="h-3.5 w-3.5" aria-hidden="true" />
-              Hubungi tim Hafta
-            </Link>
-            <span className="inline-flex items-center gap-1.5">
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Gunakan tombol kembali browser bila perlu
-            </span>
-          </div>
-        </div>
+  const canRetry = Boolean(onRetry) || retryMode === 'reload';
+  const effectiveSecondary =
+    secondaryAction ??
+    (incidentHref ? { href: incidentHref, label: 'Informasi kendala' } : undefined) ??
+    (canRetry ? primaryAction : undefined);
 
-        <p className="mt-3 text-center text-[10.5px] leading-relaxed text-stone-400">
-          Halaman ini tidak menampilkan data rekam medis. Jangan sertakan data pasien saat melapor.
-        </p>
+  function handleRetry() {
+    if (retrying) return;
+    setRetrying(true);
+    if (retryTimer.current) window.clearTimeout(retryTimer.current);
+    retryTimer.current = window.setTimeout(() => setRetrying(false), 2500);
+
+    if (retryMode === 'reload' || !onRetry) {
+      window.location.reload();
+      return;
+    }
+    onRetry();
+  }
+
+  return (
+    <section
+      aria-labelledby={headingId}
+      aria-describedby={descriptionId}
+      role={announce ? 'alert' : undefined}
+      data-error-surface
+      className={cn(
+        'hafta-error-enter mx-auto flex w-full max-w-[30rem] flex-col items-center text-center',
+        className,
+      )}
+    >
+      <ErrorIllustration variant={illustration ?? info.illustration} />
+
+      <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--hafta-600)]">
+        Error {code}
+      </p>
+
+      <h1
+        id={headingId}
+        className="mt-2 text-balance text-[1.5rem] font-semibold leading-[1.2] tracking-tight text-foreground sm:text-[1.75rem]"
+      >
+        {title ?? info.title}
+      </h1>
+
+      <p
+        id={descriptionId}
+        className="mt-3 max-w-[26rem] text-pretty text-sm leading-relaxed text-muted-foreground sm:text-[0.9375rem]"
+      >
+        {description ?? info.description}
+      </p>
+
+      <div className="mt-6 flex w-full flex-col items-center gap-2.5">
+        {canRetry && retryMode === 'reload' && !onRetry ? (
+          // Reload memakai anchor agar tetap berfungsi tanpa JS.
+          <a href="" className={buttonVariants({ className: 'w-full min-w-[11rem] sm:w-auto' })}>
+            <RotateCcw className="size-4" aria-hidden="true" />
+            {retryLabel}
+          </a>
+        ) : canRetry ? (
+          <Button
+            type="button"
+            onClick={handleRetry}
+            disabled={retrying}
+            className="w-full min-w-[11rem] sm:w-auto"
+          >
+            {retrying ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <RotateCcw className="size-4" aria-hidden="true" />
+            )}
+            {retrying ? 'Mencoba…' : retryLabel}
+          </Button>
+        ) : primaryAction ? (
+          <ActionLink action={primaryAction} variant="primary" />
+        ) : null}
+
+        {effectiveSecondary ? (
+          <ActionLink action={effectiveSecondary} variant="secondary" />
+        ) : null}
       </div>
-    </div>
+
+      {supporting ? <div className="mt-6 w-full">{supporting}</div> : null}
+
+      {reference ? (
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[11px] text-muted-foreground">
+          <span>Referensi:</span>
+          <span className="select-all font-mono font-semibold text-foreground/80">{reference}</span>
+          <CopyReferenceButton reference={reference} alwaysShowLabel />
+        </p>
+      ) : null}
+    </section>
   );
 }

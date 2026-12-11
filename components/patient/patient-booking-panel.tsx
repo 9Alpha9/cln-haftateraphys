@@ -342,7 +342,7 @@ export function PatientBookingPanel({
         </div>
 
         {therapistOptions.length === 1 ? (
-          <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[var(--hafta-900)] bg-[#FAFAF8] px-3 py-2.5 ring-2 ring-[var(--hafta-org-200)]/35">
+          <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[var(--hafta-900)] bg-[var(--hafta-surface-soft)] px-3 py-2.5 ring-2 ring-[var(--hafta-org-200)]/35">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--hafta-900)] text-xs font-extrabold text-white">
               {therapistOptions[0]!.name.slice(0, 1).toUpperCase()}
             </span>
@@ -390,7 +390,7 @@ export function PatientBookingPanel({
                 className={cn(
                   'flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors focus-visible:border-[var(--hafta-950)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35 ',
                   isSelected
-                    ? 'border-[var(--hafta-900)] bg-[#FAFAF8] ring-2 ring-[var(--hafta-org-200)]/35'
+                    ? 'border-[var(--hafta-900)] bg-[var(--hafta-surface-soft)] ring-2 ring-[var(--hafta-org-200)]/35'
                     : 'border-border bg-card hover:bg-[var(--hafta-50)]',
                 )}
               >
@@ -421,7 +421,7 @@ export function PatientBookingPanel({
             );
           })}
           {visibleTherapists.length === 0 ? (
-            <p className="col-span-full rounded-xl bg-[#FAFAF8] px-3 py-3 text-center text-[11px] text-muted-foreground">
+            <p className="col-span-full rounded-xl bg-[var(--hafta-surface-soft)] px-3 py-3 text-center text-[11px] text-muted-foreground">
               Fisioterapis tidak ditemukan. Coba kata kunci lain.
             </p>
           ) : null}
@@ -457,11 +457,11 @@ export function PatientBookingPanel({
           <p className="text-xs font-bold text-foreground">Pilih Tanggal Terapi</p>
         </div>
         {!selectedTherapist ? (
-          <p className="mt-3 rounded-xl bg-[#FAFAF8] px-3 py-3 text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 rounded-xl bg-[var(--hafta-surface-soft)] px-3 py-3 text-[11px] leading-relaxed text-muted-foreground">
             Pilih fisioterapis terlebih dahulu untuk melihat tanggal yang tersedia.
           </p>
         ) : datesForTherapist.length === 0 ? (
-          <p className="mt-3 rounded-xl bg-[#FAFAF8] px-3 py-3 text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 rounded-xl bg-[var(--hafta-surface-soft)] px-3 py-3 text-[11px] leading-relaxed text-muted-foreground">
             Belum ada jadwal untuk fisioterapis ini. Silakan pilih fisioterapis lain.
           </p>
         ) : (
@@ -576,11 +576,11 @@ export function PatientBookingPanel({
           <p className="text-xs font-bold text-foreground">Pilih Jam Terapi</p>
         </div>
         {!selectedDate ? (
-          <p className="mt-3 rounded-xl bg-[#FAFAF8] px-3 py-3 text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 rounded-xl bg-[var(--hafta-surface-soft)] px-3 py-3 text-[11px] leading-relaxed text-muted-foreground">
             Pilih tanggal terlebih dahulu untuk melihat jam yang tersedia.
           </p>
         ) : timeGroups.length === 0 ? (
-          <p className="mt-3 rounded-xl bg-[#FAFAF8] px-3 py-3 text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 rounded-xl bg-[var(--hafta-surface-soft)] px-3 py-3 text-[11px] leading-relaxed text-muted-foreground">
             Belum ada jam tersedia pada tanggal ini.
           </p>
         ) : (
@@ -640,7 +640,7 @@ export function PatientBookingPanel({
       </div>
 
       {/* Ringkasan & aksi */}
-      <div className="mt-5 rounded-2xl bg-[#FAFAF8] p-3.5">
+      <div className="mt-5 rounded-2xl bg-[var(--hafta-surface-soft)] p-3.5">
         {holdExpiresAt ? (
           <div className="mb-2">
             <CountdownTimer

@@ -49,12 +49,12 @@ export default async function PatientDetailPage({ params }: { params: Promise<{ 
             className="group relative overflow-hidden rounded-3xl border border-stone-200/70 bg-white p-4 -[0_8px_30px_rgba(24,23,0,0.05)] sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:-[0_12px_40px_rgba(24,23,0,0.09)]"
           >
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-foreground group-hover:text-[#181700] transition-colors">Intake</span>
-              <ClipboardList className="h-5 w-5 text-muted-foreground group-hover:text-[#181700] transition-colors" />
+              <span className="text-sm font-semibold text-foreground group-hover:text-[var(--hafta-ink)] transition-colors">Intake</span>
+              <ClipboardList className="h-5 w-5 text-muted-foreground group-hover:text-[var(--hafta-ink)] transition-colors" />
             </div>
             <p className="mt-2 text-xs text-muted-foreground">Form awal dan keluhan pasien</p>
             <div className="mt-4 flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#181700] group-hover:underline">Buka Intake &rarr;</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--hafta-ink)] group-hover:underline">Buka Intake &rarr;</span>
             </div>
           </Link>
 
@@ -63,12 +63,12 @@ export default async function PatientDetailPage({ params }: { params: Promise<{ 
             className="group relative overflow-hidden rounded-3xl border border-stone-200/70 bg-white p-4 -[0_8px_30px_rgba(24,23,0,0.05)] sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:-[0_12px_40px_rgba(24,23,0,0.09)]"
           >
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-foreground group-hover:text-[#181700] transition-colors">Rekam Medis SOAP</span>
-              <FileText className="h-5 w-5 text-muted-foreground group-hover:text-[#181700] transition-colors" />
+              <span className="text-sm font-semibold text-foreground group-hover:text-[var(--hafta-ink)] transition-colors">Rekam Medis SOAP</span>
+              <FileText className="h-5 w-5 text-muted-foreground group-hover:text-[var(--hafta-ink)] transition-colors" />
             </div>
             <p className="mt-2 text-xs text-muted-foreground">Evaluasi klinis lengkap</p>
             <div className="mt-4 flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#181700] group-hover:underline">Buka Rekam Medis &rarr;</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--hafta-ink)] group-hover:underline">Buka Rekam Medis &rarr;</span>
             </div>
           </Link>
 
@@ -77,12 +77,12 @@ export default async function PatientDetailPage({ params }: { params: Promise<{ 
             className="group relative overflow-hidden rounded-3xl border border-stone-200/70 bg-white p-4 -[0_8px_30px_rgba(24,23,0,0.05)] sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:-[0_12px_40px_rgba(24,23,0,0.09)]"
           >
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-foreground group-hover:text-[#181700] transition-colors">Riwayat Sesi</span>
-              <Activity className="h-5 w-5 text-muted-foreground group-hover:text-[#181700] transition-colors" />
+              <span className="text-sm font-semibold text-foreground group-hover:text-[var(--hafta-ink)] transition-colors">Riwayat Sesi</span>
+              <Activity className="h-5 w-5 text-muted-foreground group-hover:text-[var(--hafta-ink)] transition-colors" />
             </div>
             <p className="mt-2 text-xs text-muted-foreground">Riwayat sesi terapi</p>
             <div className="mt-4 flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#181700] group-hover:underline">Buka Riwayat &rarr;</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--hafta-ink)] group-hover:underline">Buka Riwayat &rarr;</span>
             </div>
           </Link>
         </div>

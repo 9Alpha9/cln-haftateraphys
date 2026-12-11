@@ -44,13 +44,13 @@ export function EmailVerificationCard({
             className={
               verified
                 ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--hafta-grn-50)] text-[var(--hafta-grn-700)]'
-                : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--hafta-org-50)] text-[#181700]'
+                : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--hafta-org-50)] text-[var(--hafta-ink)]'
             }
           >
             {verified ? <BadgeCheck className="h-5 w-5" /> : <Mail className="h-5 w-5" />}
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#181700]">Verifikasi Email</p>
+            <p className="text-sm font-bold text-[var(--hafta-ink)]">Verifikasi Email</p>
             <p className="mt-1 text-xs leading-relaxed text-stone-500">
               {verified
                 ? `Email ${email} sudah terverifikasi.`
@@ -64,7 +64,7 @@ export function EmailVerificationCard({
             type="button"
             onClick={resend}
             disabled={pending || sent}
-            className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--hafta-300)] px-4 text-[11px] font-bold text-[#181700] transition-colors hover:bg-[var(--hafta-400)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--hafta-300)] px-4 text-[11px] font-bold text-[var(--hafta-ink)] transition-colors hover:bg-[var(--hafta-400)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
             {sent ? 'Email terkirim' : 'Kirim verifikasi'}

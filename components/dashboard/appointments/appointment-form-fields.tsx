@@ -70,7 +70,7 @@ export function AppointmentFormFields({
     <>
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label>Pasien</Label>
+          <Label htmlFor="patientId">Pasien</Label>
           {patientField}
         </div>
         <div className="space-y-2">

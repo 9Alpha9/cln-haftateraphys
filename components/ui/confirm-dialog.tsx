@@ -140,7 +140,7 @@ export function ConfirmDialog({
                     "mx-auto flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:mx-0",
                     variant === "destructive"
                       ? "bg-[var(--hafta-red-50)] text-[var(--hafta-red-700)]"
-                      : "bg-[var(--hafta-org-50)] text-[#181700]",
+                      : "bg-[var(--hafta-org-50)] text-[var(--hafta-ink)]",
                     iconClassName,
                   )}
                 >
@@ -149,7 +149,7 @@ export function ConfirmDialog({
                   )}
                 </div>
                 <div className="min-w-0 flex-1 text-center sm:text-left">
-                  <h3 id={titleId} className="text-base font-bold text-[#181700] sm:text-lg">{title}</h3>
+                  <h3 id={titleId} className="text-base font-bold text-[var(--hafta-ink)] sm:text-lg">{title}</h3>
                   {description ? (
                     <div id={descriptionId} className="mt-1.5 text-xs leading-relaxed text-stone-600 sm:mt-2 sm:text-sm">
                       {description}
@@ -163,13 +163,13 @@ export function ConfirmDialog({
                 </div>
               ) : null}
             </div>
-            <div className="flex flex-col gap-2 border-t border-stone-100 bg-[#FAFAF8] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
+            <div className="flex flex-col gap-2 border-t border-stone-100 bg-[var(--hafta-surface-soft)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
               <Button
                 type="button"
                 variant={variant}
                 onClick={onConfirm}
                 disabled={pending}
-                className={cn("h-10 w-full rounded-full px-4 text-xs font-bold text-white transition-all active:scale-[0.99] sm:h-11 sm:w-auto", variant === "destructive" ? "bg-[var(--hafta-red-600)] hover:bg-[var(--hafta-red-700)]" : "bg-[var(--hafta-300)] text-[#181700]  hover:bg-[var(--hafta-400)]", confirmClassName)}
+                className={cn("h-10 w-full rounded-full px-4 text-xs font-bold text-white transition-all active:scale-[0.99] sm:h-11 sm:w-auto", variant === "destructive" ? "bg-[var(--hafta-red-600)] hover:bg-[var(--hafta-red-700)]" : "bg-[var(--hafta-300)] text-[var(--hafta-ink)]  hover:bg-[var(--hafta-400)]", confirmClassName)}
               >
                 {pending ? "Memproses..." : confirmLabel}
               </Button>
@@ -178,7 +178,7 @@ export function ConfirmDialog({
                 variant="outline"
                 onClick={onCancel}
                 disabled={pending}
-                className={cn("h-10 w-full rounded-full border-stone-200 bg-white px-4 text-xs font-semibold text-[#181700] transition-all hover:bg-stone-100 hover:text-[#181700] active:scale-[0.99] sm:h-11 sm:w-auto", cancelClassName)}
+                className={cn("h-10 w-full rounded-full border-stone-200 bg-white px-4 text-xs font-semibold text-[var(--hafta-ink)] transition-all hover:bg-stone-100 hover:text-[var(--hafta-ink)] active:scale-[0.99] sm:h-11 sm:w-auto", cancelClassName)}
               >
                 {cancelLabel}
               </Button>

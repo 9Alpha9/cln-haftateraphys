@@ -66,14 +66,23 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Pr
         <CardContent className="p-0">
           {result.items.length === 0 ? (
             <div className="flex min-h-64 flex-col items-center justify-center p-3.5 text-center sm:p-5">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[#181700]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[var(--hafta-ink)]">
                 <Terminal className="h-6 w-6" />
               </span>
-              <p className="mt-3 text-sm font-bold text-[#181700]">Belum ada log audit</p>
+              <p className="mt-3 text-sm font-bold text-[var(--hafta-ink)]">Belum ada log audit</p>
               <p className="mt-1 max-w-sm text-xs text-stone-500">Aktivitas sistem akan tercatat di sini.</p>
             </div>
           ) : (
-            <div className="max-h-[900px] overflow-y-auto">
+            <>
+              <p className="border-b border-border/50 px-4 py-2 text-[11px] text-muted-foreground sm:hidden">
+                Geser tabel ke samping untuk melihat kolom Target, Detail, dan Aksi.
+              </p>
+              <div
+                role="region"
+                aria-label="Tabel log audit"
+                tabIndex={0}
+                className="max-h-[900px] overflow-y-auto focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
+              >
               <table className="w-full text-sm">
                 <thead className="sticky top-0 z-10 border-b border-border/60 bg-white">
                   <tr>
@@ -132,7 +141,8 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Pr
                   ))}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

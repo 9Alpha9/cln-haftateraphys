@@ -7,6 +7,9 @@ import {
   readTourStatus,
   writeTourStatus,
 } from '@/components/product-tour/product-tour.config';
+import { patientDashboardTour } from '@/components/product-tour/tours/patient-dashboard';
+import { patientMedicalRecordTour } from '@/components/product-tour/tours/patient-medical-record';
+import { patientPageTours } from '@/components/product-tour/tours/patient-pages';
 
 const store = new Map<string, string>();
 const storage = {
@@ -42,6 +45,29 @@ describe('product tour registry', () => {
     const tour = getProductTour('patient-medical-record');
     expect(tour?.steps.length).toBeGreaterThan(0);
     expect(tour?.steps.every((step) => String(step.target).includes('[data-tour='))).toBe(true);
+  });
+});
+
+describe('product tour copy', () => {
+  const allTours = [patientDashboardTour, patientMedicalRecordTour, ...patientPageTours];
+
+  it('tidak mengulang penjelasan yang sama antar langkah maupun antar tour', () => {
+    const descriptions = allTours.flatMap((tour) => tour.steps.map((step) => step.description.trim().toLowerCase()));
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
+
+  it('memakai judul langkah yang berbeda untuk tiap bagian', () => {
+    const titles = allTours.flatMap((tour) => tour.steps.map((step) => step.title.trim().toLowerCase()));
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it('tour halaman pasien fokus ke isi halaman, bukan mengulang menu global', () => {
+    for (const tour of patientPageTours) {
+      expect(tour.steps.map((step) => step.target)).toEqual([
+        '[data-tour="page-header"]',
+        '[data-tour="dashboard-main"]',
+      ]);
+    }
   });
 });
 

@@ -17,7 +17,7 @@ export default function TherapistScheduleLoading() {
         <SkeletonBlock className="h-4 w-32 bg-stone-200/80" />
         <div className="mt-4 space-y-3">
           {[0, 1, 2, 3, 4, 5].map((item) => (
-            <div key={item} className="flex items-center gap-3 rounded-2xl bg-[#FAFAF8] p-3">
+            <div key={item} className="flex items-center gap-3 rounded-2xl bg-[var(--hafta-surface-soft)] p-3">
               <SkeletonBlock className="h-4 w-16 bg-stone-200/70" />
               <SkeletonBlock className="h-9 flex-1 rounded-xl bg-stone-100" />
               <SkeletonBlock className="h-9 w-9 rounded-full bg-stone-100" />

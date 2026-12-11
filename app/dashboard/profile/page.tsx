@@ -4,6 +4,7 @@ import { EmailVerificationCard } from '@/components/auth/email-verification-card
 import { TwoFactorCard } from '@/components/auth/two-factor-card';
 import { DashboardPageHeader } from '@/components/dashboard/dashboard-page-header';
 import { requireSession } from '@/lib/auth/require-session';
+import { getTwoFactorEnabled } from '@/lib/auth/mfa';
 import { PERMISSIONS, requirePermission } from '@/lib/permissions';
 import { getCurrentPatientProfile } from '@/server/queries/patient-profile';
 import { getCurrentStaffProfile } from '@/server/queries/staff-profile';
@@ -16,10 +17,10 @@ function formatDateForInput(value: Date | null | undefined) {
 export default async function ProfilePage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; mfa?: string; verify?: string }>;
 }) {
   const { session, role } = await requireSession({ redirectToLogin: true });
-  const { tab } = await searchParams;
+  const { tab, mfa, verify } = await searchParams;
   const initialTab = ['identitas', 'alamat', 'darurat', 'keamanan'].includes(tab ?? '')
     ? (tab as 'identitas' | 'alamat' | 'darurat' | 'keamanan')
     : 'identitas';
@@ -36,12 +37,27 @@ export default async function ProfilePage({
     />
   );
 
+  const verificationBanner =
+    verify === 'required' ? (
+      <div
+        role="alert"
+        className="rounded-2xl border border-[var(--hafta-org-200)] bg-[var(--hafta-50)] p-4 text-sm leading-relaxed text-foreground"
+      >
+        <p className="font-bold">Verifikasi email diperlukan</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Verifikasi email sebelum melakukan operasi sensitif seperti menyimpan data,
+          mengunggah dokumen, atau mencetak rekam medis.
+        </p>
+      </div>
+    ) : null;
+
   if (role === 'USER') {
     await requirePermission(PERMISSIONS.PATIENT_UPDATE_DEMOGRAPHICS);
     const profile = await getCurrentPatientProfile(session.user.id);
     return (
       <div className="space-y-4 sm:space-y-5">
         {header}
+        {verificationBanner}
         <PatientProfileTabs
           initialTab={initialTab}
           email={session.user.email}
@@ -70,16 +86,28 @@ export default async function ProfilePage({
   }
 
   const profile = await getCurrentStaffProfile();
+  const twoFactorEnabled = await getTwoFactorEnabled(session.user.id);
   return (
     <div className="space-y-4 sm:space-y-5">
       {header}
+      {verificationBanner}
+      {mfa === 'required' ? (
+        <div
+          role="alert"
+          className="rounded-2xl border border-[var(--hafta-org-200)] bg-[var(--hafta-50)] p-4 text-sm leading-relaxed text-foreground"
+        >
+          <p className="font-bold">Aktifkan autentikasi dua faktor</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Akun administrator wajib mengaktifkan MFA sebelum mengakses dashboard
+            production. Selesaikan pengaturan di bawah, lalu muat ulang halaman.
+          </p>
+        </div>
+      ) : null}
       <EmailVerificationCard
         email={session.user.email}
         verified={Boolean(session.user.emailVerified)}
       />
-      <TwoFactorCard
-        enabled={Boolean((session.user as { twoFactorEnabled?: boolean }).twoFactorEnabled)}
-      />
+      <TwoFactorCard enabled={twoFactorEnabled} />
       <StaffProfileForm initial={profile} />
     </div>
   );

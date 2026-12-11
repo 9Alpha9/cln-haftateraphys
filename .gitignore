@@ -30,6 +30,9 @@ yarn-error.log*
 # env files
 .env
 .env*.local
+# semua variasi file env (mis. .env.citest, .env.bak) tetap terabaikan
+.env*
+!.env.example
 
 # vercel
 .vercel

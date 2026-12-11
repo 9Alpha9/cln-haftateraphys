@@ -1,0 +1,130 @@
+{
+  "tables": [
+    "accounts",
+    "app_settings",
+    "appointment_notification_reads",
+    "appointment_requests",
+    "appointments",
+    "audit_logs",
+    "consents",
+    "home_program_items",
+    "home_programs",
+    "internal_calendar_events",
+    "notifications",
+    "patient_assignments",
+    "patient_documents",
+    "patient_intakes",
+    "patients",
+    "profiles",
+    "rate_limit_hits",
+    "sessions",
+    "therapist_schedules",
+    "therapist_time_off",
+    "therapy_progress_records",
+    "treatment_plans",
+    "twoFactor",
+    "users",
+    "verifications"
+  ],
+  "fkCount": 44,
+  "uniqueCount": 6,
+  "apptConstraints": [
+    {
+      "conname": "appointments_id_not_null",
+      "def": "NOT NULL id"
+    },
+    {
+      "conname": "appointments_patient_id_not_null",
+      "def": "NOT NULL patient_id"
+    },
+    {
+      "conname": "appointments_therapist_id_not_null",
+      "def": "NOT NULL therapist_id"
+    },
+    {
+      "conname": "appointments_scheduled_date_not_null",
+      "def": "NOT NULL scheduled_date"
+    },
+    {
+      "conname": "appointments_start_time_not_null",
+      "def": "NOT NULL start_time"
+    },
+    {
+      "conname": "appointments_duration_minutes_not_null",
+      "def": "NOT NULL duration_minutes"
+    },
+    {
+      "conname": "appointments_type_not_null",
+      "def": "NOT NULL type"
+    },
+    {
+      "conname": "appointments_status_not_null",
+      "def": "NOT NULL status"
+    },
+    {
+      "conname": "appointments_created_by_not_null",
+      "def": "NOT NULL created_by"
+    },
+    {
+      "conname": "appointments_created_at_not_null",
+      "def": "NOT NULL created_at"
+    },
+    {
+      "conname": "appointments_updated_at_not_null",
+      "def": "NOT NULL updated_at"
+    },
+    {
+      "conname": "appointments_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "conname": "appointments_therapist_id_users_id_fk",
+      "def": "FOREIGN KEY (therapist_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "appointments_created_by_users_id_fk",
+      "def": "FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "appointments_patient_id_patients_id_fk",
+      "def": "FOREIGN KEY (patient_id) REFERENCES patients(id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "appointments_completed_by_users_id_fk",
+      "def": "FOREIGN KEY (completed_by) REFERENCES users(id) ON DELETE SET NULL"
+    }
+  ],
+  "apptIndexes": [
+    {
+      "indexname": "appointments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX appointments_pkey ON public.appointments USING btree (id)"
+    },
+    {
+      "indexname": "appointments_patient_id_idx",
+      "indexdef": "CREATE INDEX appointments_patient_id_idx ON public.appointments USING btree (patient_id)"
+    },
+    {
+      "indexname": "appointments_therapist_id_idx",
+      "indexdef": "CREATE INDEX appointments_therapist_id_idx ON public.appointments USING btree (therapist_id)"
+    },
+    {
+      "indexname": "appointments_scheduled_date_idx",
+      "indexdef": "CREATE INDEX appointments_scheduled_date_idx ON public.appointments USING btree (scheduled_date)"
+    }
+  ],
+  "rescheduledFk": [],
+  "counts": [
+    {
+      "t": "users",
+      "c": 27
+    },
+    {
+      "t": "patients",
+      "c": 12
+    },
+    {
+      "t": "audit_logs",
+      "c": 842
+    }
+  ]
+}

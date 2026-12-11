@@ -581,8 +581,9 @@ export function DocumentsManager({
           </DialogHeader>
           <form onSubmit={handleUpload} className="space-y-4 p-5">
             <div className="space-y-2">
-              <Label>Pasien</Label>
+              <Label htmlFor="document-patient">Pasien</Label>
               <AppSelect
+                id="document-patient"
                 name="patientId"
                 required
                 placeholder="Pilih pasien"
@@ -593,8 +594,9 @@ export function DocumentsManager({
               />
             </div>
             <div className="space-y-2">
-              <Label>Jenis Dokumen</Label>
+              <Label htmlFor="document-type">Jenis Dokumen</Label>
               <AppSelect
+                id="document-type"
                 name="documentType"
                 placeholder="Pilih jenis"
                 defaultValue="OTHER"
@@ -666,7 +668,7 @@ export function DocumentsManager({
               </p>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-2 rounded-xl bg-[#FAFAF8] p-3 text-xs text-muted-foreground">
+            <label className="flex cursor-pointer items-start gap-2 rounded-xl bg-[var(--hafta-surface-soft)] p-3 text-xs text-muted-foreground">
               <input
                 type="checkbox"
                 name="patientVisible"

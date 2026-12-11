@@ -13,10 +13,10 @@ import {
 import { cn } from '@/lib/utils';
 
 const controlClass =
-  'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:w-9';
+  'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:w-9';
 
 const pageClass =
-  'flex h-10 min-w-10 items-center justify-center rounded-lg border px-1.5 text-[11px] font-semibold transition-colors sm:h-9 sm:min-w-9 sm:text-xs';
+  'flex h-11 min-w-11 items-center justify-center rounded-lg border px-1.5 text-[11px] font-semibold transition-colors sm:h-9 sm:min-w-9 sm:text-xs';
 
 type PaginationBarBaseProps = {
   page: number;
@@ -195,7 +195,7 @@ export function PaginationBar({ page, pageCount, className, ...props }: Paginati
                   <DropdownMenuTrigger
                     disabled={isChangingSize}
                     aria-label="Baris per halaman"
-                    className="flex h-8 w-24 cursor-pointer items-center justify-between gap-1.5 rounded-xl border border-border bg-card px-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 sm:h-9 sm:w-32"
+                    className="flex h-11 w-24 cursor-pointer items-center justify-between gap-1.5 rounded-xl border border-border bg-card px-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 sm:h-9 sm:w-32"
                   >
                     <span>{props.pageSize}</span>
                     <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />

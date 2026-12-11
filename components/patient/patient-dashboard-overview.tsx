@@ -31,7 +31,6 @@ import { CountdownTimer } from '@/components/ui/countdown-timer';
 import { appointmentRequestExpiresAt } from '@/server/appointment-status';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PatientBookingPanel } from '@/components/patient/patient-booking-panel';
 import { useToast } from '@/components/ui/toast';
 import { cancelPatientAppointmentRequest } from '@/server/actions/appointment-requests';
@@ -277,7 +276,7 @@ export function PatientDashboardOverview({
           <CalendarDays className="h-3 w-3" />
           {formatLongDate(today)}
         </p>
-        <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Halo, {userName?.split(' ')[0] || 'Pasien'}
         </h1>
         <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -435,23 +434,32 @@ export function PatientDashboardOverview({
 
             {latestRecord ? (
               <>
-                <Tabs
-                  value={activeMetric}
-                  onValueChange={(value) => setActiveMetric(value as ChartMetricKey)}
-                  className="mt-3"
+                <div
+                  role="group"
+                  aria-label="Metrik perkembangan terapi"
+                  className="mt-3 grid w-full grid-cols-3 gap-1 rounded-full bg-[var(--hafta-50)] p-1"
                 >
-                  <TabsList className="grid w-full grid-cols-3 gap-1 rounded-full bg-[var(--hafta-50)] p-1">
-                    {PROGRESS_METRICS.map((metric) => (
-                      <TabsTrigger
+                  {PROGRESS_METRICS.map((metric) => {
+                    const active = activeMetric === metric.key;
+                    return (
+                      <button
                         key={metric.key}
-                        value={metric.key}
-                        className="min-h-8 rounded-full px-1.5 text-[10px] font-semibold whitespace-nowrap data-[state=active]:bg-[var(--hafta-300)] data-[state=active]:text-foreground sm:text-[11px]"
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setActiveMetric(metric.key)}
+                        className={cn(
+                          'min-h-11 rounded-full px-1.5 text-[11px] font-semibold whitespace-nowrap transition-colors',
+                          'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35',
+                          active
+                            ? 'bg-[var(--hafta-300)] text-foreground'
+                            : 'text-[var(--hafta-700)] hover:bg-[var(--hafta-100)]',
+                        )}
                       >
                         {metric.label}
-                      </TabsTrigger>
-                    ))}
-                  </TabsList>
-                </Tabs>
+                      </button>
+                    );
+                  })}
+                </div>
 
                 <div className="mt-2 flex min-h-5 items-center justify-between gap-2">
                   <p className="text-[10px] text-muted-foreground">
@@ -553,7 +561,7 @@ export function PatientDashboardOverview({
                 Menunggu hasil evaluasi pertama.
               </p>
             ) : null}
-            <dl className="mt-3 space-y-2.5">
+            <div className="mt-3 space-y-2.5">
               {CONDITION_METRICS.map((metric) => {
                 const value = latestRecord ? Number(latestRecord[metric.field] ?? 0) : null;
                 const previous = previousRecord ? Number(previousRecord[metric.field] ?? 0) : null;
@@ -574,9 +582,9 @@ export function PatientDashboardOverview({
                           <Icon aria-hidden="true" className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
-                          <dt className="text-[11px] font-semibold leading-tight text-foreground">
+                          <span className="block text-[11px] font-semibold leading-tight text-foreground">
                             {metric.label}
-                          </dt>
+                          </span>
                           {tone ? (
                             <span className={cn('mt-1 inline-flex rounded-full px-1.5 py-0.5 text-[9px] font-semibold', TONE_PILL[tone.tone])}>
                               {tone.label}
@@ -584,7 +592,7 @@ export function PatientDashboardOverview({
                           ) : null}
                         </div>
                       </div>
-                      <dd
+                      <span
                         className={cn(
                           'shrink-0 text-lg font-extrabold tabular-nums',
                           value === null
@@ -604,7 +612,7 @@ export function PatientDashboardOverview({
                         ) : (
                           '—'
                         )}
-                      </dd>
+                      </span>
                     </div>
                     {change ? (
                       <p
@@ -640,7 +648,7 @@ export function PatientDashboardOverview({
                   </div>
                 );
               })}
-            </dl>
+            </div>
           </section>
         </aside>
 

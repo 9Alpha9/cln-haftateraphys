@@ -269,7 +269,9 @@ export async function createProgressAmendment(input: unknown): Promise<CreateAme
       return { ok: false, error: 'Sudah ada amandemen aktif untuk rekam ini.' };
     }
 
-    const [inserted] = await db
+    let inserted: { id: string };
+    try {
+      [inserted] = await db
       .insert(therapyProgressRecords)
       .values({
         patientId: original.patientId,
@@ -295,6 +297,15 @@ export async function createProgressAmendment(input: unknown): Promise<CreateAme
         amendmentReason: reason,
       })
       .returning({ id: therapyProgressRecords.id });
+    } catch (error) {
+      const code =
+        (error as { code?: string })?.code ??
+        (error as { cause?: { code?: string } })?.cause?.code;
+      if (code === '23505') {
+        return { ok: false, error: 'Sudah ada amandemen aktif untuk rekam ini.' };
+      }
+      throw error;
+    }
 
     await createAuditLog({
       action: 'progress.amend',

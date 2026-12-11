@@ -1,0 +1,114 @@
+{
+  "ids": {
+    "ownDoc": "6ae53f0a-95d9-493a-b003-23a3c2624adb",
+    "hiddenDoc": "1c5bb8f2-42f5-4b45-92dc-9150403f4433",
+    "foreignDoc": "488dabc3-fa8a-4aa3-92a7-debb30c37e24",
+    "ownProg": "1e57265b-2f0f-48a5-bb1d-18bcc627ef25",
+    "foreignProg": "5057733f-4d06-4d7e-9b22-d17e52086e16",
+    "appt": "8f88631e-454d-42ab-97a4-074ff6e14c75"
+  },
+  "cases": [
+    {
+      "role": "USER",
+      "url": "/api/documents/6ae53f0a-95d9-493a-b003-23a3c2624adb",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "role": "STAFF",
+      "url": "/api/documents/6ae53f0a-95d9-493a-b003-23a3c2624adb",
+      "status": 403,
+      "type": "application/json"
+    },
+    {
+      "role": "ADMIN",
+      "url": "/api/documents/6ae53f0a-95d9-493a-b003-23a3c2624adb",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "role": "USER",
+      "url": "/api/documents/1c5bb8f2-42f5-4b45-92dc-9150403f4433",
+      "status": 403,
+      "type": "application/json"
+    },
+    {
+      "role": "USER",
+      "url": "/api/documents/488dabc3-fa8a-4aa3-92a7-debb30c37e24",
+      "status": 403,
+      "type": "application/json"
+    },
+    {
+      "role": "ADMIN",
+      "url": "/api/documents/488dabc3-fa8a-4aa3-92a7-debb30c37e24",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "role": "STAFF",
+      "url": "/api/documents/488dabc3-fa8a-4aa3-92a7-debb30c37e24",
+      "status": 403,
+      "type": "application/json"
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/api/documents/488dabc3-fa8a-4aa3-92a7-debb30c37e24",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress/1e57265b-2f0f-48a5-bb1d-18bcc627ef25/print",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/progress/1e57265b-2f0f-48a5-bb1d-18bcc627ef25/print",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/progress/1e57265b-2f0f-48a5-bb1d-18bcc627ef25/print",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress/1e57265b-2f0f-48a5-bb1d-18bcc627ef25/pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress/5057733f-4d06-4d7e-9b22-d17e52086e16/print",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress/5057733f-4d06-4d7e-9b22-d17e52086e16/pdf",
+      "status": 404,
+      "type": "text/plain;charset=UTF-8"
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments/8f88631e-454d-42ab-97a4-074ff6e14c75/print",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments/8f88631e-454d-42ab-97a4-074ff6e14c75/pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/appointments/8f88631e-454d-42ab-97a4-074ff6e14c75/print",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    }
+  ]
+}

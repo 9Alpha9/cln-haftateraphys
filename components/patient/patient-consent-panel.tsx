@@ -235,13 +235,13 @@ export function PatientConsentPanel({ consents }: { consents: ConsentView[] }) {
           </div>
         ) : null}
         {publication.length === 0 ? (
-          <p className="rounded-2xl bg-[#FAFAF8] px-4 py-3 text-xs text-muted-foreground">
+          <p className="rounded-2xl bg-[var(--hafta-surface-soft)] px-4 py-3 text-xs text-muted-foreground">
             Belum ada persetujuan opsional untuk ditampilkan.
           </p>
         ) : null}
       </section>
 
-      <div className="flex items-start gap-2.5 rounded-2xl border border-border bg-[#FAFAF8] p-3.5 text-[11px] leading-relaxed text-muted-foreground">
+      <div className="flex items-start gap-2.5 rounded-2xl border border-border bg-[var(--hafta-surface-soft)] p-3.5 text-[11px] leading-relaxed text-muted-foreground">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-foreground" />
         <p>
           Riwayat persetujuan tidak dihapus. Setiap perubahan dicatat pada log audit dan dapat

@@ -86,7 +86,7 @@ export function TopNavbar({ userName }: { userName: string }) {
         </Link>
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--hafta-300)] text-sm font-bold text-[#181700]"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--hafta-300)] text-sm font-bold text-[var(--hafta-ink)]"
         >
           {initials || 'P'}
         </span>

@@ -91,6 +91,7 @@ export function PatientListFilters({
           value={search}
           onChange={(event) => handleSearchChange(event.target.value)}
           placeholder="Cari nama pasien"
+          aria-label="Cari pasien berdasarkan nama"
           className="h-10 w-full rounded-full bg-card pl-10 pr-10 text-xs sm:text-[13px]"
         />
         {search ? (
@@ -101,7 +102,7 @@ export function PatientListFilters({
               setSearch('');
               applyFilters('', status, therapist);
             }}
-            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[var(--hafta-50)] hover:text-foreground"
+            className="tap-target absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[var(--hafta-50)] hover:text-foreground"
           >
             <X className="h-3.5 w-3.5" />
           </button>

@@ -1,0 +1,37 @@
+
+> hafta-fisioterapi@0.1.0 test:e2e:forms /Users/mac/Documents/CODE/cln-haftateraphys
+> playwright test tests/e2e/form-control-states.spec.ts
+
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/e2e/form-control-states.spec.ts:67:3 › kontrak state form control › input: border default HAFTA 200 dan border aktif HAFTA 300 (6.5s)
+  ✓  2 tests/e2e/form-control-states.spec.ts:81:3 › kontrak state form control › select trigger: border aktif oranye + focus ring oranye (keyboard focus) (5.1s)
+  ✓  3 tests/e2e/form-control-states.spec.ts:97:3 › kontrak state form control › date picker trigger: border aktif oranye (6.5s)
+  ✘  4 tests/e2e/form-control-states.spec.ts:114:3 › kontrak state form control › input disabled tidak menampilkan border aktif oranye (31.4s)
+  ✓  5 tests/e2e/form-control-states.spec.ts:128:3 › kontrak state form control › hubungan kontak darurat: opsi kanonik + input kondisional Lainnya (6.7s)
+
+
+  1) tests/e2e/form-control-states.spec.ts:114:3 › kontrak state form control › input disabled tidak menampilkan border aktif oranye 
+
+    TimeoutError: page.waitForURL: Timeout 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+    ============================================================
+
+      24 |   await page.locator('input[name="password"]').fill(PASSWORD);
+      25 |   await page.getByRole('button', { name: /masuk/i }).click();
+    > 26 |   await page.waitForURL(/\/dashboard/, { timeout: 30_000 });
+         |              ^
+      27 | }
+      28 |
+      29 | async function readStyles(page: Page, selector: string) {
+        at login (/Users/mac/Documents/CODE/cln-haftateraphys/tests/e2e/form-control-states.spec.ts:26:14)
+        at /Users/mac/Documents/CODE/cln-haftateraphys/tests/e2e/form-control-states.spec.ts:59:5
+
+    Error Context: test-results/form-control-states-kontra-c276e-mpilkan-border-aktif-oranye/error-context.md
+
+  1 failed
+    tests/e2e/form-control-states.spec.ts:114:3 › kontrak state form control › input disabled tidak menampilkan border aktif oranye 
+  4 passed (1.0m)
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,420 @@
+{
+  "generatedAt": "2026-12-03T18:29:39.454Z",
+  "features": [
+    {
+      "id": "PUB-01",
+      "domain": "Public",
+      "name": "Landing page",
+      "status": "COMPLETE",
+      "roles": [
+        "PUBLIC"
+      ],
+      "requirement": "LP-001–LP-012",
+      "evidence": "Screenshot public__1440-scrolled/390-scrolled; link-check 14/14 resolved",
+      "notes": "Visual & links lulus; scroll-reveal bergantung JS (PERF-003)."
+    },
+    {
+      "id": "PUB-02",
+      "domain": "Public",
+      "name": "Layanan & detail layanan",
+      "status": "COMPLETE",
+      "roles": [
+        "PUBLIC"
+      ],
+      "requirement": "Route /layanan, /layanan/[slug]",
+      "evidence": "Screenshot public_layanan*; content sections render",
+      "notes": "Copy dan alur konsultasi tersedia."
+    },
+    {
+      "id": "PUB-03",
+      "domain": "Public",
+      "name": "Tentang, FAQ, Kontak & peta",
+      "status": "COMPLETE",
+      "roles": [
+        "PUBLIC"
+      ],
+      "requirement": "LP-005, LP-010, LP-011",
+      "evidence": "Screenshot; Google Maps iframe loaded",
+      "notes": "Map tiles perlu waktu render pada screenshot."
+    },
+    {
+      "id": "PUB-04",
+      "domain": "Public",
+      "name": "Privacy & Terms",
+      "status": "COMPLETE",
+      "roles": [
+        "PUBLIC"
+      ],
+      "requirement": "LP-012",
+      "evidence": "Routes 200, content present",
+      "notes": "Perlu review legal owner."
+    },
+    {
+      "id": "AUTH-01",
+      "domain": "Auth",
+      "name": "Login & session cookie",
+      "status": "COMPLETE",
+      "roles": [
+        "ALL"
+      ],
+      "requirement": "AUTH-003, AUTH-006",
+      "evidence": "API login 200; cookie HttpOnly SameSite=Lax; dashboard 200 per role",
+      "notes": "Secure flag tidak dapat diverifikasi pada http lokal."
+    },
+    {
+      "id": "AUTH-02",
+      "domain": "Auth",
+      "name": "Registrasi akun",
+      "status": "COMPLETE (not submitted)",
+      "roles": [
+        "PUBLIC"
+      ],
+      "requirement": "AUTH-001",
+      "evidence": "UI register, validasi, link legal; tidak submit untuk menghindari membuat akun",
+      "notes": "Write flow NOT TESTED (audit-only)."
+    },
+    {
+      "id": "AUTH-03",
+      "domain": "Auth",
+      "name": "Lupa/reset password",
+      "status": "PARTIAL",
+      "roles": [
+        "PUBLIC"
+      ],
+      "requirement": "AUTH-004",
+      "evidence": "Request reset non-existent → 200 generik; email provider configured",
+      "notes": "Reset end-to-end tidak dijalankan (mengirim email)."
+    },
+    {
+      "id": "AUTH-04",
+      "domain": "Auth",
+      "name": "Verifikasi email",
+      "status": "PARTIAL",
+      "roles": [
+        "ALL"
+      ],
+      "requirement": "AUTH-002",
+      "evidence": "Kartu verifikasi + endpoint API; requireEmailVerification=false; tidak ada gate",
+      "notes": "SEC-002."
+    },
+    {
+      "id": "AUTH-05",
+      "domain": "Auth",
+      "name": "MFA staf",
+      "status": "PARTIAL",
+      "roles": [
+        "ADMIN",
+        "SUPER_ADMIN",
+        "THERAPIST"
+      ],
+      "requirement": "AUTH-005",
+      "evidence": "TOTP/backup code opt-in; tidak ada enforcement",
+      "notes": "SEC-001."
+    },
+    {
+      "id": "AUTH-06",
+      "domain": "Auth",
+      "name": "Suspend/revoke session",
+      "status": "COMPLETE (read/code)",
+      "roles": [
+        "SUPER_ADMIN"
+      ],
+      "requirement": "AUTH-006, SA-001",
+      "evidence": "setUserSuspension menghapus sessions + audit; session list/revoke",
+      "notes": "Mutasi tidak dijalankan pada audit ini."
+    },
+    {
+      "id": "USER-01",
+      "domain": "Patient",
+      "name": "Profil pasien",
+      "status": "COMPLETE (read)",
+      "roles": [
+        "USER"
+      ],
+      "requirement": "PT-001",
+      "evidence": "Screenshot /dashboard/profile; data dummy",
+      "notes": "Update write NOT TESTED."
+    },
+    {
+      "id": "USER-02",
+      "domain": "Patient",
+      "name": "Patient intake",
+      "status": "COMPLETE (read)",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST"
+      ],
+      "requirement": "PT-002/PT-003",
+      "evidence": "UI intake, validasi, detail drawer; status flow code",
+      "notes": "Submit/review write NOT TESTED."
+    },
+    {
+      "id": "USER-03",
+      "domain": "Patient",
+      "name": "Jadwal & pengajuan appointment",
+      "status": "PARTIAL",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN"
+      ],
+      "requirement": "PT-004, ADM-001",
+      "evidence": "UI booking/availability; list appointment; conflict check code",
+      "notes": "Race DATA-001; write NOT TESTED."
+    },
+    {
+      "id": "USER-04",
+      "domain": "Patient",
+      "name": "Riwayat & progres terapi",
+      "status": "COMPLETE (read)",
+      "roles": [
+        "USER",
+        "THERAPIST",
+        "ADMIN"
+      ],
+      "requirement": "PT-004, ADM-005",
+      "evidence": "Screenshot history/progress; PDF own 200; foreign 404",
+      "notes": "Charts a11y A11Y-003."
+    },
+    {
+      "id": "USER-05",
+      "domain": "Patient",
+      "name": "Dokumen pasien",
+      "status": "COMPLETE",
+      "roles": [
+        "USER",
+        "STAFF",
+        "ADMIN",
+        "THERAPIST"
+      ],
+      "requirement": "PT-004 + REMAINING-WORK §6",
+      "evidence": "Own visible doc 200, hidden 403, foreign 403; API authorization tested",
+      "notes": "R2 configured; upload write NOT TESTED."
+    },
+    {
+      "id": "USER-06",
+      "domain": "Patient",
+      "name": "Consent & privasi",
+      "status": "COMPLETE (read)",
+      "roles": [
+        "USER"
+      ],
+      "requirement": "PT-002",
+      "evidence": "Screenshot consent; policy version; grant/withdraw code",
+      "notes": "Atomicity DATA-003; write NOT TESTED."
+    },
+    {
+      "id": "USER-07",
+      "domain": "Patient",
+      "name": "Latihan mandiri (home program)",
+      "status": "COMPLETE (read)",
+      "roles": [
+        "USER"
+      ],
+      "requirement": "PT-004",
+      "evidence": "Screenshot exercises; empty state",
+      "notes": "Save program write NOT TESTED."
+    },
+    {
+      "id": "CLIN-01",
+      "domain": "Clinical",
+      "name": "Assessment, rencana terapi, sesi, SOAP",
+      "status": "COMPLETE (code/read)",
+      "roles": [
+        "THERAPIST",
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "requirement": "ADM-003/ADM-004/ADM-005",
+      "evidence": "Progress drawer/forms, actions, tests",
+      "notes": "Write workflow NOT TESTED."
+    },
+    {
+      "id": "CLIN-02",
+      "domain": "Clinical",
+      "name": "Finalisasi, amandemen, versioning",
+      "status": "COMPLETE (code/tests)",
+      "roles": [
+        "THERAPIST",
+        "ADMIN"
+      ],
+      "requirement": "ADM-006",
+      "evidence": "Finalized lock; amendment revision; audit",
+      "notes": "Race DATA-002."
+    },
+    {
+      "id": "CLIN-03",
+      "domain": "Clinical",
+      "name": "Cetak/PDF/export rekam medis",
+      "status": "COMPLETE",
+      "roles": [
+        "USER",
+        "ADMIN",
+        "THERAPIST"
+      ],
+      "requirement": "ADM-008",
+      "evidence": "Own PDF 200; foreign PDF 404; print page 404; audit log write",
+      "notes": "PDF render local; cache 60s."
+    },
+    {
+      "id": "ADMIN-01",
+      "domain": "Admin",
+      "name": "Manajemen pasien",
+      "status": "COMPLETE (read)",
+      "roles": [
+        "STAFF",
+        "ADMIN",
+        "THERAPIST",
+        "SUPER_ADMIN"
+      ],
+      "requirement": "ADM-001/ADM-002",
+      "evidence": "Screenshot patients/archived; search/filter",
+      "notes": "Create/archive write NOT TESTED."
+    },
+    {
+      "id": "ADMIN-02",
+      "domain": "Admin",
+      "name": "Manajemen pengguna & role",
+      "status": "PARTIAL",
+      "roles": [
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "requirement": "SA-001/SA-002",
+      "evidence": "Users list/detail drawer; role change code; missing /users/[id] page",
+      "notes": "GAP: halaman detail/roles/staff belum ada."
+    },
+    {
+      "id": "ADMIN-03",
+      "domain": "Admin",
+      "name": "Audit viewer",
+      "status": "COMPLETE (read)",
+      "roles": [
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "requirement": "SA-004",
+      "evidence": "Screenshot audit logs; pagination",
+      "notes": "Mobile table RESP-001; meta PII PRIV-001."
+    },
+    {
+      "id": "ADMIN-04",
+      "domain": "Admin",
+      "name": "Kalender & jadwal terapis",
+      "status": "COMPLETE (read)",
+      "roles": [
+        "ADMIN",
+        "THERAPIST",
+        "SUPER_ADMIN"
+      ],
+      "requirement": "ADM-001/ADM-007",
+      "evidence": "Screenshots calendar/therapist schedule",
+      "notes": "Write schedule NOT TESTED."
+    },
+    {
+      "id": "ADMIN-05",
+      "domain": "Admin",
+      "name": "Pengaturan & maintenance",
+      "status": "COMPLETE (read)",
+      "roles": [
+        "SUPER_ADMIN"
+      ],
+      "requirement": "SA-005, maintenance",
+      "evidence": "Screenshot settings/maintenance; env integration cards",
+      "notes": "Save settings/maintenance NOT TESTED."
+    },
+    {
+      "id": "SA-01",
+      "domain": "Super Admin",
+      "name": "Detail pengguna, matrix role, staff page",
+      "status": "PARTIAL / NOT IMPLEMENTED",
+      "roles": [
+        "SUPER_ADMIN"
+      ],
+      "requirement": "SA-001/SA-002/SA-003",
+      "evidence": "Route /dashboard/users/[userId], /roles, /staff absent; detail drawer exists; role matrix code-defined",
+      "notes": "Perlu keputusan produk v1."
+    },
+    {
+      "id": "NOTIF-01",
+      "domain": "Notification",
+      "name": "Notifikasi in-app & cron reminder",
+      "status": "COMPLETE",
+      "roles": [
+        "ALL"
+      ],
+      "requirement": "§14",
+      "evidence": "Notification UI; /api/cron secret 401 without bearer; Vercel cron config",
+      "notes": "Cron tidak dijalankan (menulis notifikasi)."
+    },
+    {
+      "id": "ERR-01",
+      "domain": "Reliability",
+      "name": "Hafta Unified Error System",
+      "status": "COMPLETE (public/dashboard)",
+      "roles": [
+        "ALL"
+      ],
+      "requirement": "Concept 01",
+      "evidence": "Error screenshots; 401/403/404/status/maintenance; axe clean; 500 boundaries previous QA evidence",
+      "notes": "500 boundary tidak diinjeksi ulang pada audit ini (audit-only)."
+    },
+    {
+      "id": "ANA-01",
+      "domain": "Prototype",
+      "name": "Therapy analysis (AI analytics)",
+      "status": "MOCK/PLACEHOLDER",
+      "roles": [
+        "USER",
+        "THERAPIST"
+      ],
+      "requirement": "Tidak ada requirement",
+      "evidence": "Mock data.ts; no h1/main; unprotected by feature flag",
+      "notes": "GAP-001 — jangan ship."
+    },
+    {
+      "id": "FIN-01",
+      "domain": "Finance",
+      "name": "Billing/payment/invoice",
+      "status": "NOT APPLICABLE",
+      "roles": [],
+      "requirement": "Tidak ditemukan requirement",
+      "evidence": "Tidak ada route/schema finance",
+      "notes": "Tidak termasuk scope v1."
+    },
+    {
+      "id": "OPS-01",
+      "domain": "Operations",
+      "name": "Backup, restore, monitoring, health",
+      "status": "NOT IMPLEMENTED",
+      "roles": [],
+      "requirement": "SECURITY §20, REMAINING-WORK P0/P1",
+      "evidence": "Tidak ada runbook/monitoring/health",
+      "notes": "INFRA-001/INFRA-002."
+    },
+    {
+      "id": "TEST-01",
+      "domain": "Quality",
+      "name": "Automated tests & CI gates",
+      "status": "PARTIAL",
+      "roles": [],
+      "requirement": "AGENTS §9",
+      "evidence": "159 unit tests, 4+5+8 E2E; CI skips lint/E2E; lint fails",
+      "notes": "TEST-001."
+    },
+    {
+      "id": "SEO-01",
+      "domain": "Metadata",
+      "name": "Title/metadata per halaman",
+      "status": "PARTIAL",
+      "roles": [
+        "ALL"
+      ],
+      "requirement": "SEO baseline",
+      "evidence": "Dashboard titles generic; login duplicate brand",
+      "notes": "SEO-001."
+    }
+  ]
+}

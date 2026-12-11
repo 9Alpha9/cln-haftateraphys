@@ -71,7 +71,7 @@ export function SettingsForm({
           </div>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-2.5 rounded-xl bg-[#FAFAF8] p-3 text-xs text-muted-foreground">
+        <label className="flex cursor-pointer items-start gap-2.5 rounded-xl bg-[var(--hafta-surface-soft)] p-3 text-xs text-muted-foreground">
           <input
             type="checkbox"
             name="appointment_reminders_enabled"

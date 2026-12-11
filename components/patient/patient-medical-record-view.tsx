@@ -441,7 +441,7 @@ export function PatientMedicalRecordView({
           </p>
           <Link
             href="/dashboard/appointments"
-            className="mt-4 inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-[var(--hafta-300)] px-5 text-sm font-bold text-[#181700] transition-colors hover:bg-[var(--hafta-400)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
+            className="mt-4 inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-[var(--hafta-300)] px-5 text-sm font-bold text-[var(--hafta-ink)] transition-colors hover:bg-[var(--hafta-400)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hafta-300)]/35"
           >
             Ajukan Jadwal Terapi
           </Link>
@@ -1410,7 +1410,7 @@ export function PatientMedicalRecordView({
                     ].map((step, index, steps) => (
                       <li key={step.label} className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-3">
                         <div className="flex flex-col items-center" aria-hidden="true">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--hafta-300)] text-xs font-bold tabular-nums text-[#181700]">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--hafta-300)] text-xs font-bold tabular-nums text-[var(--hafta-ink)]">
                             {index + 1}
                           </span>
                           {index < steps.length - 1 ? <span className="my-1 w-px flex-1 bg-border" /> : null}

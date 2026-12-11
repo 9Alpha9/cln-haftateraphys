@@ -1,0 +1,120 @@
+[
+  {
+    "packageId": "RP-0",
+    "wave": "Wave 0 — Immediate risk mitigation",
+    "priority": "P0",
+    "title": "Tetapkan kontrol backup/restore dan nonaktifkan prototype klinis",
+    "findingIds": [
+      "INFRA-001",
+      "GAP-001"
+    ],
+    "scope": "Backup/restore/retensi + route /therapy-analysis",
+    "effort": "S–M",
+    "risk": "Sedang (operasional)",
+    "dependencies": []
+  },
+  {
+    "packageId": "RP-1",
+    "wave": "Wave 1 — Critical reliability & security",
+    "priority": "P1",
+    "title": "Perbaiki label form global, booking atomik, MFA, observability",
+    "findingIds": [
+      "A11Y-001",
+      "DATA-001",
+      "SEC-001",
+      "INFRA-002"
+    ],
+    "scope": "label.tsx, booking constraint/RPC, auth MFA gate, monitoring",
+    "effort": "L–XL",
+    "risk": "Tinggi (auth & booking)",
+    "dependencies": [
+      "RP-0"
+    ]
+  },
+  {
+    "packageId": "RP-2",
+    "wave": "Wave 2 — Engineering foundation",
+    "priority": "P2",
+    "title": "Tutup race condition data, perkuat quality gate, dan konsolidasi dependency",
+    "findingIds": [
+      "DATA-002",
+      "DATA-003",
+      "DATA-004",
+      "TEST-001",
+      "ARCH-001",
+      "PERF-001"
+    ],
+    "scope": "constraints/transactions, CI lint+E2E, lockfile/deps",
+    "effort": "M–L",
+    "risk": "Sedang",
+    "dependencies": [
+      "RP-1"
+    ]
+  },
+  {
+    "packageId": "RP-3",
+    "wave": "Wave 3 — Authentication & abuse hardening",
+    "priority": "P2",
+    "title": "Verifikasi email, rate limit per akun/export, dan redaksi audit metadata",
+    "findingIds": [
+      "SEC-002",
+      "SEC-003",
+      "PRIV-001",
+      "PRIV-002",
+      "UX-004"
+    ],
+    "scope": "auth policy, rate limit, audit metadata",
+    "effort": "M",
+    "risk": "Sedang",
+    "dependencies": [
+      "RP-1"
+    ]
+  },
+  {
+    "packageId": "RP-4",
+    "wave": "Wave 4 — Accessibility & UX",
+    "priority": "P2",
+    "title": "Perbaiki tabs, tour ARIA, touch target, onboarding, dan search label",
+    "findingIds": [
+      "A11Y-002",
+      "A11Y-003",
+      "A11Y-004",
+      "A11Y-005",
+      "A11Y-006",
+      "UX-001",
+      "UX-002"
+    ],
+    "scope": "patient dashboard, tour, touch targets, forms",
+    "effort": "M",
+    "risk": "Rendah–sedang",
+    "dependencies": [
+      "A11Y-001"
+    ]
+  },
+  {
+    "packageId": "RP-5",
+    "wave": "Wave 5 — Polish & optimization",
+    "priority": "P3",
+    "title": "Token/typography, metadata, mobile audit table, aset, progressive enhancement",
+    "findingIds": [
+      "UI-001",
+      "UI-002",
+      "RESP-001",
+      "FUNC-001",
+      "FUNC-002",
+      "DATA-005",
+      "PERF-002",
+      "PERF-003",
+      "SEO-001",
+      "INFRA-003",
+      "UX-003",
+      "ARCH-002"
+    ],
+    "scope": "design system, responsive, assets, metadata",
+    "effort": "M",
+    "risk": "Rendah",
+    "dependencies": [
+      "RP-4"
+    ]
+  }
+]

@@ -101,7 +101,7 @@ export function PatientExerciseList({ program }: { program: HomeProgramView | nu
           </span>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 rounded-2xl bg-[#FAFAF8] px-3.5 py-3 text-[11px] text-muted-foreground">
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 rounded-2xl bg-[var(--hafta-surface-soft)] px-3.5 py-3 text-[11px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <CalendarDays className="h-3.5 w-3.5 text-muted-foreground" />
             {startsAt ? `Mulai ${startsAt}` : 'Tanggal mulai belum ditentukan'}
@@ -135,7 +135,7 @@ export function PatientExerciseList({ program }: { program: HomeProgramView | nu
         ))}
       </section>
 
-      <p className="rounded-2xl border border-border bg-[#FAFAF8] px-4 py-3 text-[11px] leading-relaxed text-muted-foreground">
+      <p className="rounded-2xl border border-border bg-[var(--hafta-surface-soft)] px-4 py-3 text-[11px] leading-relaxed text-muted-foreground">
         Hentikan latihan jika muncul nyeri tajam, pusing, atau keluhan baru, lalu hubungi
         fisioterapis Anda. Program ini bersifat panduan dan bukan pengganti evaluasi klinis.
       </p>
