@@ -1,0 +1,13 @@
+import { chromium } from '@playwright/test';
+const OUT='artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/original';
+const b=await chromium.launch({channel:'chrome',headless:true});
+const ctx=await b.newContext({storageState:'artifacts/audits/full-system-audit-2026-12-03/evidence/auth-states/STAFF.json',viewport:{width:1440,height:900}});
+const p=await ctx.newPage();
+await p.goto('http://localhost:3000/dashboard',{waitUntil:'networkidle'});
+await p.route('**/dashboard/patients**', async route => { await new Promise(r=>setTimeout(r,2500)); await route.continue(); });
+const click = p.locator('a[href="/dashboard/patients"]').first();
+await click.click().catch(()=>{});
+await p.waitForTimeout(600);
+await p.screenshot({path:OUT+'/loading_staff_patients_1440.png',fullPage:true});
+console.log(await p.evaluate(()=>({url:location.pathname,text:document.body.innerText.replace(/\s+/g,' ').slice(0,200)})));
+await b.close();

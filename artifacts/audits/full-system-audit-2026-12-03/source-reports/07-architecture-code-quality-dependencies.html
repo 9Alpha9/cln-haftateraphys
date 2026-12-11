@@ -1,0 +1,210 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>07 — Architecture, Code Quality &amp; Dependencies</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, Arial, sans-serif; color:#231c14; font-size:10.2pt; line-height:1.55; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing:-.02em; }
+h2 { font-size: 15pt; margin: 0 0 8px; color:#181700; border-left:4px solid #ff951c; padding-left:10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+p { margin: 7px 0; }
+.muted { color:#7f6f5e; }
+.small { font-size:8.6pt; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:8.4pt; background:#faf7f2; padding:1px 4px; border-radius:4px; }
+.cover { min-height: 240mm; display:flex; flex-direction:column; justify-content:space-between; border-top:10px solid #ff951c; padding:26mm 0 0; }
+.cover .eyebrow { font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#7f4100; font-weight:700; }
+.cover h1 { margin-top:10px; max-width: 150mm; }
+.cover .sub { font-size:13pt; color:#5e5044; max-width:150mm; margin-top:10px; }
+.cover .meta { margin-top: 22mm; }
+.cover .stamp { display:inline-block; margin-top:16mm; padding:8px 14px; border:1px solid #ffd093; border-radius:999px; color:#7f4100; font-weight:700; font-size:9pt; }
+.cover .foot { border-top:1px solid #e7e5e4; padding-top:8px; color:#8a8175; font-size:8.5pt; }
+.toc { margin: 8px 0 0; padding:0; list-style:none; columns:2; column-gap: 16mm; }
+.toc li { padding:4px 0; border-bottom:1px dotted #e7e5e4; break-inside:avoid; }
+.toc b { color:#7f4100; }
+.section { break-before: page; }
+.section:first-of-type { break-before: auto; }
+.badge { display:inline-block; color:#fff; font-weight:800; font-size:8pt; padding:2px 7px; border-radius:999px; letter-spacing:.03em; }
+.chip { display:inline-block; font-size:8pt; font-weight:600; border-radius:999px; padding:2px 7px; margin-left:4px; }
+.chip.ok { background:#e8f5e9; color:#1b5e20; }
+.chip.warn { background:#fff3e0; color:#8a4b00; }
+.tbl { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:8.8pt; }
+.tbl th { background:#faf5ed; color:#5e2f00; text-align:left; font-size:8.2pt; text-transform:uppercase; letter-spacing:.06em; }
+.tbl th,.tbl td { border:1px solid #ece4d9; padding:5px 6px; vertical-align:top; }
+.tbl tr { break-inside:avoid; }
+.tbl.findings td:nth-child(2) { white-space:nowrap; }
+.kv { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; }
+.kv th { width:32mm; text-align:left; vertical-align:top; padding:5px 8px 5px 0; color:#7f4100; font-size:8.4pt; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #f0e9df; }
+.kv td { padding:5px 0; border-bottom:1px solid #f0e9df; }
+.kv ul { margin:0; padding-left:16px; }
+.finding { break-inside:auto; border:1px solid #ece4d9; border-left:4px solid #ff951c; border-radius:8px; padding:10px 12px; margin:10px 0 14px; }
+.finding-head { display:flex; align-items:center; gap:6px; break-after:avoid; }
+.fid { font-family:monospace; font-weight:800; color:#7f4100; }
+.conf { margin-left:auto; font-size:8pt; color:#8a8175; }
+.fig { margin: 10px 0 14px; break-inside: avoid; text-align:center; }
+.fig img { max-width:100%; max-height: 165mm; object-fit: contain; border:1px solid #e7e5e4; border-radius:6px; }
+.fig figcaption { font-size:8.2pt; color:#7f6f5e; margin-top:4px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid .fig { margin:0; }
+.grid .fig img { width:100%; height:52mm; object-fit:contain; }
+.callout { background:#faf5ed; border:1px solid #ffd093; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.callout.danger { background:#fdf2f2; border-color:#f5b5b5; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 12px; }
+.kpi div { border:1px solid #ece4d9; border-radius:8px; padding:8px; }
+.kpi b { display:block; font-size:18pt; color:#181700; }
+.kpi span { font-size:8pt; color:#7f6f5e; text-transform:uppercase; letter-spacing:.08em; }
+.bar { height:9px; background:#f1e8dc; border-radius:99px; overflow:hidden; margin-top:3px; }
+.bar > i { display:block; height:100%; background:#ff951c; }
+ul,ol { margin:6px 0 8px; padding-left:18px; }
+li { margin:2px 0; }
+.pagebreak { break-before:page; }
+.avoid { break-inside:avoid; }
+.center { text-align:center; }
+.tiny { font-size:7.8pt; color:#8a8175; }
+.arch { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+.arch .row { display:flex; gap:5px; }
+.arch .node { flex:1; border:1px solid #e7e5e4; border-radius:6px; padding:6px; font-size:8pt; background:#fff; }
+.arch .node b { display:block; color:#7f4100; }
+</style></head><body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Hafta Fisioterapi · Audit Sistem Menyeluruh</div>
+      <h1>07 — Architecture, Code Quality &amp; Dependencies</h1>
+      <p class="sub">Peta arsitektur, inventory, dependency, kode mati, dan temuan teknis.</p>
+      <div class="stamp">Audit-only · tidak ada perubahan source aplikasi</div>
+    </div>
+    <div class="meta small">
+      <table class="kv">
+        <tr><th>Tanggal audit</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+        <tr><th>Branch / commit</th><td><code>develop</code> / <code>2eaf40a8745d</code></td></tr>
+        <tr><th>Environment</th><td>Local production build (next start), Neon development database, dummy accounts only</td></tr>
+        <tr><th>Stack</th><td>Next.js 16.3.0 · React 19.2.8 · Node 24.20.0 · pnpm 10.28.0</td></tr>
+        <tr><th>Data</th><td>Hanya akun dummy <code>*.dummy.hafta.test</code>; tidak ada data pasien nyata di laporan ini</td></tr>
+      </table>
+    </div>
+    <div class="foot">Dokumen internal. Temuan dan bukti harus ditinjau sebelum remediasi. Laporan tidak menyatakan kepatuhan hukum.</div>
+  </section>
+  <section class="section">
+    <h2>Daftar isi</h2>
+    <ul class="toc"><li><b>1.</b> Arsitektur</li><li><b>2.</b> Inventory</li><li><b>3.</b> Dependency</li><li><b>4.</b> Temuan</li><li><b>5.</b> Positive findings</li></ul>
+    <div class="callout small" style="margin-top:14px">
+      <b>Cara membaca:</b> setiap temuan memiliki ID unik yang sama pada seluruh laporan, findings.json/csv, backlog, dan Visual Atlas.
+      Status <i>Confirmed</i> berarti bukti source/runtime tersedia; <i>Suspected / measured locally</i> berarti masih memerlukan verifikasi tambahan.
+    </div>
+    <h3 style="margin-top:18px">Ringkasan audit</h3>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Commit / branch</td><td>2eaf40a8745d / develop</td></tr><tr><td>Route terinventarisasi</td><td>65 (49 page, 10 API)</td></tr><tr><td>Screenshot</td><td>164 record / 152 unik</td></tr><tr><td>Role</td><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER</td></tr><tr><td>Responsive checks</td><td>360 · overflow 0</td></tr><tr><td>Status temuan</td><td>33 confirmed · 3 perlu verifikasi</td></tr></tbody></table>
+    <div class="callout small"><b>Environment:</b> Local production build (next start), Neon development database, dummy accounts only. <b>Metode:</b> static review, inventory, production build lokal, browser walkthrough, axe-core 4.13, API probes read-only, DB metadata read-only. Write flow tidak dijalankan.</div>
+  </section>
+  
+  <section class="section">
+    <h2>1. Arsitektur aktual</h2>
+    <div class="arch">
+      <div class="row"><div class="node"><b>Browser</b>React 19 · App Router · client components (shell, forms, motion)</div></div>
+      <div class="row"><div class="node"><b>proxy.ts</b>CSP nonce · rate limit auth (DB) · maintenance rewrite · host routing</div></div>
+      <div class="row"><div class="node"><b>Server Components / Actions</b>layouts, page guards, requireSession/requirePermission, Zod</div><div class="node"><b>API routes</b>auth, cron, documents, notifications, stats, avatar, reviews, regions</div></div>
+      <div class="row"><div class="node"><b>server/queries</b>scope objektif + Drizzle</div><div class="node"><b>server/actions</b>mutasi + audit</div><div class="node"><b>db/schema</b>25 tabel · 44 FK · 38 migration</div></div>
+      <div class="row"><div class="node"><b>Neon PostgreSQL</b>neon-http driver (tanpa interactive transaction)</div><div class="node"><b>Cloudflare R2</b>dokumen privat</div><div class="node"><b>Better Auth</b>session cookie · 2FA opt-in</div></div>
+    </div>
+    <p>Pemisahan app/components/server/db/lib konsisten. Boundary server/client jelas pada mayoritas halaman. Kelemahan utama: invariant data bergantung pada application check karena driver HTTP tidak mendukung transaksi interaktif; observability tidak ada; beberapa prototype/komponen mati tertinggal.</p>
+    <h2>2. Inventory</h2>
+    <table class="tbl "><thead><tr><th>Aspek</th><th>Jumlah</th></tr></thead><tbody><tr><td>Route</td><td>65</td></tr><tr><td>Page route</td><td>49</td></tr><tr><td>API route</td><td>10</td></tr><tr><td>Dynamic page</td><td>6</td></tr><tr><td>Komponen</td><td>206</td></tr><tr><td>Server action file</td><td>34</td></tr><tr><td>Query file</td><td>— (lihat server/queries)</td></tr><tr><td>Client component (use client)</td><td>164 file</td></tr><tr><td>Hardcoded hex</td><td>466 pada 68 file</td></tr><tr><td>Type any/as any</td><td>11</td></tr><tr><td>Migrations</td><td>38 (drizzle check: Everything fine)</td></tr></tbody></table>
+    <h2>3. Dependency & kode mati</h2>
+    <table class="tbl "><thead><tr><th>Dependency</th><th>Versi</th><th>Status</th><th>Catatan</th></tr></thead><tbody><tr><td>next</td><td>latest → 16.3.0</td><td>RISK</td><td>Spec "latest" tidak reproducible</td></tr><tr><td>motion</td><td>14.9.1</td><td>KEEP</td><td>Dipakai animate-ui/error illustration</td></tr><tr><td>framer-motion</td><td>13.1.0</td><td>KEEP/RISK</td><td>Dipakai shell/auth; duplikasi engine</td></tr><tr><td>@animate-ui/react</td><td>2.4.2</td><td>KEEP</td><td>Ikon/loader</td></tr><tr><td>jspdf</td><td>3.0.1</td><td>UNUSED</td><td>Tidak diimpor source</td></tr><tr><td>html2canvas</td><td>1.4.1</td><td>UNUSED</td><td>Tidak diimpor source</td></tr><tr><td>shadcn</td><td>4.16.2</td><td>UNUSED (runtime)</td><td>CLI di dependencies</td></tr><tr><td>@radix-ui/react-slot</td><td>1.3.3</td><td>UNUSED</td><td>Tidak diimpor source</td></tr><tr><td>package-lock.json</td><td>Mei/Ags 2026</td><td>STALE</td><td>Dua lockfile dengan pnpm</td></tr></tbody></table>
+    <p>Delapan primitive UI tidak diimpor (pagination, sheet, chart, number-input, print-button, print-footer, separator, notification-inbox-popover). Sebagian mungkin roadmap; perlu keputusan pemilik.</p>
+    <h2>4. Temuan</h2>
+    <section class="finding">
+  <div class="finding-head"><span class="fid">ARCH-001</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Reproducibility dependency: next &quot;latest&quot;, dua lockfile, dan dependency tidak terpakai</h3>
+  <p class="muted">Architecture / Dependencies · Build reproducibility</p>
+  <p>package.json memakai &quot;next&quot;: &quot;latest&quot; dan &quot;eslint-config-next&quot;: &quot;latest&quot;; package-lock.json (npm, 536 KB, Agustus) masih ada bersama pnpm-lock.yaml. jspdf, html2canvas, shadcn, dan @radix-ui/react-slot tidak diimpor source.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Install di masa depan dapat mengambil versi berbeda; dua lockfile membingungkan deployment; dependency mati menambah surface/size.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Dependency hygiene belum dikonsolidasikan.</td></tr>
+    <tr><th>Peran / route</th><td> / </td></tr>
+    <tr><th>Komponen</th><td>package.json, package-lock.json, pnpm-lock.yaml</td></tr>
+    <tr><th>Bukti</th><td><ul><li>package.json:60 next latest</li><li>dua lockfile ada</li><li>import scan: jspdf 0, html2canvas 0, shadcn 0, @radix-ui/react-slot 0</li></ul></td></tr>
+    <tr><th>Source</th><td><code>package.json:60</code> <code>package.json:56</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Pin versi major/minor, hapus package-lock.json jika pnpm satu-satunya package manager, hapus dependency mati.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Satu lockfile, versi pinned, build reproducible.</li><li>Dependency mati dihapus.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>pnpm install --frozen-lockfile di CI bersih.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Dependency review</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">ARCH-002</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">Medium</span><span class="chip warn">Confirmed / needs product decision</span></div>
+  <h3>Delapan UI primitive tidak terpakai dan dua animation engine berjalan paralel</h3>
+  <p class="muted">Architecture / Dead code · Code quality</p>
+  <p>Delapan primitive tidak diimpor source. motion 14.9.1 dan framer-motion 13.1.0 sama-sama dipakai (6 vs 9 import) sehingga ada duplikasi engine.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Bundle dan maintenance bertambah; risiko dua pola animasi.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed for unused files; engine duplication is a trade-off</b> — Tidak ada pemilik/roadmap untuk primitive; migrasi engine belum selesai.</td></tr>
+    <tr><th>Peran / route</th><td> / </td></tr>
+    <tr><th>Komponen</th><td>components/ui/pagination.tsx, components/ui/sheet.tsx, components/ui/chart.tsx, components/ui/number-input.tsx, components/ui/print-button.tsx, components/ui/print-footer.tsx, components/ui/separator.tsx, components/ui/notification-inbox-popover.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>Import scan</li><li>package.json motion/framer-motion</li><li>REMAINING-WORK §9</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/ui/*</code> <code>package.json:54</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Putuskan hapus/pertahankan primitive; konsolidasikan ke satu engine (motion) bila memungkinkan.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Tidak ada komponen tanpa pemilik; satu strategi animasi.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Dependency graph + build size.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Design system decisions</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">UI-001</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Design token drift: 466 hardcoded hex pada 68 file</h3>
+  <p class="muted">UI / Design system · Design system</p>
+  <p>Warna seperti #181700 (127×), #FAFAF8 (37×), #e7e5e4 (25×) ditulis langsung, sementara token global mendefinisikan #040100, dst. Beberapa nilai menduplikasi token dengan nama berbeda.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Perubahan tema/kontras tidak konsisten; risiko regresi visual dan aksesibilitas.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Komponen historis belum dimigrasikan ke token.</td></tr>
+    <tr><th>Peran / route</th><td> / *</td></tr>
+    <tr><th>Komponen</th><td>components/**, app/**</td></tr>
+    <tr><th>Bukti</th><td><ul><li>grep hex: 466 occurrences / 68 files</li><li>Top: #181700 127, #FAFAF8 37, #e7e5e4 25</li></ul></td></tr>
+    <tr><th>Source</th><td><code>app/globals.css:12</code> <code>components/auth/login-form.tsx:308</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Petakan nilai ke token semantik secara bertahap; larang hex baru di feature component.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Tidak ada hex baru di komponen fitur; token konsisten.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Lint/stylelint + visual regression.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Design system owner</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">DATA-005</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Kolom appointments.rescheduled_from_id tidak memiliki foreign key</h3>
+  <p class="muted">Data integrity · Appointment history</p>
+  <p>rescheduledFromId adalah uuid tanpa references(); DB metadata tidak menemukan constraint FK.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Referensi dapat menjadi orphan jika appointment sumber dihapus; riwayat reschedule tidak andal.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Kolom didefinisikan tanpa FK.</td></tr>
+    <tr><th>Peran / route</th><td> / /dashboard/appointments</td></tr>
+    <tr><th>Komponen</th><td>db/schema/appointments.ts, database</td></tr>
+    <tr><th>Bukti</th><td><ul><li>db/schema/appointments.ts:42</li><li>DB metadata: rescheduledFk []</li></ul></td></tr>
+    <tr><th>Source</th><td><code>db/schema/appointments.ts:42</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Tambahkan FK ON DELETE SET NULL melalui migration.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>FK ada dan migration aman untuk data lama.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Migration + query integritas.</td></tr>
+    <tr><th>Effort / dependency</th><td>XS / Migration approval</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">FUNC-001</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Route rule SUPER_ADMIN mengizinkan halaman yang justru menolak/redirect</h3>
+  <p class="muted">Functional / Authorization consistency · Route policy</p>
+  <p>SUPER_ADMIN lolos route allowlist untuk documents/progress, tetapi halaman menampilkan 404 (documents) atau redirect ke dashboard (progress) karena permission klinis tidak dimiliki (SA-005). Navigasi tidak menampilkan link, tetapi URL langsung menghasilkan state membingungkan.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Kontrak route tidak konsisten; 404/redirect yang tidak perlu dan potensi kebingungan saat audit akses.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Route rule dan page guard menggunakan matriks berbeda.</td></tr>
+    <tr><th>Peran / route</th><td>SUPER_ADMIN / /dashboard/documents, /dashboard/progress</td></tr>
+    <tr><th>Komponen</th><td>lib/permissions/dashboard-routes.ts, app/dashboard/documents/page.tsx, app/dashboard/progress/page.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>Akses SA /dashboard/documents → h1 &quot;Halaman tidak ditemukan&quot;</li><li>Akses SA /dashboard/progress → redirect /dashboard</li><li>route rules ALL_ROLES/CLINICAL_ROLES</li></ul></td></tr>
+    <tr><th>Source</th><td><code>lib/permissions/dashboard-routes.ts:15</code> <code>app/dashboard/documents/page.tsx:19</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Selaraskan route rules dengan permission klinis SA, atau tambahkan guard UI yang eksplisit.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Route rule dan page guard konsisten untuk semua role.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Matriks akses otomatis per role.</td></tr>
+    <tr><th>Effort / dependency</th><td>XS / SA-005 policy</td></tr>
+  </table>
+</section>
+    <h2>5. Positive findings</h2>
+    <ul><li>Authorization objektif terpusat di query layer (bukan hanya UI).</li><li>Audit event untuk login, mutasi klinis, export, role, consent.</li><li>Drizzle migration konsisten; tidak ada raw SQL injection path yang ditemukan.</li><li>Error system terpusat dan context-aware (lihat laporan 04).</li></ul>
+  </section>
+  </body></html>

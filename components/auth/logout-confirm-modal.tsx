@@ -63,24 +63,24 @@ function ModalContent({ onConfirm, onCancel }: { onConfirm: () => void; onCancel
         <div className="p-4 sm:p-5">
           <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:text-left">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)]">
-              <LogOut className="h-5 w-5 text-[#181700]" />
+              <LogOut className="h-5 w-5 text-[var(--hafta-ink)]" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-base font-bold leading-tight text-[#181700] sm:text-lg">Konfirmasi Keluar</h3>
+              <h3 className="text-base font-bold leading-tight text-[var(--hafta-ink)] sm:text-lg">Konfirmasi Keluar</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-stone-600 sm:text-sm">
                 Sesi Anda akan keluar otomatis dalam{' '}
-                <span className="font-bold text-[#181700]">{seconds}</span>{' '}
+                <span className="font-bold text-[var(--hafta-ink)]">{seconds}</span>{' '}
                 detik. Pilih opsi di bawah ini.
               </p>
             </div>
           </div>
         </div>
-        <div className="flex flex-col-reverse gap-2 border-t border-stone-100 bg-[#FAFAF8] px-4 py-3.5 sm:flex-row sm:justify-end sm:gap-3 sm:px-5 sm:py-4">
+        <div className="flex flex-col-reverse gap-2 border-t border-stone-100 bg-[var(--hafta-surface-soft)] px-4 py-3.5 sm:flex-row sm:justify-end sm:gap-3 sm:px-5 sm:py-4">
           <Button
             type="button"
             variant="outline"
             onClick={onCancel}
-            className="h-10 w-full rounded-full border border-stone-200 bg-white px-4 text-xs font-semibold text-[#181700] transition-all hover:bg-stone-100 active:scale-[0.99] sm:w-auto"
+            className="h-10 w-full rounded-full border border-stone-200 bg-white px-4 text-xs font-semibold text-[var(--hafta-ink)] transition-all hover:bg-stone-100 active:scale-[0.99] sm:w-auto"
           >
             Batal
           </Button>
@@ -90,7 +90,7 @@ function ModalContent({ onConfirm, onCancel }: { onConfirm: () => void; onCancel
               clearTimer();
               onConfirm();
             }}
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-[#181700] transition-all hover:bg-[var(--hafta-400)] active:scale-[0.99] sm:w-auto"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-[var(--hafta-ink)] transition-all hover:bg-[var(--hafta-400)] active:scale-[0.99] sm:w-auto"
           >
             <LogOut className="h-4 w-4" /> Keluar Sekarang
           </Button>

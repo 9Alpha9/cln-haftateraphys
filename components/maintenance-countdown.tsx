@@ -20,15 +20,21 @@ function calculateRemaining(target: string): Remaining | null {
 
 function Unit({ value, label }: { value: number; label: string }) {
   return (
-    <div className="flex min-w-[58px] flex-col items-center rounded-xl border border-stone-200 bg-white px-3 py-2">
-      <span className="font-mono text-xl font-bold tabular-nums text-[#181700]">
+    <span className="flex min-w-[2.5rem] flex-col items-center">
+      <span className="font-mono text-lg font-semibold leading-none tabular-nums text-foreground">
         {String(value).padStart(2, '0')}
       </span>
-      <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-stone-500">{label}</span>
-    </div>
+      <span className="mt-1 text-[9px] font-semibold uppercase tracking-wide text-muted-foreground">
+        {label}
+      </span>
+    </span>
   );
 }
 
+/**
+ * Countdown pemeliharaan — hanya ditampilkan bila waktu selesai benar-benar
+ * dikonfigurasi. Tidak ada progress bar atau estimasi palsu.
+ */
 export function MaintenanceCountdown({ until }: { until: string }) {
   const [remaining, setRemaining] = useState<Remaining | null>(null);
 
@@ -41,26 +47,30 @@ export function MaintenanceCountdown({ until }: { until: string }) {
 
   if (!until) return null;
 
-  const finished = remaining && remaining.days + remaining.hours + remaining.minutes + remaining.seconds === 0;
+  const finished =
+    remaining && remaining.days + remaining.hours + remaining.minutes + remaining.seconds === 0;
 
   return (
-    <div className="mt-7 w-full max-w-lg rounded-2xl border border-stone-200/80 bg-white/70 p-4 backdrop-blur">
-      <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500">
-        <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
+    <div className="flex flex-col items-center text-center">
+      <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+        <Clock3 className="size-3.5" aria-hidden="true" />
         {finished ? 'Pemeliharaan segera berakhir' : 'Perkiraan kembali normal'}
       </p>
+
       {finished ? (
-        <p className="mt-2 text-sm text-stone-600">Silakan muat ulang halaman beberapa saat lagi.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Silakan tekan Coba kembali beberapa saat lagi.
+        </p>
       ) : (
-        <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start" aria-live="polite">
+        <div className="mt-3 flex items-start justify-center gap-3">
           <Unit value={remaining?.days ?? 0} label="Hari" />
           <Unit value={remaining?.hours ?? 0} label="Jam" />
           <Unit value={remaining?.minutes ?? 0} label="Menit" />
           <Unit value={remaining?.seconds ?? 0} label="Detik" />
         </div>
       )}
-      <p className="mt-2 text-[10px] text-stone-400">
-        Waktu selesai:{' '}
+
+      <p className="mt-2 text-[11px] text-muted-foreground">
         {new Date(until).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })} WIB
       </p>
     </div>

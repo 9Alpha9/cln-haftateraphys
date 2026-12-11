@@ -1,21 +1,20 @@
-'use client';
-
-import { usePathname } from 'next/navigation';
 import { ErrorState } from '@/components/errors/error-state';
+import { ErrorViewport } from '@/components/errors/error-viewport';
 
+/**
+ * 404 di dalam dashboard shell. Dipakai oleh `app/dashboard/not-found.tsx`
+ * (unknown nested route) dan oleh layout untuk route yang tidak diizinkan role.
+ * Sidebar/topbar tetap tersedia karena komponen ini dirender di dalam
+ * `app/dashboard/layout.tsx`.
+ */
 export default function DashboardNotFound() {
-  const pathname = usePathname();
-
   return (
-    <div className="flex min-h-[60vh] items-center justify-center py-8">
+    <ErrorViewport context="dashboard">
       <ErrorState
-        compact
         code={404}
-        pathname={pathname}
-        homeHref="/dashboard"
-        description="Halaman panel ini tidak tersedia atau Anda tidak memiliki akses ke alamat tersebut. Periksa kembali menu yang tersedia untuk peran akun Anda."
+        description="Halaman ini tidak tersedia. Kembali ke dashboard untuk melanjutkan aktivitas Anda."
         primaryAction={{ href: '/dashboard', label: 'Kembali ke dashboard' }}
       />
-    </div>
+    </ErrorViewport>
   );
 }

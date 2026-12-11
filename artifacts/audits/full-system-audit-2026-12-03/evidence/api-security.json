@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-03T17:15:47.892Z",
+  "adminDocCount": 0,
+  "userDocCount": 0,
+  "cases": [
+    {
+      "role": "ANON",
+      "url": "/api/notifications",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "role": "ANON",
+      "url": "/api/dashboard/stats",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "role": "ANON",
+      "url": "/api/profile/avatar",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "role": "ANON",
+      "url": "/api/cron/appointment-reminders",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "role": "ANON",
+      "url": "/api/reviews",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "ANON",
+      "url": "/api/regions",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "USER",
+      "url": "/api/notifications",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "STAFF",
+      "url": "/api/notifications",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "ADMIN",
+      "url": "/api/notifications",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/api/notifications",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "USER",
+      "url": "/api/dashboard/stats",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "STAFF",
+      "url": "/api/dashboard/stats",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "ADMIN",
+      "url": "/api/dashboard/stats",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/api/dashboard/stats",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "role": "USER",
+      "url": "/api/documents/00000000-0000-4000-8000-000000000000",
+      "status": 404,
+      "contentType": "application/json"
+    }
+  ]
+}

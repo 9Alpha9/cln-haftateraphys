@@ -10,8 +10,8 @@ const ROLE_LABELS: Record<Role, string> = {
 
 const ROLE_COLORS: Record<Role, string> = {
   SUPER_ADMIN:
-    'border border-[var(--hafta-org-200)] bg-[var(--hafta-org-100)] text-[#181700]',
-  ADMIN: 'border border-stone-200 bg-stone-100 text-[#181700]',
+    'border border-[var(--hafta-org-200)] bg-[var(--hafta-org-100)] text-[var(--hafta-ink)]',
+  ADMIN: 'border border-stone-200 bg-stone-100 text-[var(--hafta-ink)]',
   THERAPIST:
     'border border-[var(--hafta-grn-200)] bg-[var(--hafta-grn-50)] text-[var(--hafta-grn-700)]',
   STAFF: 'border border-blue-200 bg-blue-50 text-blue-700',

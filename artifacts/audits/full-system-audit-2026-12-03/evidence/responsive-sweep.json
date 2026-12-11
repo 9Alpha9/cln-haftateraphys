@@ -1,0 +1,2538 @@
+{
+  "generatedAt": "2026-12-03T17:36:20.641Z",
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "checks": 360,
+  "issues": [],
+  "results": [
+    {
+      "role": "PUBLIC",
+      "url": "/",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 9737
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 9496
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 9414
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 9424
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 8432
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 6872
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 6689
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 6644
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 6644
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 6517
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 6355
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 6269
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 6281
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 5015
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 3939
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 3883
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 3956
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 3956
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan/cedera-olahraga",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 4379
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan/cedera-olahraga",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 4238
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan/cedera-olahraga",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 4180
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan/cedera-olahraga",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 4170
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan/cedera-olahraga",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 3898
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan/cedera-olahraga",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 2824
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan/cedera-olahraga",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 2838
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan/cedera-olahraga",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 2884
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/layanan/cedera-olahraga",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 2884
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/tentang",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 7487
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/tentang",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 7115
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/tentang",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 7040
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/tentang",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 6907
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/tentang",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 5469
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/tentang",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 4895
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/tentang",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 4598
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/tentang",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 4523
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/tentang",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 4523
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/faq",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 2638
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/faq",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 2465
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/faq",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 2374
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/faq",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 2306
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/faq",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1895
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/faq",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1718
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/faq",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1695
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/faq",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1695
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/faq",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1695
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/kontak",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 7219
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/kontak",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 6861
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/kontak",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 6770
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/kontak",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 6661
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/kontak",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 5173
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/kontak",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 4504
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/kontak",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 4259
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/kontak",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 4254
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/kontak",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 4254
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/therapy-analysis",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/therapy-analysis",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/therapy-analysis",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/therapy-analysis",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/therapy-analysis",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/therapy-analysis",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/therapy-analysis",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/therapy-analysis",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/therapy-analysis",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/privacy",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 12558
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/privacy",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 10533
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/privacy",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 10113
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/privacy",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 9180
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/privacy",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 6257
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/privacy",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 5830
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/privacy",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 5807
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/privacy",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 5807
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/privacy",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 5807
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/terms",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 12572
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/terms",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 10633
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/terms",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 10249
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/terms",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 9489
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/terms",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 6428
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/terms",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 6067
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/terms",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 6044
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/terms",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 6044
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/terms",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 6044
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/login",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/login",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/login",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/login",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/login",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/login",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/login",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/login",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/login",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/register",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 961
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/register",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 961
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/register",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 961
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/register",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 961
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/register",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1017
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/register",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/register",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/register",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/register",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forgot-password",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forgot-password",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forgot-password",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forgot-password",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forgot-password",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forgot-password",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forgot-password",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forgot-password",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forgot-password",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/unauthorized",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/unauthorized",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/unauthorized",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/unauthorized",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/unauthorized",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/unauthorized",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/unauthorized",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/unauthorized",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/unauthorized",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forbidden",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1578
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forbidden",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1578
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forbidden",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1559
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forbidden",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1552
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forbidden",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1278
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forbidden",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1092
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forbidden",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1070
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forbidden",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1070
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/forbidden",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1070
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/status?code=500&ref=HF-500-ABCD1234",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1678
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/status?code=500&ref=HF-500-ABCD1234",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1657
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/status?code=500&ref=HF-500-ABCD1234",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1634
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/status?code=500&ref=HF-500-ABCD1234",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1616
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/status?code=500&ref=HF-500-ABCD1234",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1289
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/status?code=500&ref=HF-500-ABCD1234",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1104
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/status?code=500&ref=HF-500-ABCD1234",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1081
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/status?code=500&ref=HF-500-ABCD1234",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1081
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/status?code=500&ref=HF-500-ABCD1234",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1081
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/maintenance",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/maintenance",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/maintenance",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/maintenance",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/maintenance",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/maintenance",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/maintenance",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/maintenance",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/maintenance",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/halaman-tidak-ada-audit",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1524
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/halaman-tidak-ada-audit",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1524
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/halaman-tidak-ada-audit",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1505
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/halaman-tidak-ada-audit",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1521
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/halaman-tidak-ada-audit",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1248
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/halaman-tidak-ada-audit",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1063
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/halaman-tidak-ada-audit",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1040
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/halaman-tidak-ada-audit",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1040
+    },
+    {
+      "role": "PUBLIC",
+      "url": "/halaman-tidak-ada-audit",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1040
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 2189
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 2171
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 2171
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 2135
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1990
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1198
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1093
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1093
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1093
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1496
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1459
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1441
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1441
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1370
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1370
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1370
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1370
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/appointments",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1370
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/documents",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1818
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/documents",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1760
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/documents",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1703
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/documents",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1703
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/documents",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1219
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/documents",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 986
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/documents",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 922
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/documents",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/documents",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/history",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1106
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/history",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 918
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/history",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 901
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/history",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 901
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/history",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 932
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/history",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/history",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/history",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/history",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 2645
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 2629
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 2598
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 2532
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 2662
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1001
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 925
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/progress",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/consent",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 2932
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/consent",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 2657
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/consent",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 2600
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/consent",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 2431
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/consent",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 2261
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/consent",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1800
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/consent",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1535
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/consent",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1498
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/consent",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1479
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/exercises",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/exercises",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/exercises",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/exercises",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/exercises",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/exercises",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/exercises",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/exercises",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "USER",
+      "url": "/dashboard/exercises",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1644
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1624
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1624
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1605
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1662
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1207
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1184
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1154
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1154
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/patients",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1710
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/patients",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1710
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/patients",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1690
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/patients",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1690
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/patients",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1089
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/patients",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 969
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/patients",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 969
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/patients",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 969
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/patients",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 969
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/calendar",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 976
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/calendar",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 976
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/calendar",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 976
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/calendar",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 944
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/calendar",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1001
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/calendar",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 985
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/calendar",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 985
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/calendar",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 985
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/calendar",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 985
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/intake",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 2309
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/intake",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 2290
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/intake",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 2290
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/intake",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 2290
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/intake",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1578
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/intake",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1499
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/intake",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1103
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/intake",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1103
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/intake",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1067
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/users",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 2644
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/users",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 2376
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/users",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 2376
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/users",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 2376
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/users",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1198
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/users",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1142
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/users",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1142
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/users",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1142
+    },
+    {
+      "role": "STAFF",
+      "url": "/dashboard/users",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1126
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1644
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1624
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1624
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1605
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1698
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1207
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1184
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1154
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1154
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/patients",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1710
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/patients",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1710
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/patients",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1690
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/patients",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1690
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/patients",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1089
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/patients",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 969
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/patients",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 969
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/patients",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 969
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/patients",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 969
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/progress",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 845
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/progress",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 813
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/progress",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/progress",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/progress",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/progress",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/progress",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/progress",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/progress",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/therapist-schedule",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1864
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/therapist-schedule",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1805
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/therapist-schedule",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1805
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/therapist-schedule",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1786
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/therapist-schedule",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1540
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/therapist-schedule",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1440
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/therapist-schedule",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1401
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/therapist-schedule",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1382
+    },
+    {
+      "role": "THERAPIST",
+      "url": "/dashboard/therapist-schedule",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1382
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1644
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1624
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1624
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1605
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1662
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1207
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1184
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1154
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1154
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/users",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 2704
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/users",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 2436
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/users",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 2436
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/users",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 2436
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/users",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1262
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/users",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1142
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/users",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1142
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/users",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1142
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/users",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1126
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/audit-logs",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1182
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/audit-logs",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1162
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/audit-logs",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1162
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/audit-logs",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1162
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/audit-logs",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1080
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/audit-logs",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1024
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/audit-logs",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1024
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/audit-logs",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1024
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/audit-logs",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1024
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/settings",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/settings",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/settings",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/settings",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 800
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/settings",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 952
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/settings",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/settings",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/settings",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "ADMIN",
+      "url": "/dashboard/settings",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1644
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1624
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1624
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1605
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1698
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1207
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 1184
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 1154
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 1154
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1652
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1600
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1600
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1581
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1264
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 951
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 900
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/maintenance",
+      "width": 320,
+      "overflow": 0,
+      "scrollH": 1731
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/maintenance",
+      "width": 375,
+      "overflow": 0,
+      "scrollH": 1695
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/maintenance",
+      "width": 390,
+      "overflow": 0,
+      "scrollH": 1695
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/maintenance",
+      "width": 430,
+      "overflow": 0,
+      "scrollH": 1641
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/maintenance",
+      "width": 768,
+      "overflow": 0,
+      "scrollH": 1619
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/maintenance",
+      "width": 1024,
+      "overflow": 0,
+      "scrollH": 1071
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/maintenance",
+      "width": 1280,
+      "overflow": 0,
+      "scrollH": 991
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/maintenance",
+      "width": 1440,
+      "overflow": 0,
+      "scrollH": 975
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/maintenance",
+      "width": 1920,
+      "overflow": 0,
+      "scrollH": 975
+    }
+  ]
+}

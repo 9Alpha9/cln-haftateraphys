@@ -1,0 +1,13 @@
+
+> hafta-fisioterapi@0.1.0 test:e2e:overlays /Users/mac/Documents/CODE/cln-haftateraphys
+> playwright test tests/e2e/overlay-anchoring.spec.ts
+
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests/e2e/overlay-anchoring.spec.ts:110:3 › overlay anchoring contract › topbar account menu tetap melekat saat scroll (Golden Reference) (19.5s)
+  ✓  2 tests/e2e/overlay-anchoring.spec.ts:176:3 › overlay anchoring contract › kalender tanggal lahir tidak bergerak relatif terhadap trigger (17.1s)
+  ✓  3 tests/e2e/overlay-anchoring.spec.ts:219:3 › overlay anchoring contract › pemilihan tanggal tetap berfungsi setelah migrasi (14.0s)
+  ✓  4 tests/e2e/overlay-anchoring.spec.ts:235:3 › overlay anchoring contract › select jenis kelamin: keyboard, pilihan, dan form value (13.7s)
+
+  4 passed (1.2m)

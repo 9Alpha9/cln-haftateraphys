@@ -163,7 +163,7 @@ export function PatientSessionList({ appointments }: { appointments: PatientPort
           <span className="text-[11px] text-muted-foreground">{upcoming.length} sesi</span>
         </div>
         {visibleUpcoming.length === 0 ? (
-          <p className="mt-3 rounded-2xl bg-[#FAFAF8] px-4 py-4 sm:py-6 text-center text-xs text-muted-foreground">
+          <p className="mt-3 rounded-2xl bg-[var(--hafta-surface-soft)] px-4 py-4 sm:py-6 text-center text-xs text-muted-foreground">
             Belum ada sesi mendatang. Ajukan jadwal lewat kalender di atas.
           </p>
         ) : (
@@ -199,7 +199,7 @@ export function PatientSessionList({ appointments }: { appointments: PatientPort
           <span className="text-[11px] text-muted-foreground">{history.length} sesi</span>
         </div>
         {visibleHistory.length === 0 ? (
-          <p className="mt-3 rounded-2xl bg-[#FAFAF8] px-4 py-4 sm:py-6 text-center text-xs text-muted-foreground">
+          <p className="mt-3 rounded-2xl bg-[var(--hafta-surface-soft)] px-4 py-4 sm:py-6 text-center text-xs text-muted-foreground">
             Belum ada riwayat sesi terapi.
           </p>
         ) : (

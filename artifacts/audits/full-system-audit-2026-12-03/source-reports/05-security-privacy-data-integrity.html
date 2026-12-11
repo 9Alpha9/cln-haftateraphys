@@ -1,0 +1,252 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>05 — Security, Privacy &amp; Data Integrity</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, Arial, sans-serif; color:#231c14; font-size:10.2pt; line-height:1.55; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing:-.02em; }
+h2 { font-size: 15pt; margin: 0 0 8px; color:#181700; border-left:4px solid #ff951c; padding-left:10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+p { margin: 7px 0; }
+.muted { color:#7f6f5e; }
+.small { font-size:8.6pt; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:8.4pt; background:#faf7f2; padding:1px 4px; border-radius:4px; }
+.cover { min-height: 240mm; display:flex; flex-direction:column; justify-content:space-between; border-top:10px solid #ff951c; padding:26mm 0 0; }
+.cover .eyebrow { font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#7f4100; font-weight:700; }
+.cover h1 { margin-top:10px; max-width: 150mm; }
+.cover .sub { font-size:13pt; color:#5e5044; max-width:150mm; margin-top:10px; }
+.cover .meta { margin-top: 22mm; }
+.cover .stamp { display:inline-block; margin-top:16mm; padding:8px 14px; border:1px solid #ffd093; border-radius:999px; color:#7f4100; font-weight:700; font-size:9pt; }
+.cover .foot { border-top:1px solid #e7e5e4; padding-top:8px; color:#8a8175; font-size:8.5pt; }
+.toc { margin: 8px 0 0; padding:0; list-style:none; columns:2; column-gap: 16mm; }
+.toc li { padding:4px 0; border-bottom:1px dotted #e7e5e4; break-inside:avoid; }
+.toc b { color:#7f4100; }
+.section { break-before: page; }
+.section:first-of-type { break-before: auto; }
+.badge { display:inline-block; color:#fff; font-weight:800; font-size:8pt; padding:2px 7px; border-radius:999px; letter-spacing:.03em; }
+.chip { display:inline-block; font-size:8pt; font-weight:600; border-radius:999px; padding:2px 7px; margin-left:4px; }
+.chip.ok { background:#e8f5e9; color:#1b5e20; }
+.chip.warn { background:#fff3e0; color:#8a4b00; }
+.tbl { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:8.8pt; }
+.tbl th { background:#faf5ed; color:#5e2f00; text-align:left; font-size:8.2pt; text-transform:uppercase; letter-spacing:.06em; }
+.tbl th,.tbl td { border:1px solid #ece4d9; padding:5px 6px; vertical-align:top; }
+.tbl tr { break-inside:avoid; }
+.tbl.findings td:nth-child(2) { white-space:nowrap; }
+.kv { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; }
+.kv th { width:32mm; text-align:left; vertical-align:top; padding:5px 8px 5px 0; color:#7f4100; font-size:8.4pt; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #f0e9df; }
+.kv td { padding:5px 0; border-bottom:1px solid #f0e9df; }
+.kv ul { margin:0; padding-left:16px; }
+.finding { break-inside:auto; border:1px solid #ece4d9; border-left:4px solid #ff951c; border-radius:8px; padding:10px 12px; margin:10px 0 14px; }
+.finding-head { display:flex; align-items:center; gap:6px; break-after:avoid; }
+.fid { font-family:monospace; font-weight:800; color:#7f4100; }
+.conf { margin-left:auto; font-size:8pt; color:#8a8175; }
+.fig { margin: 10px 0 14px; break-inside: avoid; text-align:center; }
+.fig img { max-width:100%; max-height: 165mm; object-fit: contain; border:1px solid #e7e5e4; border-radius:6px; }
+.fig figcaption { font-size:8.2pt; color:#7f6f5e; margin-top:4px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid .fig { margin:0; }
+.grid .fig img { width:100%; height:52mm; object-fit:contain; }
+.callout { background:#faf5ed; border:1px solid #ffd093; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.callout.danger { background:#fdf2f2; border-color:#f5b5b5; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 12px; }
+.kpi div { border:1px solid #ece4d9; border-radius:8px; padding:8px; }
+.kpi b { display:block; font-size:18pt; color:#181700; }
+.kpi span { font-size:8pt; color:#7f6f5e; text-transform:uppercase; letter-spacing:.08em; }
+.bar { height:9px; background:#f1e8dc; border-radius:99px; overflow:hidden; margin-top:3px; }
+.bar > i { display:block; height:100%; background:#ff951c; }
+ul,ol { margin:6px 0 8px; padding-left:18px; }
+li { margin:2px 0; }
+.pagebreak { break-before:page; }
+.avoid { break-inside:avoid; }
+.center { text-align:center; }
+.tiny { font-size:7.8pt; color:#8a8175; }
+.arch { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+.arch .row { display:flex; gap:5px; }
+.arch .node { flex:1; border:1px solid #e7e5e4; border-radius:6px; padding:6px; font-size:8pt; background:#fff; }
+.arch .node b { display:block; color:#7f4100; }
+</style></head><body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Hafta Fisioterapi · Audit Sistem Menyeluruh</div>
+      <h1>05 — Security, Privacy &amp; Data Integrity</h1>
+      <p class="sub">Authentication, authorization, API probes, privacy, dan integritas database.</p>
+      <div class="stamp">Audit-only · tidak ada perubahan source aplikasi</div>
+    </div>
+    <div class="meta small">
+      <table class="kv">
+        <tr><th>Tanggal audit</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+        <tr><th>Branch / commit</th><td><code>develop</code> / <code>2eaf40a8745d</code></td></tr>
+        <tr><th>Environment</th><td>Local production build (next start), Neon development database, dummy accounts only</td></tr>
+        <tr><th>Stack</th><td>Next.js 16.3.0 · React 19.2.8 · Node 24.20.0 · pnpm 10.28.0</td></tr>
+        <tr><th>Data</th><td>Hanya akun dummy <code>*.dummy.hafta.test</code>; tidak ada data pasien nyata di laporan ini</td></tr>
+      </table>
+    </div>
+    <div class="foot">Dokumen internal. Temuan dan bukti harus ditinjau sebelum remediasi. Laporan tidak menyatakan kepatuhan hukum.</div>
+  </section>
+  <section class="section">
+    <h2>Daftar isi</h2>
+    <ul class="toc"><li><b>1.</b> Metode</li><li><b>2.</b> Authentication</li><li><b>3.</b> Authorization</li><li><b>4.</b> Application security</li><li><b>5.</b> Privacy</li><li><b>6.</b> Database</li><li><b>7.</b> Temuan</li><li><b>8.</b> Keterbatasan</li></ul>
+    <div class="callout small" style="margin-top:14px">
+      <b>Cara membaca:</b> setiap temuan memiliki ID unik yang sama pada seluruh laporan, findings.json/csv, backlog, dan Visual Atlas.
+      Status <i>Confirmed</i> berarti bukti source/runtime tersedia; <i>Suspected / measured locally</i> berarti masih memerlukan verifikasi tambahan.
+    </div>
+    <h3 style="margin-top:18px">Ringkasan audit</h3>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Commit / branch</td><td>2eaf40a8745d / develop</td></tr><tr><td>Route terinventarisasi</td><td>65 (49 page, 10 API)</td></tr><tr><td>Screenshot</td><td>164 record / 152 unik</td></tr><tr><td>Role</td><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER</td></tr><tr><td>Responsive checks</td><td>360 · overflow 0</td></tr><tr><td>Status temuan</td><td>33 confirmed · 3 perlu verifikasi</td></tr></tbody></table>
+    <div class="callout small"><b>Environment:</b> Local production build (next start), Neon development database, dummy accounts only. <b>Metode:</b> static review, inventory, production build lokal, browser walkthrough, axe-core 4.13, API probes read-only, DB metadata read-only. Write flow tidak dijalankan.</div>
+  </section>
+  
+  <section class="section">
+    <h2>1. Metode dan batas etika</h2>
+    <p>Pengujian read-only pada local production build, akun dummy, tanpa eksploitasi destruktif. Tidak ada data pasien nyata yang ditampilkan. Mutasi akun/role/suspend tidak dijalankan.</p>
+    <h2>2. Authentication</h2>
+    <table class="tbl "><thead><tr><th>Kontrol</th><th>Status</th><th>Bukti</th></tr></thead><tbody><tr><td>Session cookie</td><td>PASS (lokal)</td><td>HttpOnly, SameSite=Lax; Secure tidak dapat diverifikasi pada http</td></tr><tr><td>Login generic error</td><td>PASS</td><td>Email ada/tidak ada → pesan sama "Invalid email or password"</td></tr><tr><td>Reset request generic</td><td>PASS</td><td>Non-existent email → 200 pesan generik</td></tr><tr><td>MFA ADMIN/SA</td><td>FAIL (requirement)</td><td>Opt-in, tidak wajib — SEC-001</td></tr><tr><td>Email verification</td><td>PARTIAL</td><td>Didukung, tidak diwajibkan — SEC-002</td></tr><tr><td>Session revoke/suspend</td><td>PASS (code)</td><td>Sessions dihapus saat suspend; audit</td></tr><tr><td>Rate limit auth</td><td>PARTIAL</td><td>Per IP ada (429 teramati); per akun belum — SEC-003</td></tr></tbody></table>
+    <h2>3. Authorization live probes</h2>
+    <p>API tanpa sesi → 401. Dengan role, endpoint hanya mengembalikan scope yang diizinkan. Dokumen milik pasien visible 200; hidden 403; dokumen pasien lain 403 untuk USER; STAFF 403 (tidak punya download); ADMIN 200.</p>
+    <table class="tbl "><thead><tr><th>Role</th><th>Endpoint</th><th>Status</th></tr></thead><tbody><tr><td>ANON</td><td><code>/api/notifications</code></td><td>401</td></tr><tr><td>ANON</td><td><code>/api/dashboard/stats</code></td><td>401</td></tr><tr><td>ANON</td><td><code>/api/profile/avatar</code></td><td>401</td></tr><tr><td>ANON</td><td><code>/api/cron/appointment-reminders</code></td><td>401</td></tr><tr><td>ANON</td><td><code>/api/reviews</code></td><td>200</td></tr><tr><td>ANON</td><td><code>/api/regions</code></td><td>200</td></tr><tr><td>USER</td><td><code>/api/notifications</code></td><td>200</td></tr><tr><td>STAFF</td><td><code>/api/notifications</code></td><td>200</td></tr><tr><td>ADMIN</td><td><code>/api/notifications</code></td><td>200</td></tr><tr><td>SUPER_ADMIN</td><td><code>/api/notifications</code></td><td>200</td></tr><tr><td>USER</td><td><code>/api/dashboard/stats</code></td><td>200</td></tr><tr><td>STAFF</td><td><code>/api/dashboard/stats</code></td><td>200</td></tr><tr><td>ADMIN</td><td><code>/api/dashboard/stats</code></td><td>200</td></tr><tr><td>SUPER_ADMIN</td><td><code>/api/dashboard/stats</code></td><td>200</td></tr><tr><td>USER</td><td><code>/api/documents/00000000-0000-4000-8000-000000000000</code></td><td>404</td></tr></tbody></table>
+    <table class="tbl "><thead><tr><th>Role</th><th>Endpoint</th><th>Status</th></tr></thead><tbody><tr><td>USER</td><td><code>/api/documents/6ae53f0a-95d9-493a-b003-23a3c2624adb</code></td><td>200</td></tr><tr><td>STAFF</td><td><code>/api/documents/6ae53f0a-95d9-493a-b003-23a3c2624adb</code></td><td>403</td></tr><tr><td>ADMIN</td><td><code>/api/documents/6ae53f0a-95d9-493a-b003-23a3c2624adb</code></td><td>200</td></tr><tr><td>USER</td><td><code>/api/documents/1c5bb8f2-42f5-4b45-92dc-9150403f4433</code></td><td>403</td></tr><tr><td>USER</td><td><code>/api/documents/488dabc3-fa8a-4aa3-92a7-debb30c37e24</code></td><td>403</td></tr><tr><td>ADMIN</td><td><code>/api/documents/488dabc3-fa8a-4aa3-92a7-debb30c37e24</code></td><td>200</td></tr><tr><td>STAFF</td><td><code>/api/documents/488dabc3-fa8a-4aa3-92a7-debb30c37e24</code></td><td>403</td></tr><tr><td>THERAPIST</td><td><code>/api/documents/488dabc3-fa8a-4aa3-92a7-debb30c37e24</code></td><td>200</td></tr><tr><td>USER</td><td><code>/dashboard/progress/1e57265b-2f0f-48a5-bb1d-18bcc627ef25/print</code></td><td>200</td></tr><tr><td>STAFF</td><td><code>/dashboard/progress/1e57265b-2f0f-48a5-bb1d-18bcc627ef25/print</code></td><td>200</td></tr><tr><td>ADMIN</td><td><code>/dashboard/progress/1e57265b-2f0f-48a5-bb1d-18bcc627ef25/print</code></td><td>200</td></tr><tr><td>USER</td><td><code>/dashboard/progress/1e57265b-2f0f-48a5-bb1d-18bcc627ef25/pdf</code></td><td>200</td></tr><tr><td>USER</td><td><code>/dashboard/progress/5057733f-4d06-4d7e-9b22-d17e52086e16/print</code></td><td>200</td></tr><tr><td>USER</td><td><code>/dashboard/progress/5057733f-4d06-4d7e-9b22-d17e52086e16/pdf</code></td><td>404</td></tr><tr><td>USER</td><td><code>/dashboard/appointments/8f88631e-454d-42ab-97a4-074ff6e14c75/print</code></td><td>200</td></tr><tr><td>USER</td><td><code>/dashboard/appointments/8f88631e-454d-42ab-97a4-074ff6e14c75/pdf</code></td><td>200</td></tr><tr><td>STAFF</td><td><code>/dashboard/appointments/8f88631e-454d-42ab-97a4-074ff6e14c75/print</code></td><td>200</td></tr></tbody></table>
+    <p class="small">Catatan: 200 pada dokumen terapis berarti terapis memiliki assignment aktif; pengujian IDOR objektif ada di tests/authorization/clinical-scope.test.ts (159 unit test lulus, termasuk 33 authorization).</p>
+    <h2>4. Application security</h2>
+    <table class="tbl "><thead><tr><th>Kontrol</th><th>Status</th><th>Bukti/Catatan</th></tr></thead><tbody><tr><td>SQL injection</td><td>PASS</td><td>Drizzle parameterized; raw SQL memakai parameter</td></tr><tr><td>XSS</td><td>PASS (review)</td><td>Tidak ada dangerouslySetInnerHTML pada data pengguna; CSP nonce</td></tr><tr><td>CSRF</td><td>PASS (platform)</td><td>Server Actions origin check + trustedOrigins</td></tr><tr><td>Open redirect</td><td>PASS</td><td>isSafeInternalPath; login callback tetap /dashboard</td></tr><tr><td>Upload</td><td>PASS (review)</td><td>MIME allowlist, 10MB, random key, private R2, attachment</td></tr><tr><td>Security headers</td><td>PASS</td><td>CSP nonce, HSTS prod, X-Frame, Referrer, Permissions-Policy</td></tr><tr><td>CSP residual</td><td>ACCEPTED RISK</td><td>style-src 'unsafe-inline'; script-src google.com lebih luas dari kebutuhan</td></tr><tr><td>Rate limit</td><td>PARTIAL</td><td>Auth IP; export/public belum — SEC-003</td></tr><tr><td>Error disclosure</td><td>PARTIAL</td><td>deleteUser mengembalikan error.message — DATA-004</td></tr></tbody></table>
+    <h2>5. Privacy & healthcare data</h2>
+    <ul>
+      <li>Error/reference tidak memuat nama, diagnosis, atau isi rekam; screenshot bukti memakai dummy.</li>
+      <li>Audit metadata memuat email target dan teks bebas (PRIV-001).</li>
+      <li>Retensi/backup belum ditetapkan (INFRA-001).</li>
+      <li>Role data tidak disimpan di localStorage; session HttpOnly.</li>
+      <li>AI/9Router tidak menerima data pasien pada aplikasi production; prototype therapy-analysis memakai mock, bukan data nyata.</li>
+    </ul>
+    <h2>6. Database integrity</h2>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Tabel</td><td>25</td></tr><tr><td>Foreign key</td><td>44</td></tr><tr><td>Unique constraint</td><td>6</td></tr><tr><td>Appointment constraints unik</td><td>0</td></tr><tr><td>FK rescheduled_from_id</td><td>0</td></tr></tbody></table>
+    <p>Ditemukan: booking race (DATA-001), amandemen race (DATA-002), consent non-atomik (DATA-003), delete account non-transaksional (DATA-004), FK hilang (DATA-005).</p>
+    <h2>7. Temuan detail</h2>
+    <section class="finding">
+  <div class="finding-head"><span class="fid">SEC-001</span><span class="badge" style="background:#ea580c">P1</span><span class="conf">High</span><span class="chip ok">Confirmed requirement gap</span></div>
+  <h3>MFA belum diwajibkan untuk ADMIN dan SUPER_ADMIN</h3>
+  <p class="muted">Security / Authentication · Authentication</p>
+  <p>MFA TOTP tersedia sebagai opt-in, tetapi tidak ada enforcement untuk ADMIN/SUPER_ADMIN. Dokumen AUTH-005 menyebut MFA sebagai target wajib sebelum production.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Akun administratif dengan akses ke data pasien hanya dilindungi password; risiko account takeover lebih tinggi.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Plugin twoFactor aktif, tetapi tidak ada gate enrolment/verification pada login atau requireSession untuk role staf.</td></tr>
+    <tr><th>Peran / route</th><td>ADMIN, SUPER_ADMIN / /login, /dashboard/profile</td></tr>
+    <tr><th>Komponen</th><td>lib/auth/index.ts, components/dashboard/settings-form.tsx, components/auth/two-factor-card.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>lib/auth/index.ts:91 — plugin twoFactor</li><li>components/dashboard/settings-form.tsx:136 — teks &quot;MFA staf tersedia (opt-in ...)&quot;</li><li>docs/MASTER-PRD.md AUTH-005 — wajib sebelum production untuk ADMIN/SUPER_ADMIN</li></ul></td></tr>
+    <tr><th>Source</th><td><code>lib/auth/index.ts:91</code> <code>components/dashboard/settings-form.tsx:136</code> <code>docs/MASTER-PRD.md:214</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Wajibkan enrolment MFA bagi ADMIN/SUPER_ADMIN sebelum mengakses dashboard, dengan alur setup yang aman dan recovery code; dokumentasikan kebijakan.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>ADMIN/SUPER_ADMIN tanpa MFA tidak dapat menyelesaikan login ke dashboard.</li><li>Enrolment, verifikasi, dan recovery diuji.</li><li>Audit event enrolment/login MFA tersedia.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>E2E login per role + negative test tanpa MFA.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Auth policy approval</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">SEC-002</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed requirement gap</span></div>
+  <h3>Verifikasi email tidak diwajibkan sebelum operasi sensitif</h3>
+  <p class="muted">Security / Authentication · Authentication</p>
+  <p>requireEmailVerification=false dan tidak ada gate emailVerified pada requireSession/operasi sensitif; UI hanya menampilkan kartu verifikasi opsional.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Email salah/typo atau impersonasi tidak terhalang; reset password dan notifikasi dapat salah sasaran. Bertentangan dengan AUTH-002.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Email verification disediakan sebagai fitur opsional, bukan enforcement.</td></tr>
+    <tr><th>Peran / route</th><td>USER, STAFF, THERAPIST, ADMIN / /login, /register, /dashboard/profile</td></tr>
+    <tr><th>Komponen</th><td>lib/auth/index.ts, lib/auth/require-session.ts</td></tr>
+    <tr><th>Bukti</th><td><ul><li>lib/auth/index.ts:31</li><li>Tidak ada referensi emailVerified di requireSession/server actions</li></ul></td></tr>
+    <tr><th>Source</th><td><code>lib/auth/index.ts:31</code> <code>docs/MASTER-PRD.md:202</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Wajibkan verifikasi untuk operasi sensitif (booking, unggah dokumen, export, intake submit) atau sebelum akses portal; sediakan alur kirim ulang yang jelas.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Akun belum verifikasi tidak dapat melakukan operasi sensitif.</li><li>Alur verifikasi diuji end-to-end.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>E2E akun unverified + verified.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Email provider, Product policy</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">SEC-003</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed missing control</span></div>
+  <h3>Rate limit belum mencakup per akun, export/download, dan endpoint publik</h3>
+  <p class="muted">Security / Abuse prevention · Abuse prevention</p>
+  <p>Rate limit auth per IP ada, tetapi belum per akun, belum untuk export/download sensitif, dan /api/reviews/regions tidak dibatasi. REMAINING-WORK mencatat gap ini.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Brute force terdistribusi/credential stuffing per akun dan scraping/abuse export lebih sulit dimitigasi.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Kebijakan rate limit hanya untuk endpoint auth tertentu.</td></tr>
+    <tr><th>Peran / route</th><td>USER, STAFF, THERAPIST, ADMIN, SUPER_ADMIN / /api/documents/[id], /dashboard/progress/[recordId]/pdf, /api/reviews, /api/regions, /api/auth/sign-in</td></tr>
+    <tr><th>Komponen</th><td>proxy.ts, lib/security/rate-limit.ts, app/api/reviews/route.ts, app/api/regions/route.ts</td></tr>
+    <tr><th>Bukti</th><td><ul><li>lib/security/rate-limit.ts:13-23</li><li>proxy.ts checkRateLimit hanya policy auth</li><li>docs/REMAINING-WORK.md §1</li></ul></td></tr>
+    <tr><th>Source</th><td><code>lib/security/rate-limit.ts:13</code> <code>app/api/reviews/route.ts:7</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Tambahkan limit per akun untuk login, limit export/download, dan cache/rate limit endpoint publik.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Percobaan per akun dibatasi lintas IP.</li><li>Export/download memiliki limit.</li><li>Endpoint publik tidak dapat di-scrape tanpa batas.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Load test terkontrol + test rate limit.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Rate limit store</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">DATA-004</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Penghapusan akun memakai banyak raw SQL non-transaksional dan membocorkan pesan error internal</h3>
+  <p class="muted">Data integrity / Security · Account management</p>
+  <p>deleteUser melakukan puluhan DELETE berurutan dengan raw SQL untuk melewati FK, tanpa transaksi. Jika satu langkah gagal, akun dapat terhapus sebagian. Error DB dikembalikan ke client.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Data akun/profil dapat tertinggal dalam kondisi tidak konsisten; pesan error internal dapat terpapar. Hanya untuk akun tanpa jejak klinis, tetapi tetap ireversibel.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Raw SQL deletion sequence + catch mengembalikan error.message.</td></tr>
+    <tr><th>Peran / route</th><td>SUPER_ADMIN / /dashboard/users</td></tr>
+    <tr><th>Komponen</th><td>server/actions/delete-user.ts</td></tr>
+    <tr><th>Bukti</th><td><ul><li>server/actions/delete-user.ts:103-150</li><li>server/actions/delete-user.ts:168-173</li></ul></td></tr>
+    <tr><th>Source</th><td><code>server/actions/delete-user.ts:107</code> <code>server/actions/delete-user.ts:170</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Gunakan satu transaksi/RPC database, hentikan penggunaan raw SQL jika tidak perlu, dan kembalikan pesan generik yang tercatat di server.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Penghapusan all-or-nothing.</li><li>Tidak ada detail DB di response client.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Test kegagalan di tengah transaksi.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / DB transaction strategy</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">PRIV-001</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Audit metadata memuat email target dan catatan/reason bebas</h3>
+  <p class="muted">Privacy / Audit logging · Audit trail</p>
+  <p>Audit meta menyimpan deletedEmail, createdEmail, targetEmail, email, reviewNote, dan amendment reason. Sebagian adalah PII/teks bebas yang dapat memuat konteks klinis.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>PII/konteks klinis terduplikasi di audit log dengan retensi lebih luas; memperbesar dampak bila log diakses/diekspor.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Metadata tidak diminimalkan.</td></tr>
+    <tr><th>Peran / route</th><td>SUPER_ADMIN, ADMIN / /dashboard/audit-logs</td></tr>
+    <tr><th>Komponen</th><td>server/actions/delete-user.ts, server/actions/create-user.ts, server/actions/user-roles.ts, server/actions/user-suspension.ts, server/actions/therapy-progress.ts</td></tr>
+    <tr><th>Bukti</th><td><ul><li>delete-user.ts meta deletedEmail</li><li>user-roles.ts targetEmail</li><li>therapy-progress.ts reason</li></ul></td></tr>
+    <tr><th>Source</th><td><code>server/actions/delete-user.ts:156</code> <code>server/actions/user-roles.ts:78</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Ganti dengan ID/role; simpan teks klinis hanya di record klinis; dokumentasikan redaksi.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Audit meta tidak memuat email/narasi klinis bebas.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Review audit event + test.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Audit policy</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">PRIV-002</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed process incident; dummy tokens only</span></div>
+  <h3>File cookie sesi akun dummy sempat masuk git history melalui commit otomatis</h3>
+  <p class="muted">Privacy / Audit evidence hygiene · Audit evidence handling</p>
+  <p>Commit otomatis eksternal (3db6fb0) menambahkan file storageState Playwright yang memuat cookie sesi Better Auth akun dummy. Agent audit tidak menjalankan commit; file dihapus dari working tree setelah terdeteksi dan .gitignore lokal ditambahkan.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Cookie sesi adalah token sensitif. Dampak dibatasi karena akun dummy pada database development, tetapi tetap merupakan kebiasaan yang tidak boleh terjadi pada environment nyata.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Automation meng-commit seluruh folder artifacts tanpa mengecualikan auth state; tidak ada ignore untuk file sesi.</td></tr>
+    <tr><th>Peran / route</th><td>USER, STAFF, THERAPIST, ADMIN / </td></tr>
+    <tr><th>Komponen</th><td>artifacts/audits/full-system-audit-2026-12-03/evidence/auth-states/*.json</td></tr>
+    <tr><th>Bukti</th><td><ul><li>git log 3db6fb0 memuat evidence/auth-states/*.json</li><li>File dihapus pada working tree; .gitignore lokal ditambahkan</li><li>Tidak ada nilai token yang dimuat dalam laporan PDF</li></ul></td></tr>
+    <tr><th>Source</th><td><code>artifacts/audits/full-system-audit-2026-12-03/evidence/auth-states</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Rotasi/akhiri sesi dummy, bersihkan history dengan persetujuan pemilik (filter-repo/BFG), tambahkan ignore global untuk auth state, dan jangan commit folder evidence secara otomatis.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Tidak ada cookie/token di repo atau history.</li><li>Automation artifacts di-ignore atau di-commit secara selektif.</li><li>Sesi dummy dirotasi.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Audit history + rotate session + verifikasi file ignore.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Git history approval</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">INFRA-003</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed documentation gap</span></div>
+  <h3>PUBLIC_APP_HOST tidak terdokumentasi di .env.example; isolasi host belum diuji</h3>
+  <p class="muted">Infrastructure / Configuration · Deployment topology</p>
+  <p>Proxy memakai PUBLIC_APP_HOST untuk menyembunyikan /dashboard pada public host, tetapi variabel tidak ada di .env.example dan hanya helper yang diuji unit.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Jika lupa dikonfigurasi, dashboard tetap dapat diakses di public host (masih butuh auth) dan asumsi deployment tidak terpenuhi.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Dokumentasi env tidak lengkap; tidak ada integration test proxy.</td></tr>
+    <tr><th>Peran / route</th><td> / /dashboard/*</td></tr>
+    <tr><th>Komponen</th><td>proxy.ts, lib/security/host-routing.ts, .env.example</td></tr>
+    <tr><th>Bukti</th><td><ul><li>proxy.ts:96</li><li>.env.example tidak memuat PUBLIC_APP_HOST</li><li>tests/authorization/host-routing.test.ts hanya helper</li></ul></td></tr>
+    <tr><th>Source</th><td><code>proxy.ts:96</code> <code>lib/security/host-routing.ts:12</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Dokumentasikan env, tambahkan integration test proxy, dan verifikasi di staging.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Public host /dashboard → 404.</li><li>Dokumentasi env lengkap.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Uji host header di staging.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Deployment config</td></tr>
+  </table>
+</section>
+    <h2>8. Keterbatasan</h2>
+    <ul><li>Dependency CVE = NOT TESTED (tidak ada advisory DB lokal; tidak mengirim inventory ke layanan eksternal).</li><li>Uji beban/brute force skala penuh tidak dilakukan.</li><li>Konfigurasi production (cookie Secure, host, WAF) tidak dapat diverifikasi dari lokal.</li></ul>
+  </section>
+  </body></html>

@@ -1,0 +1,64 @@
+{
+  "patientUserId": "514185ad-6977-41ac-b8bf-6b3e1e1cea58",
+  "patientId": "a55a3dfe-ef06-4bb8-a71a-e014b62e6884",
+  "appointments": [
+    {
+      "id": "8f88631e-454d-42ab-97a4-074ff6e14c75",
+      "therapistId": "6487b30c-178b-4d60-adb5-1503dc40ebf6",
+      "date": "2026-11-25 00:00:00"
+    },
+    {
+      "id": "2e4d0a3f-ac75-4bba-8e84-f410fec793e5",
+      "therapistId": "6487b30c-178b-4d60-adb5-1503dc40ebf6",
+      "date": "2026-11-19 00:00:00"
+    }
+  ],
+  "progress": [
+    {
+      "id": "1e57265b-2f0f-48a5-bb1d-18bcc627ef25",
+      "visible": 1
+    },
+    {
+      "id": "75698094-487d-4b8b-9e60-28eb751d2880",
+      "visible": 1
+    },
+    {
+      "id": "22895806-5338-4d02-a678-92b4cec99c15",
+      "visible": 1
+    },
+    {
+      "id": "e9c7a93c-ef03-4eb1-b834-81596e6b1e06",
+      "visible": 1
+    }
+  ],
+  "docs": [
+    {
+      "id": "6ae53f0a-95d9-493a-b003-23a3c2624adb",
+      "visible": 1
+    },
+    {
+      "id": "d990c7a7-b173-41f3-b15d-9c7b409b98c6",
+      "visible": 1
+    },
+    {
+      "id": "1c5bb8f2-42f5-4b45-92dc-9150403f4433",
+      "visible": 0
+    },
+    {
+      "id": "a0348314-e71a-4b3d-8eca-afcd0411dd86",
+      "visible": 1
+    },
+    {
+      "id": "aa6b1122-5a43-44c7-80b1-e3e51c8afedd",
+      "visible": 1
+    }
+  ],
+  "foreignDoc": {
+    "id": "488dabc3-fa8a-4aa3-92a7-debb30c37e24",
+    "patientId": "5f4f2268-36b4-4763-903a-890bcd95fccd"
+  },
+  "foreignProgress": {
+    "id": "5057733f-4d06-4d7e-9b22-d17e52086e16",
+    "patientId": "5f4f2268-36b4-4763-903a-890bcd95fccd"
+  }
+}

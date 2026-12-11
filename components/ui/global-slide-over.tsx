@@ -226,14 +226,14 @@ export function GlobalSlideOver({
                 <div className="flex items-start gap-3 min-w-0 flex-1">
                   {/* Lingkaran Ikon Kuning Hafta */}
                   {icon ? (
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--hafta-org-100)] text-[#181700]  mt-0.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--hafta-org-100)] text-[var(--hafta-ink)]  mt-0.5">
                       {icon}
                     </div>
                   ) : null}
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <h2 id={titleId} className="truncate text-base font-bold tracking-tight text-[#181700] sm:text-lg">
+                      <h2 id={titleId} className="truncate text-base font-bold tracking-tight text-[var(--hafta-ink)] sm:text-lg">
                         {title}
                       </h2>
                       {badge}
@@ -251,7 +251,7 @@ export function GlobalSlideOver({
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup panel"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-stone-100 hover:text-[#181700] cursor-pointer"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-stone-100 hover:text-[var(--hafta-ink)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

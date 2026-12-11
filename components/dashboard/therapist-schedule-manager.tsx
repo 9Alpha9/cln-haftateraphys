@@ -361,7 +361,7 @@ export function TherapistScheduleEditor({
             {therapist.timeOff.map((item) => (
               <li
                 key={item.id}
-                className="flex items-start gap-3 rounded-2xl border border-border bg-[#FAFAF8] px-3.5 py-3"
+                className="flex items-start gap-3 rounded-2xl border border-border bg-[var(--hafta-surface-soft)] px-3.5 py-3"
               >
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-card text-foreground">
                   <CalendarOff className="h-4 w-4" />

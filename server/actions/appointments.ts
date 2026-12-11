@@ -18,6 +18,17 @@ const appointmentTypes = ['INITIAL_ASSESSMENT', 'THERAPY_SESSION', 'FOLLOW_UP', 
 
 type AppointmentType = (typeof appointmentTypes)[number];
 
+function errorCode(error: unknown): string | undefined {
+  if (!error || typeof error !== 'object') return undefined;
+  const direct = (error as { code?: string }).code;
+  if (direct) return direct;
+  return (error as { cause?: { code?: string } }).cause?.code;
+}
+
+function isAppointmentOverlapError(error: unknown) {
+  return errorCode(error) === '23P01';
+}
+
 export type CreateAppointmentInput = {
   patientId: string;
   therapistId: string;
@@ -110,16 +121,24 @@ export async function createAppointment(input: CreateAppointmentInput, options?:
     throw new Error('Terapis sudah memiliki appointment pada waktu tersebut.');
   }
 
-  await db.insert(appointments).values({
-    patientId: input.patientId,
-    therapistId: input.therapistId,
-    scheduledDate: input.scheduledDate,
-    startTime: input.startTime,
-    durationMinutes: input.durationMinutes,
-    type: input.type ?? 'THERAPY_SESSION',
-    administrativeNote: input.administrativeNote?.trim() || null,
-    createdBy: session.user.id,
-  });
+  try {
+    await db.insert(appointments).values({
+      patientId: input.patientId,
+      therapistId: input.therapistId,
+      scheduledDate: input.scheduledDate,
+      startTime: input.startTime,
+      durationMinutes: input.durationMinutes,
+      type: input.type ?? 'THERAPY_SESSION',
+      administrativeNote: input.administrativeNote?.trim() || null,
+      createdBy: session.user.id,
+    });
+  } catch (error) {
+    // Exclusion constraint DB adalah pengaman terakhir untuk request paralel.
+    if (isAppointmentOverlapError(error)) {
+      throw new Error('Terapis sudah memiliki appointment pada waktu tersebut.');
+    }
+    throw error;
+  }
 
   await createAuditLog({
     action: 'appointment.create',
@@ -222,18 +241,25 @@ export async function updateAppointment(input: UpdateAppointmentInput) {
 
   await assertPatientSchedulingScope(input.patientId);
 
-  await db
-    .update(appointments)
-    .set({
-      patientId: input.patientId,
-      therapistId: input.therapistId,
-      scheduledDate: input.scheduledDate,
-      startTime: input.startTime,
-      durationMinutes: input.durationMinutes,
-      type: input.type ?? 'THERAPY_SESSION',
-      administrativeNote: input.administrativeNote?.trim() || null,
-    })
-    .where(eq(appointments.id, input.appointmentId));
+  try {
+    await db
+      .update(appointments)
+      .set({
+        patientId: input.patientId,
+        therapistId: input.therapistId,
+        scheduledDate: input.scheduledDate,
+        startTime: input.startTime,
+        durationMinutes: input.durationMinutes,
+        type: input.type ?? 'THERAPY_SESSION',
+        administrativeNote: input.administrativeNote?.trim() || null,
+      })
+      .where(eq(appointments.id, input.appointmentId));
+  } catch (error) {
+    if (isAppointmentOverlapError(error)) {
+      throw new Error('Terapis sudah memiliki appointment pada waktu tersebut.');
+    }
+    throw error;
+  }
 
   await createAuditLog({
     action: 'appointment.update',

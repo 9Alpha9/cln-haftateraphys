@@ -1,0 +1,908 @@
+[
+  {
+    "route": "/",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments/new",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments/new",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments/new",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments/new",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/appointments/new",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/audit-logs",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/audit-logs",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/audit-logs",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/audit-logs",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/audit-logs",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar-events/new",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar-events/new",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar-events/new",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar-events/new",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/calendar-events/new",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/consent",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/consent",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/consent",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/consent",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/consent",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/documents",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/documents",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/documents",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/documents",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/documents",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/exercises",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/exercises",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/exercises",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/exercises",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/exercises",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/forbidden",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/forbidden",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/forbidden",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/forbidden",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/forbidden",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/history",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/history",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/history",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/history",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/history",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/intake",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/intake",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/intake",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/intake",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/intake",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/maintenance",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/maintenance",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/maintenance",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/maintenance",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/maintenance",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/notifications",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/notifications",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/notifications",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/notifications",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/notifications",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/archived",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/archived",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/archived",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/archived",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/archived",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/new",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/new",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/new",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/new",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/patients/new",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/profile",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/profile",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/profile",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/profile",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/profile",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress/new",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress/new",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress/new",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress/new",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/progress/new",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/security",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/security",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/security",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/security",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/security",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/sessions",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/sessions",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/sessions",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/sessions",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/sessions",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/settings",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/settings",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/settings",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/settings",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/settings",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/status",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/status",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/status",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/status",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/status",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/therapist-schedule",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/therapist-schedule",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/therapist-schedule",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/therapist-schedule",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/therapist-schedule",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users/add",
+    "role": "SUPER_ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users/add",
+    "role": "ADMIN",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users/add",
+    "role": "THERAPIST",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users/add",
+    "role": "STAFF",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/dashboard/users/add",
+    "role": "USER",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/faq",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/forbidden",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/forgot-password",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/kontak",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/layanan",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/login",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/maintenance",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/privacy",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/register",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/reset-password",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/status",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/tentang",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/terms",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  },
+  {
+    "route": "/therapy-analysis",
+    "role": "ANON",
+    "status": 307,
+    "location": "/login"
+  },
+  {
+    "route": "/unauthorized",
+    "role": "ANON",
+    "status": 200,
+    "location": null
+  }
+]

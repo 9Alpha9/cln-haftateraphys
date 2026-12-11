@@ -289,7 +289,7 @@ function CropEditor({
           onChange={(event) => changeZoom(Number(event.target.value))}
           disabled={!ready}
           aria-label="Perbesaran foto"
-          className="mt-2 h-1.5 w-full cursor-pointer accent-[#181700] disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-2 h-1.5 w-full cursor-pointer accent-[var(--hafta-ink)] disabled:cursor-not-allowed disabled:opacity-50"
         />
         <p className="mt-1.5 text-center text-[11px] text-stone-400">
           Geser foto di dalam lingkaran untuk mengatur posisi.
@@ -301,7 +301,7 @@ function CropEditor({
           type="button"
           onClick={handleConfirm}
           disabled={!ready || Boolean(error)}
-          className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-[#181700]  transition-colors hover:bg-[var(--hafta-400)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[var(--hafta-300)] sm:h-11 sm:w-auto sm:px-5 sm:text-[13px]"
+          className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-[var(--hafta-ink)]  transition-colors hover:bg-[var(--hafta-400)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[var(--hafta-300)] sm:h-11 sm:w-auto sm:px-5 sm:text-[13px]"
         >
           <Camera className="h-4 w-4 shrink-0" />
           {confirmLabel}
@@ -309,7 +309,7 @@ function CropEditor({
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-full border border-stone-200/90 bg-white px-4 text-xs font-semibold text-[#181700] transition-colors hover:bg-stone-100 sm:h-11 sm:w-auto sm:px-5 sm:text-[13px]"
+          className="inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-full border border-stone-200/90 bg-white px-4 text-xs font-semibold text-[var(--hafta-ink)] transition-colors hover:bg-stone-100 sm:h-11 sm:w-auto sm:px-5 sm:text-[13px]"
         >
           {cancelLabel}
         </button>
@@ -402,11 +402,11 @@ export function ImageCropModal({
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[#181700]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[var(--hafta-ink)]">
                 <Camera className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h2 id={titleId} className="text-base font-bold text-[#181700]">
+                <h2 id={titleId} className="text-base font-bold text-[var(--hafta-ink)]">
                   {title}
                 </h2>
                 <p id={descriptionId} className="mt-1 text-xs leading-relaxed text-stone-500">

@@ -1,4 +1,4 @@
-import { pgEnum, pgTable, text, timestamp, integer, uuid, index } from 'drizzle-orm/pg-core';
+import { pgEnum, pgTable, text, timestamp, integer, uuid, index, type AnyPgColumn } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 import { users } from './auth';
 import { patients } from './patients';
@@ -39,7 +39,9 @@ export const appointments = pgTable(
     completedAt: timestamp('completed_at', { withTimezone: true }),
     completedBy: uuid('completed_by').references(() => users.id, { onDelete: 'set null' }),
     cancellationReason: text('cancellation_reason'),
-    rescheduledFromId: uuid('rescheduled_from_id'),
+    rescheduledFromId: uuid('rescheduled_from_id').references((): AnyPgColumn => appointments.id, {
+      onDelete: 'set null',
+    }),
     createdBy: uuid('created_by')
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),

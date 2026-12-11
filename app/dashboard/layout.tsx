@@ -7,7 +7,7 @@ import { getDb } from "@/db";
 import { profiles } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
-import { canAccessDashboardPath } from "@/lib/permissions/dashboard-routes";
+import { canAccessDashboardPath, isKnownDashboardPath } from "@/lib/permissions/dashboard-routes";
 import DashboardNotFound from './not-found';
 import { getMaintenanceFlags, decideMaintenance } from "@/lib/maintenance";
 import { redirect } from "next/navigation";
@@ -22,8 +22,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
    * root layout sehingga 404 tampil dengan chrome halaman landing. Path yang
    * tidak diizinkan (atau pathname hilang) dirender sebagai 404 DI DALAM shell
    * dashboard agar navigasi panel tetap utuh.
+   *
+   * Path yang TIDAK dikenal sengaja dibiarkan merender children agar catch-all
+   * `[...unmatched]` memanggil `notFound()`: hasilnya tetap shell dashboard,
+   * tetapi respons HTTP-nya 404 (bukan 200 seperti not-found in-shell).
    */
   const accessDenied = !pathname || !canAccessDashboardPath(role, pathname);
+  const notFoundInShell = accessDenied && (!pathname || isKnownDashboardPath(pathname));
 
   const maintenance = decideMaintenance({ flags: await getMaintenanceFlags() });
   if (maintenance.mode === 'maintenance' && role !== 'SUPER_ADMIN') {
@@ -56,7 +61,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <DashboardShellRouter role={role} userId={session.user.id} userName={session.user.name ?? ''} userEmail={session.user.email ?? ''} avatarUrl={avatarUrl} unreadCount={unreadCount} recentNotifications={recentNotifications} navCounts={navCounts}>
-      {accessDenied ? <DashboardNotFound /> : children}
+      {notFoundInShell ? <DashboardNotFound /> : children}
     </DashboardShellRouter>
   );
 }

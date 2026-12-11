@@ -101,7 +101,7 @@ export default async function UsersPage({
           canCreateUser ? (
             <Link
               href="/dashboard/users/add"
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-[#181700]  transition-colors hover:bg-[var(--hafta-400)] sm:w-auto sm:px-5 sm:text-[13px]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--hafta-300)] px-4 text-xs font-bold text-[var(--hafta-ink)]  transition-colors hover:bg-[var(--hafta-400)] sm:w-auto sm:px-5 sm:text-[13px]"
             >
               <UserPlus className="h-4 w-4" aria-hidden="true" /> Tambah Pengguna
             </Link>
@@ -119,17 +119,17 @@ export default async function UsersPage({
             perPage={perPage}
           />
           <p className="text-xs text-stone-500">
-            Menampilkan <span className="font-bold text-[#181700]">{users.length}</span> dari{' '}
-            <span className="font-bold text-[#181700]">{result.total}</span> pengguna
+            Menampilkan <span className="font-bold text-[var(--hafta-ink)]">{users.length}</span> dari{' '}
+            <span className="font-bold text-[var(--hafta-ink)]">{result.total}</span> pengguna
           </p>
         </CardHeader>
         <CardContent>
           {users.length === 0 ? (
             <div className="flex min-h-[220px] flex-col items-center justify-center p-3.5 text-center sm:p-5">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[#181700]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--hafta-org-50)] text-[var(--hafta-ink)]">
                 <Users className="h-6 w-6" />
               </span>
-              <p className="mt-3 text-sm font-bold text-[#181700]">
+              <p className="mt-3 text-sm font-bold text-[var(--hafta-ink)]">
                 {hasActiveFilter ? 'Pengguna tidak ditemukan' : 'Belum ada pengguna terdaftar'}
               </p>
               <p className="mt-1 max-w-sm text-xs text-stone-500">
@@ -151,7 +151,7 @@ export default async function UsersPage({
                     <li key={user.id} className="py-3.5 first:pt-0 last:pb-0">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-bold text-[#181700]">
+                          <p className="truncate text-sm font-bold text-[var(--hafta-ink)]">
                             <span className="mr-1.5 font-mono text-[11px] font-semibold text-stone-400">
                               {rowNumber}.
                             </span>

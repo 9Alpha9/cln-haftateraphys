@@ -1,0 +1,187 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>06 — Performance &amp; Reliability</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, Arial, sans-serif; color:#231c14; font-size:10.2pt; line-height:1.55; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing:-.02em; }
+h2 { font-size: 15pt; margin: 0 0 8px; color:#181700; border-left:4px solid #ff951c; padding-left:10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+p { margin: 7px 0; }
+.muted { color:#7f6f5e; }
+.small { font-size:8.6pt; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:8.4pt; background:#faf7f2; padding:1px 4px; border-radius:4px; }
+.cover { min-height: 240mm; display:flex; flex-direction:column; justify-content:space-between; border-top:10px solid #ff951c; padding:26mm 0 0; }
+.cover .eyebrow { font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#7f4100; font-weight:700; }
+.cover h1 { margin-top:10px; max-width: 150mm; }
+.cover .sub { font-size:13pt; color:#5e5044; max-width:150mm; margin-top:10px; }
+.cover .meta { margin-top: 22mm; }
+.cover .stamp { display:inline-block; margin-top:16mm; padding:8px 14px; border:1px solid #ffd093; border-radius:999px; color:#7f4100; font-weight:700; font-size:9pt; }
+.cover .foot { border-top:1px solid #e7e5e4; padding-top:8px; color:#8a8175; font-size:8.5pt; }
+.toc { margin: 8px 0 0; padding:0; list-style:none; columns:2; column-gap: 16mm; }
+.toc li { padding:4px 0; border-bottom:1px dotted #e7e5e4; break-inside:avoid; }
+.toc b { color:#7f4100; }
+.section { break-before: page; }
+.section:first-of-type { break-before: auto; }
+.badge { display:inline-block; color:#fff; font-weight:800; font-size:8pt; padding:2px 7px; border-radius:999px; letter-spacing:.03em; }
+.chip { display:inline-block; font-size:8pt; font-weight:600; border-radius:999px; padding:2px 7px; margin-left:4px; }
+.chip.ok { background:#e8f5e9; color:#1b5e20; }
+.chip.warn { background:#fff3e0; color:#8a4b00; }
+.tbl { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:8.8pt; }
+.tbl th { background:#faf5ed; color:#5e2f00; text-align:left; font-size:8.2pt; text-transform:uppercase; letter-spacing:.06em; }
+.tbl th,.tbl td { border:1px solid #ece4d9; padding:5px 6px; vertical-align:top; }
+.tbl tr { break-inside:avoid; }
+.tbl.findings td:nth-child(2) { white-space:nowrap; }
+.kv { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; }
+.kv th { width:32mm; text-align:left; vertical-align:top; padding:5px 8px 5px 0; color:#7f4100; font-size:8.4pt; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #f0e9df; }
+.kv td { padding:5px 0; border-bottom:1px solid #f0e9df; }
+.kv ul { margin:0; padding-left:16px; }
+.finding { break-inside:auto; border:1px solid #ece4d9; border-left:4px solid #ff951c; border-radius:8px; padding:10px 12px; margin:10px 0 14px; }
+.finding-head { display:flex; align-items:center; gap:6px; break-after:avoid; }
+.fid { font-family:monospace; font-weight:800; color:#7f4100; }
+.conf { margin-left:auto; font-size:8pt; color:#8a8175; }
+.fig { margin: 10px 0 14px; break-inside: avoid; text-align:center; }
+.fig img { max-width:100%; max-height: 165mm; object-fit: contain; border:1px solid #e7e5e4; border-radius:6px; }
+.fig figcaption { font-size:8.2pt; color:#7f6f5e; margin-top:4px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid .fig { margin:0; }
+.grid .fig img { width:100%; height:52mm; object-fit:contain; }
+.callout { background:#faf5ed; border:1px solid #ffd093; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.callout.danger { background:#fdf2f2; border-color:#f5b5b5; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 12px; }
+.kpi div { border:1px solid #ece4d9; border-radius:8px; padding:8px; }
+.kpi b { display:block; font-size:18pt; color:#181700; }
+.kpi span { font-size:8pt; color:#7f6f5e; text-transform:uppercase; letter-spacing:.08em; }
+.bar { height:9px; background:#f1e8dc; border-radius:99px; overflow:hidden; margin-top:3px; }
+.bar > i { display:block; height:100%; background:#ff951c; }
+ul,ol { margin:6px 0 8px; padding-left:18px; }
+li { margin:2px 0; }
+.pagebreak { break-before:page; }
+.avoid { break-inside:avoid; }
+.center { text-align:center; }
+.tiny { font-size:7.8pt; color:#8a8175; }
+.arch { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+.arch .row { display:flex; gap:5px; }
+.arch .node { flex:1; border:1px solid #e7e5e4; border-radius:6px; padding:6px; font-size:8pt; background:#fff; }
+.arch .node b { display:block; color:#7f4100; }
+</style></head><body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Hafta Fisioterapi · Audit Sistem Menyeluruh</div>
+      <h1>06 — Performance &amp; Reliability</h1>
+      <p class="sub">Metrik LCP/CLS/TTFB lokal, bundle, aset, loading, dan observability.</p>
+      <div class="stamp">Audit-only · tidak ada perubahan source aplikasi</div>
+    </div>
+    <div class="meta small">
+      <table class="kv">
+        <tr><th>Tanggal audit</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+        <tr><th>Branch / commit</th><td><code>develop</code> / <code>2eaf40a8745d</code></td></tr>
+        <tr><th>Environment</th><td>Local production build (next start), Neon development database, dummy accounts only</td></tr>
+        <tr><th>Stack</th><td>Next.js 16.3.0 · React 19.2.8 · Node 24.20.0 · pnpm 10.28.0</td></tr>
+        <tr><th>Data</th><td>Hanya akun dummy <code>*.dummy.hafta.test</code>; tidak ada data pasien nyata di laporan ini</td></tr>
+      </table>
+    </div>
+    <div class="foot">Dokumen internal. Temuan dan bukti harus ditinjau sebelum remediasi. Laporan tidak menyatakan kepatuhan hukum.</div>
+  </section>
+  <section class="section">
+    <h2>Daftar isi</h2>
+    <ul class="toc"><li><b>1.</b> Environment</li><li><b>2.</b> Hasil</li><li><b>3.</b> Loading</li><li><b>4.</b> Temuan</li><li><b>5.</b> Rekomendasi</li></ul>
+    <div class="callout small" style="margin-top:14px">
+      <b>Cara membaca:</b> setiap temuan memiliki ID unik yang sama pada seluruh laporan, findings.json/csv, backlog, dan Visual Atlas.
+      Status <i>Confirmed</i> berarti bukti source/runtime tersedia; <i>Suspected / measured locally</i> berarti masih memerlukan verifikasi tambahan.
+    </div>
+    <h3 style="margin-top:18px">Ringkasan audit</h3>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Commit / branch</td><td>2eaf40a8745d / develop</td></tr><tr><td>Route terinventarisasi</td><td>65 (49 page, 10 API)</td></tr><tr><td>Screenshot</td><td>164 record / 152 unik</td></tr><tr><td>Role</td><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER</td></tr><tr><td>Responsive checks</td><td>360 · overflow 0</td></tr><tr><td>Status temuan</td><td>33 confirmed · 3 perlu verifikasi</td></tr></tbody></table>
+    <div class="callout small"><b>Environment:</b> Local production build (next start), Neon development database, dummy accounts only. <b>Metode:</b> static review, inventory, production build lokal, browser walkthrough, axe-core 4.13, API probes read-only, DB metadata read-only. Write flow tidak dijalankan.</div>
+  </section>
+  
+  <section class="section">
+    <h2>1. Environment pengukuran</h2>
+    <table class="tbl "><thead><tr><th>Field</th><th>Nilai</th></tr></thead><tbody><tr><td>Build</td><td>Production (next start)</td></tr><tr><td>Browser</td><td>Chrome channel, Playwright</td></tr><tr><td>Viewport</td><td>1440×900</td></tr><tr><td>Jaringan</td><td>Lokal, tanpa throttling</td></tr><tr><td>Cache</td><td>Context baru per run (cold cache)</td></tr><tr><td>Database</td><td>Neon development</td></tr><tr><td>Catatan</td><td>Bukan RUM produksi; angka lokal tidak boleh diklaim sebagai production performance</td></tr></tbody></table>
+    <h2>2. Hasil</h2>
+    <table class="tbl "><thead><tr><th>Role</th><th>Halaman</th><th>Run</th><th>LCP</th><th>CLS</th><th>TTFB</th><th>Transfer</th><th>JS</th></tr></thead><tbody><tr><td>PUBLIC</td><td>/</td><td>1</td><td>1532 ms</td><td>0.0018</td><td>314 ms</td><td>556 KB</td><td>321 KB</td></tr><tr><td>PUBLIC</td><td>/</td><td>2</td><td>868 ms</td><td>0.0018</td><td>217 ms</td><td>555 KB</td><td>321 KB</td></tr><tr><td>PUBLIC</td><td>/layanan</td><td>1</td><td>1608 ms</td><td>0.0018</td><td>21 ms</td><td>514 KB</td><td>316 KB</td></tr><tr><td>PUBLIC</td><td>/layanan</td><td>2</td><td>2288 ms</td><td>0.0018</td><td>25 ms</td><td>515 KB</td><td>316 KB</td></tr><tr><td>PUBLIC</td><td>/kontak</td><td>1</td><td>636 ms</td><td>0.0018</td><td>33 ms</td><td>526 KB</td><td>310 KB</td></tr><tr><td>PUBLIC</td><td>/kontak</td><td>2</td><td>672 ms</td><td>0.0018</td><td>218 ms</td><td>526 KB</td><td>310 KB</td></tr><tr><td>PUBLIC</td><td>/login</td><td>1</td><td>572 ms</td><td>0.0000</td><td>277 ms</td><td>576 KB</td><td>329 KB</td></tr><tr><td>PUBLIC</td><td>/login</td><td>2</td><td>1020 ms</td><td>0.0000</td><td>48 ms</td><td>576 KB</td><td>329 KB</td></tr><tr><td>USER</td><td>/dashboard</td><td>1</td><td>2952 ms</td><td>0.0000</td><td>1465 ms</td><td>728 KB</td><td>579 KB</td></tr><tr><td>USER</td><td>/dashboard</td><td>2</td><td>1124 ms</td><td>0.0000</td><td>408 ms</td><td>728 KB</td><td>579 KB</td></tr><tr><td>USER</td><td>/dashboard/appointments</td><td>1</td><td>732 ms</td><td>0.0000</td><td>376 ms</td><td>617 KB</td><td>465 KB</td></tr><tr><td>USER</td><td>/dashboard/appointments</td><td>2</td><td>708 ms</td><td>0.0000</td><td>403 ms</td><td>617 KB</td><td>465 KB</td></tr><tr><td>USER</td><td>/dashboard/documents</td><td>1</td><td>1496 ms</td><td>0.0000</td><td>374 ms</td><td>608 KB</td><td>444 KB</td></tr><tr><td>USER</td><td>/dashboard/documents</td><td>2</td><td>1140 ms</td><td>0.0000</td><td>588 ms</td><td>608 KB</td><td>444 KB</td></tr><tr><td>STAFF</td><td>/dashboard/patients</td><td>1</td><td>1144 ms</td><td>0.0000</td><td>450 ms</td><td>650 KB</td><td>483 KB</td></tr><tr><td>STAFF</td><td>/dashboard/patients</td><td>2</td><td>1320 ms</td><td>0.0000</td><td>407 ms</td><td>650 KB</td><td>483 KB</td></tr><tr><td>THERAPIST</td><td>/dashboard/progress</td><td>1</td><td>1392 ms</td><td>0.0000</td><td>490 ms</td><td>1512 KB</td><td>608 KB</td></tr><tr><td>THERAPIST</td><td>/dashboard/progress</td><td>2</td><td>2380 ms</td><td>0.0000</td><td>835 ms</td><td>1512 KB</td><td>608 KB</td></tr><tr><td>SUPER_ADMIN</td><td>/dashboard/settings</td><td>1</td><td>1096 ms</td><td>0.0000</td><td>575 ms</td><td>587 KB</td><td>422 KB</td></tr><tr><td>SUPER_ADMIN</td><td>/dashboard/settings</td><td>2</td><td>1072 ms</td><td>0.0000</td><td>463 ms</td><td>587 KB</td><td>422 KB</td></tr></tbody></table>
+    <table class="tbl "><thead><tr><th>Observasi</th><th>Nilai</th></tr></thead><tbody><tr><td>CLS</td><td>0–0.0018 (sangat baik)</td></tr><tr><td>TTFB dashboard run 1</td><td>1.465 ms (cold), run 2 408 ms</td></tr><tr><td>LCP dashboard run 1</td><td>2.952 ms; run 2 1.124 ms</td></tr><tr><td>JS dashboard</td><td>579 KB transfer</td></tr><tr><td>JS progress</td><td>608 KB transfer</td></tr><tr><td>Bundle chunk terbesar</td><td>420 KB + 229 KB (build artifacts)</td></tr><tr><td>Foto publik</td><td>beberapa aset 1.5–2.0 MB</td></tr></tbody></table>
+    <div class="callout"><b>Interpretasi:</b> variasi besar menunjukkan cold start/query/cache lokal. Perlu RUM produksi sebelum optimasi agresif. CLS tidak menjadi masalah.</div>
+    <h2>3. Loading & skeleton</h2>
+    <p>24 route dashboard memiliki loading.tsx; halaman status/forbidden/print mengandalkan state cepat/PDF viewer. Skeleton tidak dapat ditahan secara andal pada audit ini (navigasi klien tidak berhasil dipicu dengan delay), sehingga perbandingan skeleton-vs-loaded ditandai <b>NOT TESTED</b>.</p>
+    <h2>4. Temuan</h2>
+    <section class="finding">
+  <div class="finding-head"><span class="fid">PERF-001</span><span class="badge" style="background:#b45309">P2</span><span class="conf">Medium</span><span class="chip warn">Measured locally; production unverified</span></div>
+  <h3>TTFB dashboard dingin 1,4 dtk dan LCP hingga 2,95 dtk; JS 579–608 KB</h3>
+  <p class="muted">Performance / Reliability · Performance</p>
+  <p>Pada production build lokal, dashboard run pertama TTFB 1.465 ms dan LCP 2.952 ms; JS transfer 579 KB (dashboard) dan 608 KB (progress). Variasi run kedua besar (408 ms/1.124 ms).</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Perceived load lambat pada koneksi/perangkat nyata; biaya query layout + bundle tinggi.</td></tr>
+    <tr><th>Root cause</th><td><b>Suspected</b> — Layout dashboard melakukan beberapa query + bundle client besar (motion, charts, icon set) + Neon cold start. Belum ada RUM.</td></tr>
+    <tr><th>Peran / route</th><td>USER, STAFF, THERAPIST, ADMIN, SUPER_ADMIN / /dashboard, /dashboard/progress, /dashboard/settings</td></tr>
+    <tr><th>Komponen</th><td>app/dashboard/layout.tsx, server/queries/*</td></tr>
+    <tr><th>Bukti</th><td><ul><li>evidence/performance/page-metrics-raw.json</li><li>JS transfer 321 KB public, 579 KB dashboard, 608 KB progress</li><li>CLS 0–0.0018 (baik)</li></ul></td></tr>
+    <tr><th>Source</th><td><code>app/dashboard/layout.tsx</code> <code>components/patient/patient-dashboard-shell.tsx</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Ukur RUM produksi (LCP/INP/TTFB), audit query layout, code-split chart/tour, dan pertimbangkan cache/skeleton.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>RUM p75 LCP &lt;2,5 dtk pada perangkat target.</li><li>TTFB p75 terkontrol.</li><li>Bundle dashboard turun terukur.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>RUM + Lighthouse/WebPageTest produksi.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Production telemetry</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">PERF-002</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Aset gambar sumber besar (44 MB; logo/model 1–2 MB)</h3>
+  <p class="muted">Performance / Assets · Assets</p>
+  <p>public/images berukuran 44 MB; logos-text.png 1.0 MB, logos.png 1.3 MB, model 1.5–2.0 MB. Next/Image memitigasi, tetapi biaya optimasi/cold cache tetap ada.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>LCP/transfer pada koneksi lambat dan biaya transformasi gambar.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Aset sumber tidak dikompres/di-resize sebelum commit.</td></tr>
+    <tr><th>Peran / route</th><td>USER / /, /login, /register</td></tr>
+    <tr><th>Komponen</th><td>public/images/**</td></tr>
+    <tr><th>Bukti</th><td><ul><li>du -sh public/images 44M</li><li>find &gt;500k list</li></ul></td></tr>
+    <tr><th>Source</th><td><code>public/images</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Kompres ke WebP/AVIF, ukuran sesuai kebutuhan, dan hapus aset tidak terpakai.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Tidak ada aset &gt;300 KB yang dipakai above-the-fold.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Lighthouse + network waterfall.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Design assets</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">PERF-003</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Konten landing di bawah fold dirender opacity:0 sampai JS/scroll</h3>
+  <p class="muted">Progressive enhancement · Landing page</p>
+  <p>Server HTML memuat 6 elemen dengan opacity:0 (scroll reveal); tanpa JS/hydration konten tidak terlihat.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Degradasi tanpa JS dan screenshot/crawler tertentu; bukan kegagalan saat JS normal.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Framer Motion initial opacity 0 + whileInView.</td></tr>
+    <tr><th>Peran / route</th><td>PUBLIC / /</td></tr>
+    <tr><th>Komponen</th><td>components/ui/scroll-reveal.tsx, components/landing/*</td></tr>
+    <tr><th>Bukti</th><td><ul><li>curl / → 6 opacity:0</li><li>full-page screenshot blank sebelum scroll</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/ui/scroll-reveal.tsx:14</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Gunakan fallback yang terlihat (CSS animation) atau hormati no-JS dengan initial visible.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Konten tetap terbaca tanpa JS.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>JS disabled + screenshot.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / </td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">INFRA-002</span><span class="badge" style="background:#ea580c">P1</span><span class="conf">High</span><span class="chip ok">Confirmed missing control</span></div>
+  <h3>Tidak ada monitoring error produksi, alert, atau health check</h3>
+  <p class="muted">Observability / Reliability · Operations</p>
+  <p>Error boundary hanya menulis console dan menampilkan referensi; tidak ada Sentry/OpenTelemetry, alert, health endpoint, atau korelasi referensi ke log terpusat.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Insiden produksi tidak terdeteksi proaktif; referensi insiden tidak dapat ditelusuri oleh tim tanpa akses log platform. MTTR meningkat.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Integrasi observability belum diimplementasikan (tercatat di REMAINING-WORK §8).</td></tr>
+    <tr><th>Peran / route</th><td>SUPER_ADMIN, ADMIN / *</td></tr>
+    <tr><th>Komponen</th><td>app/error.tsx, app/global-error.tsx, lib/audit.ts</td></tr>
+    <tr><th>Bukti</th><td><ul><li>docs/REMAINING-WORK.md §8 — monitoring belum ada</li><li>Tidak ditemukan Sentry/OTel/health route di source</li><li>Error boundary hanya console.error dengan digest</li></ul></td></tr>
+    <tr><th>Source</th><td><code>app/error.tsx:44</code> <code>app/global-error.tsx:18</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Tambahkan error monitoring dengan redaksi ketat, korelasi digest → event, alert untuk error rate/5xx, dan endpoint health/readiness.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Error produksi tercatat dengan digest dan tanpa data pasien.</li><li>Alert teruji untuk kegagalan kritis.</li><li>Health check tersedia dan dimonitor.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Simulasi error di staging; cek event, alert, dan redaksi.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Vendor/observability decision</td></tr>
+  </table>
+</section>
+    <h2>5. Rekomendasi pengukuran lanjutan</h2>
+    <ul><li>Aktifkan RUM (LCP/INP/CLS/TTFB) dengan segmentasi role dan koneksi.</li><li>Ukur query layout dashboard dan cache yang aman per user.</li><li>Code-split chart/tour/motion; audit import ikon.</li><li>Kompres aset publik dan ukur ulang di produksi.</li></ul>
+  </section>
+  </body></html>

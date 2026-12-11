@@ -1,0 +1,138 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Master Audit Report</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, Arial, sans-serif; color:#231c14; font-size:10.2pt; line-height:1.55; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing:-.02em; }
+h2 { font-size: 15pt; margin: 0 0 8px; color:#181700; border-left:4px solid #ff951c; padding-left:10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+p { margin: 7px 0; }
+.muted { color:#7f6f5e; }
+.small { font-size:8.6pt; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:8.4pt; background:#faf7f2; padding:1px 4px; border-radius:4px; }
+.cover { min-height: 240mm; display:flex; flex-direction:column; justify-content:space-between; border-top:10px solid #ff951c; padding:26mm 0 0; }
+.cover .eyebrow { font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#7f4100; font-weight:700; }
+.cover h1 { margin-top:10px; max-width: 150mm; }
+.cover .sub { font-size:13pt; color:#5e5044; max-width:150mm; margin-top:10px; }
+.cover .meta { margin-top: 22mm; }
+.cover .stamp { display:inline-block; margin-top:16mm; padding:8px 14px; border:1px solid #ffd093; border-radius:999px; color:#7f4100; font-weight:700; font-size:9pt; }
+.cover .foot { border-top:1px solid #e7e5e4; padding-top:8px; color:#8a8175; font-size:8.5pt; }
+.toc { margin: 8px 0 0; padding:0; list-style:none; columns:2; column-gap: 16mm; }
+.toc li { padding:4px 0; border-bottom:1px dotted #e7e5e4; break-inside:avoid; }
+.toc b { color:#7f4100; }
+.section { break-before: page; }
+.section:first-of-type { break-before: auto; }
+.badge { display:inline-block; color:#fff; font-weight:800; font-size:8pt; padding:2px 7px; border-radius:999px; letter-spacing:.03em; }
+.chip { display:inline-block; font-size:8pt; font-weight:600; border-radius:999px; padding:2px 7px; margin-left:4px; }
+.chip.ok { background:#e8f5e9; color:#1b5e20; }
+.chip.warn { background:#fff3e0; color:#8a4b00; }
+.tbl { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:8.8pt; }
+.tbl th { background:#faf5ed; color:#5e2f00; text-align:left; font-size:8.2pt; text-transform:uppercase; letter-spacing:.06em; }
+.tbl th,.tbl td { border:1px solid #ece4d9; padding:5px 6px; vertical-align:top; }
+.tbl tr { break-inside:avoid; }
+.tbl.findings td:nth-child(2) { white-space:nowrap; }
+.kv { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; }
+.kv th { width:32mm; text-align:left; vertical-align:top; padding:5px 8px 5px 0; color:#7f4100; font-size:8.4pt; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #f0e9df; }
+.kv td { padding:5px 0; border-bottom:1px solid #f0e9df; }
+.kv ul { margin:0; padding-left:16px; }
+.finding { break-inside:auto; border:1px solid #ece4d9; border-left:4px solid #ff951c; border-radius:8px; padding:10px 12px; margin:10px 0 14px; }
+.finding-head { display:flex; align-items:center; gap:6px; break-after:avoid; }
+.fid { font-family:monospace; font-weight:800; color:#7f4100; }
+.conf { margin-left:auto; font-size:8pt; color:#8a8175; }
+.fig { margin: 10px 0 14px; break-inside: avoid; text-align:center; }
+.fig img { max-width:100%; max-height: 165mm; object-fit: contain; border:1px solid #e7e5e4; border-radius:6px; }
+.fig figcaption { font-size:8.2pt; color:#7f6f5e; margin-top:4px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid .fig { margin:0; }
+.grid .fig img { width:100%; height:52mm; object-fit:contain; }
+.callout { background:#faf5ed; border:1px solid #ffd093; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.callout.danger { background:#fdf2f2; border-color:#f5b5b5; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 12px; }
+.kpi div { border:1px solid #ece4d9; border-radius:8px; padding:8px; }
+.kpi b { display:block; font-size:18pt; color:#181700; }
+.kpi span { font-size:8pt; color:#7f6f5e; text-transform:uppercase; letter-spacing:.08em; }
+.bar { height:9px; background:#f1e8dc; border-radius:99px; overflow:hidden; margin-top:3px; }
+.bar > i { display:block; height:100%; background:#ff951c; }
+ul,ol { margin:6px 0 8px; padding-left:18px; }
+li { margin:2px 0; }
+.pagebreak { break-before:page; }
+.avoid { break-inside:avoid; }
+.center { text-align:center; }
+.tiny { font-size:7.8pt; color:#8a8175; }
+.arch { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+.arch .row { display:flex; gap:5px; }
+.arch .node { flex:1; border:1px solid #e7e5e4; border-radius:6px; padding:6px; font-size:8pt; background:#fff; }
+.arch .node b { display:block; color:#7f4100; }
+</style></head><body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Hafta Fisioterapi · Audit Sistem Menyeluruh</div>
+      <h1>Master Audit Report</h1>
+      <p class="sub">Konsolidasi seluruh domain audit, readiness, dan roadmap.</p>
+      <div class="stamp">Audit-only · tidak ada perubahan source aplikasi</div>
+    </div>
+    <div class="meta small">
+      <table class="kv">
+        <tr><th>Tanggal audit</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+        <tr><th>Branch / commit</th><td><code>develop</code> / <code>2eaf40a8745d</code></td></tr>
+        <tr><th>Environment</th><td>Local production build (next start), Neon development database, dummy accounts only</td></tr>
+        <tr><th>Stack</th><td>Next.js 16.3.0 · React 19.2.8 · Node 24.20.0 · pnpm 10.28.0</td></tr>
+        <tr><th>Data</th><td>Hanya akun dummy <code>*.dummy.hafta.test</code>; tidak ada data pasien nyata di laporan ini</td></tr>
+      </table>
+    </div>
+    <div class="foot">Dokumen internal. Temuan dan bukti harus ditinjau sebelum remediasi. Laporan tidak menyatakan kepatuhan hukum.</div>
+  </section>
+  <section class="section">
+    <h2>Daftar isi</h2>
+    <ul class="toc"><li><b>1.</b> Konsolidasi</li><li><b>2.</b> Top urgent</li><li><b>3.</b> Scorecard</li><li><b>4.</b> Readiness</li><li><b>5.</b> Batasan</li><li><b>6.</b> Next action</li></ul>
+    <div class="callout small" style="margin-top:14px">
+      <b>Cara membaca:</b> setiap temuan memiliki ID unik yang sama pada seluruh laporan, findings.json/csv, backlog, dan Visual Atlas.
+      Status <i>Confirmed</i> berarti bukti source/runtime tersedia; <i>Suspected / measured locally</i> berarti masih memerlukan verifikasi tambahan.
+    </div>
+    <h3 style="margin-top:18px">Ringkasan audit</h3>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Commit / branch</td><td>2eaf40a8745d / develop</td></tr><tr><td>Route terinventarisasi</td><td>65 (49 page, 10 API)</td></tr><tr><td>Screenshot</td><td>164 record / 152 unik</td></tr><tr><td>Role</td><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER</td></tr><tr><td>Responsive checks</td><td>360 · overflow 0</td></tr><tr><td>Status temuan</td><td>33 confirmed · 3 perlu verifikasi</td></tr></tbody></table>
+    <div class="callout small"><b>Environment:</b> Local production build (next start), Neon development database, dummy accounts only. <b>Metode:</b> static review, inventory, production build lokal, browser walkthrough, axe-core 4.13, API probes read-only, DB metadata read-only. Write flow tidak dijalankan.</div>
+  </section>
+  
+  <section class="section">
+    <h2>1. Hasil konsolidasi</h2>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <p>Master report merangkum 12 laporan detail. Jumlah finding konsisten: 1 P0, 5 P1, 14 P2, 16 P3 (36 total; 33 confirmed, 3 perlu verifikasi).</p>
+    <table class="tbl "><thead><tr><th>Laporan</th><th>Fokus</th><th>Temuan utama</th></tr></thead><tbody><tr><td>00 Executive</td><td>Readiness</td><td>P0 backup, P1 5 temuan</td></tr><tr><td>01 UI/UX</td><td>Design system</td><td>A11Y-001, A11Y-003, UI-001/002, UX-001</td></tr><tr><td>02 Responsive/a11y</td><td>Responsive & axe</td><td>A11Y-001–006, RESP-001</td></tr><tr><td>03 Functional</td><td>Feature inventory</td><td>GAP-001, DATA-001/002/003, SEC-002</td></tr><tr><td>04 Bug</td><td>Regression/error</td><td>UX-004, PERF-003, error system PASS</td></tr><tr><td>05 Security</td><td>Auth/authz/privacy</td><td>SEC-001/002/003, DATA-004, PRIV-001</td></tr><tr><td>06 Performance</td><td>LCP/TTFB</td><td>PERF-001–003, INFRA-002</td></tr><tr><td>07 Architecture</td><td>Code/deps</td><td>ARCH-001/002, UI-001</td></tr><tr><td>08 Infra/testing</td><td>Quality gate</td><td>TEST-001, INFRA-001/002/003</td></tr><tr><td>09 Feature gaps</td><td>Product</td><td>GAP-001, SA pages, email/MFA</td></tr><tr><td>10 Roadmap</td><td>Remediation</td><td>RP-0–RP-5</td></tr><tr><td>11 Visual Atlas</td><td>Evidence</td><td>152 screenshot</td></tr></tbody></table>
+    <h2>2. Top urgent</h2>
+    <table class="tbl findings"><thead><tr><th>ID</th><th>Prioritas</th><th>Temuan</th><th>Status</th><th>Confidence</th><th>Bukti</th></tr></thead><tbody><tr><td>INFRA-001</td><td><span class="badge" style="background:#b91c1c">P0</span></td><td>Backup, restore, dan retensi rekam medis belum terbukti</td><td>Confirmed missing control</td><td>High</td><td>docs/REMAINING-WORK.md §3 (P0) — backup/restore/retensi belum selesai</td></tr><tr><td>GAP-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Halaman /therapy-analysis menampilkan data klinis dummy dan klaim AI kepada pengguna</td><td>Confirmed</td><td>High</td><td>components/therapy-analysis/data.ts:1-5 — &quot;Semua nilai adalah dummy&quot;</td></tr><tr><td>A11Y-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Komponen Label merender &lt;span&gt;, seluruh label form tidak terasosiasi</td><td>Confirmed</td><td>High</td><td>components/ui/label.tsx:7-15 — komponen menerima htmlFor tetapi merender &lt;span&gt; dan tidak memakainya</td></tr><tr><td>DATA-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Cek konflik jadwal dan insert appointment tidak atomik</td><td>Confirmed (source + schema)</td><td>High</td><td>server/actions/appointments.ts:89-113 — select existing lalu insert</td></tr><tr><td>SEC-001</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>MFA belum diwajibkan untuk ADMIN dan SUPER_ADMIN</td><td>Confirmed requirement gap</td><td>High</td><td>lib/auth/index.ts:91 — plugin twoFactor</td></tr><tr><td>INFRA-002</td><td><span class="badge" style="background:#ea580c">P1</span></td><td>Tidak ada monitoring error produksi, alert, atau health check</td><td>Confirmed missing control</td><td>High</td><td>docs/REMAINING-WORK.md §8 — monitoring belum ada</td></tr><tr><td>SEC-002</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Verifikasi email tidak diwajibkan sebelum operasi sensitif</td><td>Confirmed requirement gap</td><td>High</td><td>lib/auth/index.ts:31</td></tr><tr><td>TEST-001</td><td><span class="badge" style="background:#b45309">P2</span></td><td>Quality gate tidak lengkap: lint gagal dan CI melewatkan lint serta E2E</td><td>Confirmed</td><td>High</td><td>.github/workflows/ci.yml:53-59 — lint commented out</td></tr></tbody></table>
+    <h2>3. Readiness scorecard</h2>
+    <table class="tbl "><thead><tr><th>Domain</th><th>Status</th><th>Alasan</th></tr></thead><tbody><tr><td>Public UI</td><td>READY WITH MINOR ISSUES</td><td>Konten lengkap, visual konsisten, metadata/a11y form</td></tr><tr><td>Auth</td><td>HIGH RISK</td><td>MFA/email verification belum wajib; rate limit feedback salah</td></tr><tr><td>Patient portal</td><td>NEEDS IMPROVEMENT</td><td>Fitur ada; tabs a11y, tour, booking race</td></tr><tr><td>Clinical</td><td>CONDITIONAL</td><td>Read/PDF/authorization baik; write not tested; amendment race</td></tr><tr><td>Admin/SA</td><td>NEEDS IMPROVEMENT</td><td>Fitur inti; halaman SA kurang; audit mobile</td></tr><tr><td>Security/privacy</td><td>HIGH RISK</td><td>Authorization read-only baik; MFA/rate limit/privacy gaps</td></tr><tr><td>Data integrity</td><td>HIGH RISK</td><td>Booking/amendment/delete/FK</td></tr><tr><td>Operations</td><td>BLOCKED</td><td>Backup/restore/retensi, monitoring/health</td></tr><tr><td>Quality</td><td>NEEDS IMPROVEMENT</td><td>Lint gagal, CI tidak lengkap</td></tr></tbody></table>
+    <h2>4. Production readiness</h2>
+    <div class="callout danger"><b>NOT READY.</b> Jangan deploy production sampai RP-0 dan RP-1 selesai serta diverifikasi. Staging validation dapat dimulai untuk area read-only setelah prototype klinis dinonaktifkan.</div>
+    <h2>5. Batasan yang wajib dibaca</h2>
+    <ul>
+      <li>Write flow tidak dijalankan; status NOT TESTED.</li>
+      <li>Tidak ada Firefox/WebKit/Safari nyata; hanya Chromium.</li>
+      <li>Dependency CVE tidak diuji karena kebijakan tidak mengirim inventory ke layanan eksternal.</li>
+      <li>500 boundary memakai bukti QA sebelumnya; tidak diinjeksi ulang.</li>
+      <li>Performance adalah lokal, bukan RUM produksi.</li>
+      <li>Backup/restore dan production config tidak dapat diverifikasi lokal.</li>
+    </ul>
+    <h2>6. Rekomendasi berikutnya</h2>
+    <ol>
+      <li>Setujui audit ini dan tentukan pemilik remediation.</li>
+      <li>Jalankan RP-0: backup/retensi + nonaktifkan /therapy-analysis.</li>
+      <li>Jalankan RP-1: Label, booking invariant, MFA, observability.</li>
+      <li>Perbaiki quality gate dan ulangi audit (re-audit) setelah Wave 1.</li>
+    </ol>
+  </section>
+  </body></html>

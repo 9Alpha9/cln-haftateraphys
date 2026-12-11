@@ -1,0 +1,72 @@
+[
+  {
+    "href": "/",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/faq",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/forgot-password",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/kontak",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/layanan",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/layanan/cedera-olahraga",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/layanan/kesehatan-sendi-otot",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/layanan/nyeri-punggung-leher",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/layanan/rehabilitasi-pasca-operasi",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/login",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/privacy",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/register",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/tentang",
+    "status": 200,
+    "location": null
+  },
+  {
+    "href": "/terms",
+    "status": 200,
+    "location": null
+  }
+]

@@ -31,7 +31,7 @@ export function PrintSignature({ role = 'Hafta Fisioterapi', name, className = '
         aria-label="Tanda Tangan"
       />
       {name && (
-        <p className="text-sm font-bold text-[#181700] border-t border-stone-300 pt-1">{name}</p>
+        <p className="text-sm font-bold text-[var(--hafta-ink)] border-t border-stone-300 pt-1">{name}</p>
       )}
     </div>
   );

@@ -1,0 +1,84 @@
+
+> hafta-fisioterapi@0.1.0 start /Users/mac/Documents/CODE/cln-haftateraphys
+> next start
+
+▲ Next.js 16.3.0
+- Local:         http://localhost:3000
+- Network:       http://192.168.31.144:3000
+✓ Ready in 315ms
+✓ Running next.config.ts took 87ms
+⨯ Error [ForbiddenError]: Akses ditolak
+    at n (.next/server/chunks/ssr/[root-of-the-server]__019u5wi._.js:1:9823)
+    at async g (.next/server/chunks/ssr/[root-of-the-server]__019u5wi._.js:1:292) {
+  digest: '251147493'
+}
+⨯ Error [ForbiddenError]: Akses ditolak
+    at n (.next/server/chunks/ssr/[root-of-the-server]__019u5wi._.js:1:9823)
+    at async g (.next/server/chunks/ssr/[root-of-the-server]__019u5wi._.js:1:292) {
+  digest: '251147493'
+}
+⨯ Error [ForbiddenError]: Akses ditolak
+    at n (.next/server/chunks/ssr/[root-of-the-server]__019u5wi._.js:1:9823)
+    at async g (.next/server/chunks/ssr/[root-of-the-server]__019u5wi._.js:1:292) {
+  digest: '251147493'
+}
+⨯ Error [ForbiddenError]: Akses ditolak
+    at n (.next/server/chunks/ssr/[root-of-the-server]__019u5wi._.js:1:9823)
+    at async g (.next/server/chunks/ssr/[root-of-the-server]__019u5wi._.js:1:292) {
+  digest: '251147493'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '3252361369'
+}
+[2m2026-12-03T17:40:36.446Z[0m [33mWARN[0m [1m[Better Auth]:[0m Reset Password: User not found
+[2m2026-12-03T17:40:45.480Z[0m [33mWARN[0m [1m[Better Auth]:[0m Invalid password
+[2m2026-12-03T17:40:45.932Z[0m [33mWARN[0m [1m[Better Auth]:[0m User not found

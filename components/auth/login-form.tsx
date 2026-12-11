@@ -119,7 +119,12 @@ export function LoginForm({ reason }: LoginFormProps) {
         });
 
         if (result?.error) {
-          const errData = result.error as { message?: string; code?: string };
+          const errData = result.error as { message?: string; code?: string; status?: number };
+
+          if (errData?.status === 429 || errData?.code === 'RATE_LIMIT_EXCEEDED') {
+            setGeneralError('Terlalu banyak percobaan masuk. Tunggu sebentar, lalu coba lagi.');
+            return;
+          }
 
           if (errData?.code === 'EMAIL_NOT_VERIFIED') {
             setGeneralError(

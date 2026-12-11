@@ -189,6 +189,7 @@ Feature belum selesai jika salah satu berikut belum terpenuhi:
 Repository hanya memiliki tiga branch: `develop`, `master`, `production`.
 
 - Alur promosi tunggal: `develop -> master -> production`.
+- Default branch repository GitHub adalah `develop`; PR baru wajib mengarah ke `develop`.
 - Pekerjaan harian dan direct commit hanya pada `develop`.
 - Dilarang direct commit ke `master` dan `production`; promosi wajib melalui Pull Request + quality gates.
 - Dilarang membuat branch tambahan (`staging`, `feature/*`, `fix/*`, `hotfix/*`, `docs/*`, `refactor/*`, `release/*`, `chore/*`, dan sejenisnya) tanpa persetujuan eksplisit pemilik proyek.

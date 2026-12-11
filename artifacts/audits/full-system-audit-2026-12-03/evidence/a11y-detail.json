@@ -1,0 +1,773 @@
+[
+  {
+    "role": "PUBLIC",
+    "url": "/login",
+    "dom": {
+      "unlabelledControls": [
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "id": "email",
+          "name": "email",
+          "placeholder": "nama@email.com",
+          "aria": null,
+          "html": "<input id=\"email\" type=\"email\" inputmode=\"email\" autocapitalize=\"none\" spellcheck=\"false\" placeholder=\"nama@email.com\" required=\"\" autocomplete=\"email\" aria-invalid=\"false\" class=\"h-12 w-full rounded-xl border bg-white p"
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "id": "password",
+          "name": "password",
+          "placeholder": "Masukkan kata sandi",
+          "aria": null,
+          "html": "<input id=\"password\" type=\"password\" placeholder=\"Masukkan kata sandi\" required=\"\" autocomplete=\"current-password\" aria-invalid=\"false\" class=\"h-12 w-full rounded-xl border bg-white px-4 pr-12 text-base text-[var(--hafta"
+        }
+      ],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": [],
+    "axe": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "targets": [
+            [
+              "blockquote"
+            ],
+            [
+              "figcaption"
+            ]
+          ]
+        }
+      ],
+      "passes": 27
+    }
+  },
+  {
+    "role": "PUBLIC",
+    "url": "/register",
+    "dom": {
+      "unlabelledControls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "id": "name",
+          "name": "name",
+          "placeholder": "Sesuai KTP",
+          "aria": null,
+          "html": "<input id=\"name\" type=\"text\" placeholder=\"Sesuai KTP\" required=\"\" autocomplete=\"name\" aria-invalid=\"false\" class=\"h-12 w-full rounded-xl border bg-white px-4 text-base text-[var(--hafta-950)] placeholder:text-sm placehol"
+        },
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "id": "email",
+          "name": "email",
+          "placeholder": "nama@email.com",
+          "aria": null,
+          "html": "<input id=\"email\" type=\"email\" inputmode=\"email\" autocapitalize=\"none\" spellcheck=\"false\" placeholder=\"nama@email.com\" required=\"\" autocomplete=\"email\" aria-invalid=\"false\" class=\"h-12 w-full rounded-xl border bg-white p"
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "id": "password",
+          "name": "password",
+          "placeholder": "Minimal 8 karakter",
+          "aria": null,
+          "html": "<input id=\"password\" type=\"password\" placeholder=\"Minimal 8 karakter\" required=\"\" autocomplete=\"new-password\" aria-invalid=\"false\" aria-describedby=\"_R_3hbsnqknjbH1_ _R_3hbsnqknjb_\" class=\"h-12 w-full rounded-xl border b"
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "id": "confirmPassword",
+          "name": "confirmPassword",
+          "placeholder": "Ulangi kata sandi",
+          "aria": null,
+          "html": "<input id=\"confirmPassword\" type=\"password\" placeholder=\"Ulangi kata sandi\" required=\"\" autocomplete=\"new-password\" aria-invalid=\"false\" class=\"h-12 w-full rounded-xl border bg-white px-4 pr-12 text-base text-[var(--haft"
+        }
+      ],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "targets": [
+            [
+              "blockquote"
+            ],
+            [
+              "figcaption"
+            ]
+          ]
+        }
+      ],
+      "passes": 27
+    }
+  },
+  {
+    "role": "PUBLIC",
+    "url": "/forgot-password",
+    "dom": {
+      "unlabelledControls": [
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "id": "email",
+          "name": "email",
+          "placeholder": "nama@email.com",
+          "aria": null,
+          "html": "<input id=\"email\" type=\"email\" required=\"\" autocomplete=\"email\" placeholder=\"nama@email.com\" class=\"h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-[#181700] transition-all duration-200 placehol"
+        }
+      ],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "targets": [
+            [
+              "blockquote"
+            ],
+            [
+              "figcaption"
+            ]
+          ]
+        }
+      ],
+      "passes": 26
+    }
+  },
+  {
+    "role": "PUBLIC",
+    "url": "/therapy-analysis",
+    "dom": {
+      "unlabelledControls": [
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "id": "email",
+          "name": "email",
+          "placeholder": "nama@email.com",
+          "aria": null,
+          "html": "<input id=\"email\" type=\"email\" inputmode=\"email\" autocapitalize=\"none\" spellcheck=\"false\" placeholder=\"nama@email.com\" required=\"\" autocomplete=\"email\" aria-invalid=\"false\" class=\"h-12 w-full rounded-xl border bg-white p"
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "id": "password",
+          "name": "password",
+          "placeholder": "Masukkan kata sandi",
+          "aria": null,
+          "html": "<input id=\"password\" type=\"password\" placeholder=\"Masukkan kata sandi\" required=\"\" autocomplete=\"current-password\" aria-invalid=\"false\" class=\"h-12 w-full rounded-xl border bg-white px-4 pr-12 text-base text-[var(--hafta"
+        }
+      ],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "targets": [
+            [
+              "blockquote"
+            ],
+            [
+              "figcaption"
+            ]
+          ]
+        }
+      ],
+      "passes": 27
+    }
+  },
+  {
+    "role": "USER",
+    "url": "/dashboard",
+    "dom": {
+      "unlabelledControls": [],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_R_cqav4knjb_-trigger-pain"
+              ],
+              "html": "<button type=\"button\" role=\"tab\" aria-selected=\"true\" aria-controls=\"radix-_R_cqav4knjb_-...\" data-state=\"active\" id=\"radix-_R_cqav4knjb_-...\" class=\"inline-flex items-ce...\" tabindex=\"-1\" data-orientation=\"horizontal\" data-radix-collectio...=\"\">",
+              "failure": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_R_cqav4knjb_-content-pain\""
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_R_cqav4knjb_-trigger-rom"
+              ],
+              "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-controls=\"radix-_R_cqav4knjb_-...\" data-state=\"inactive\" id=\"radix-_R_cqav4knjb_-...\" class=\"inline-flex items-ce...\" tabindex=\"-1\" data-orientation=\"horizontal\" data-radix-collectio...=\"\">",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.65 (foreground color: #a57745, background color: #fff5e5, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#radix-_R_cqav4knjb_-trigger-strength"
+              ],
+              "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-controls=\"radix-_R_cqav4knjb_-...\" data-state=\"inactive\" id=\"radix-_R_cqav4knjb_-...\" class=\"inline-flex items-ce...\" tabindex=\"-1\" data-orientation=\"horizontal\" data-radix-collectio...=\"\">",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.65 (foreground color: #a57745, background color: #fff5e5, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "dl"
+              ],
+              "html": "<dl class=\"mt-3 space-y-2.5\">",
+              "failure": "Fix all of the following:\n  dl element has direct children that are not allowed: div > div, div > p"
+            }
+          ]
+        },
+        {
+          "id": "dlitem",
+          "impact": "serious",
+          "help": "<dt> and <dd> elements must be contained by a <dl>",
+          "nodes": [
+            {
+              "target": [
+                ".border-border\\/70.p-3.bg-card:nth-child(1) > .items-start.gap-3.justify-between > .gap-2\\.5.min-w-0.flex > .min-w-0 > dt"
+              ],
+              "html": "<dt class=\"text-[11px] font-semibold leading-tight text-foreground\">Tingkat Nyeri</dt>",
+              "failure": "Fix any of the following:\n  Description list item does not have a <dl> parent element"
+            },
+            {
+              "target": [
+                ".border-border\\/70.p-3.bg-card:nth-child(1) > .items-start.gap-3.justify-between > dd"
+              ],
+              "html": "<dd class=\"shrink-0 text-lg font-extrabold tabular-nums text-[var(--hafta-red-700)]\">10<span class=\"text-[9px] font-medium text-muted-foreground\">/10</span></dd>",
+              "failure": "Fix any of the following:\n  Description list item does not have a <dl> parent element"
+            },
+            {
+              "target": [
+                ".border-border\\/70.p-3.bg-card:nth-child(2) > .items-start.gap-3.justify-between > .gap-2\\.5.min-w-0.flex > .min-w-0 > dt"
+              ],
+              "html": "<dt class=\"text-[11px] font-semibold leading-tight text-foreground\">Rentang Gerak</dt>",
+              "failure": "Fix any of the following:\n  Description list item does not have a <dl> parent element"
+            },
+            {
+              "target": [
+                ".border-border\\/70.p-3.bg-card:nth-child(2) > .items-start.gap-3.justify-between > dd"
+              ],
+              "html": "<dd class=\"shrink-0 text-lg font-extrabold tabular-nums text-[var(--hafta-grn-700)]\">10<span class=\"text-[9px] font-medium text-muted-foreground\">/10</span></dd>",
+              "failure": "Fix any of the following:\n  Description list item does not have a <dl> parent element"
+            },
+            {
+              "target": [
+                ".border-border\\/70.p-3.bg-card:nth-child(3) > .items-start.gap-3.justify-between > .gap-2\\.5.min-w-0.flex > .min-w-0 > dt"
+              ],
+              "html": "<dt class=\"text-[11px] font-semibold leading-tight text-foreground\">Kekuatan Otot</dt>",
+              "failure": "Fix any of the following:\n  Description list item does not have a <dl> parent element"
+            },
+            {
+              "target": [
+                ".border-border\\/70.p-3.bg-card:nth-child(3) > .items-start.gap-3.justify-between > dd"
+              ],
+              "html": "<dd class=\"shrink-0 text-lg font-extrabold tabular-nums text-[var(--hafta-red-700)]\">3<span class=\"text-[9px] font-medium text-muted-foreground\">/10</span></dd>",
+              "failure": "Fix any of the following:\n  Description list item does not have a <dl> parent element"
+            },
+            {
+              "target": [
+                ".border-border\\/70.p-3.bg-card:nth-child(4) > .items-start.gap-3.justify-between > .gap-2\\.5.min-w-0.flex > .min-w-0 > dt"
+              ],
+              "html": "<dt class=\"text-[11px] font-semibold leading-tight text-foreground\">Kemampuan Fungsional</dt>",
+              "failure": "Fix any of the following:\n  Description list item does not have a <dl> parent element"
+            },
+            {
+              "target": [
+                ".border-border\\/70.p-3.bg-card:nth-child(4) > .items-start.gap-3.justify-between > dd"
+              ],
+              "html": "<dd class=\"shrink-0 text-lg font-extrabold tabular-nums text-[var(--hafta-grn-700)]\">10<span class=\"text-[9px] font-medium text-muted-foreground\">/10</span></dd>",
+              "failure": "Fix any of the following:\n  Description list item does not have a <dl> parent element"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": 1,
+          "targets": [
+            [
+              ".sticky"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 4,
+          "targets": [
+            [
+              "tspan[x=\"12.078125\"][dy=\"0.71em\"]"
+            ],
+            [
+              "tspan[x=\"132.5\"][dy=\"0.71em\"]"
+            ],
+            [
+              "tspan[x=\"251.9765625\"][dy=\"0.71em\"]"
+            ]
+          ]
+        }
+      ],
+      "passes": 29
+    }
+  },
+  {
+    "role": "USER",
+    "url": "/dashboard/documents",
+    "dom": {
+      "unlabelledControls": [],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1,
+        2
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "nodes": [
+            {
+              "target": [
+                ".pb-3"
+              ],
+              "html": "<header data-tour=\"page-header\" class=\"w-full border-b border-stone-200/90 pb-3 pt-3 sm:pb-5 sm:pt-4 driver-active-element\" aria-haspopup=\"dialog\" aria-expanded=\"true\" aria-controls=\"driver-popover-content\">",
+              "failure": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"true\""
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": 1,
+          "targets": [
+            [
+              ".pb-3"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "targets": [
+            [
+              "#driver-popover-description"
+            ]
+          ]
+        }
+      ],
+      "passes": 27
+    }
+  },
+  {
+    "role": "USER",
+    "url": "/dashboard/profile",
+    "dom": {
+      "unlabelledControls": [],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "nodes": [
+            {
+              "target": [
+                ".pb-3"
+              ],
+              "html": "<header data-tour=\"page-header\" class=\"w-full border-b border-stone-200/90 pb-3 pt-3 sm:pb-5 sm:pt-4 driver-active-element\" aria-haspopup=\"dialog\" aria-expanded=\"true\" aria-controls=\"driver-popover-content\">",
+              "failure": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"true\""
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": 1,
+          "targets": [
+            [
+              ".pb-3"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "targets": [
+            [
+              "#driver-popover-description"
+            ]
+          ]
+        }
+      ],
+      "passes": 29
+    }
+  },
+  {
+    "role": "STAFF",
+    "url": "/dashboard/patients",
+    "dom": {
+      "unlabelledControls": [
+        {
+          "tag": "INPUT",
+          "type": null,
+          "id": "base-ui-_R_l5fiv4knjb_",
+          "name": null,
+          "placeholder": "Cari nama pasien",
+          "aria": null,
+          "html": "<input id=\"base-ui-_R_l5fiv4knjb_\" data-slot=\"input\" placeholder=\"Cari nama pasien\" class=\"min-w-0 border border-input px-3 py-2 transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent "
+        }
+      ],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 27
+    }
+  },
+  {
+    "role": "STAFF",
+    "url": "/dashboard/appointments",
+    "dom": {
+      "unlabelledControls": [],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [
+      "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    ],
+    "axe": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 25
+    }
+  },
+  {
+    "role": "THERAPIST",
+    "url": "/dashboard/progress",
+    "dom": {
+      "unlabelledControls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "id": "base-ui-_R_29d5fiv4knjb_",
+          "name": null,
+          "placeholder": "Cari No. RM, nama pasien, atau diagnosis...",
+          "aria": null,
+          "html": "<input id=\"base-ui-_R_29d5fiv4knjb_\" type=\"text\" data-slot=\"input\" placeholder=\"Cari No. RM, nama pasien, atau diagnosis...\" class=\"min-w-0 border border-input px-3 py-2 transition-colors outline-none file:inline-flex fi"
+        }
+      ],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1,
+        3,
+        2
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": 1,
+          "targets": [
+            [
+              ".right-3"
+            ]
+          ]
+        }
+      ],
+      "passes": 26
+    }
+  },
+  {
+    "role": "ADMIN",
+    "url": "/dashboard/users",
+    "dom": {
+      "unlabelledControls": [],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1,
+        2
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": 1,
+          "targets": [
+            [
+              ".right-3"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "targets": [
+            [
+              "th:nth-child(8)"
+            ],
+            [
+              "th:nth-child(9)"
+            ]
+          ]
+        }
+      ],
+      "passes": 29
+    }
+  },
+  {
+    "role": "SUPER_ADMIN",
+    "url": "/dashboard/settings",
+    "dom": {
+      "unlabelledControls": [
+        {
+          "tag": "INPUT",
+          "type": null,
+          "id": "clinic_name",
+          "name": "clinic_name",
+          "placeholder": null,
+          "aria": null,
+          "html": "<input id=\"clinic_name\" data-slot=\"input\" required=\"\" class=\"h-11 w-full min-w-0 rounded-xl border border-input bg-background px-3 py-2 text-sm transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:"
+        },
+        {
+          "tag": "INPUT",
+          "type": null,
+          "id": "clinic_phone",
+          "name": "clinic_phone",
+          "placeholder": null,
+          "aria": null,
+          "html": "<input id=\"clinic_phone\" data-slot=\"input\" class=\"h-11 w-full min-w-0 rounded-xl border border-input bg-background px-3 py-2 text-sm transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transpar"
+        },
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "id": "clinic_email",
+          "name": "clinic_email",
+          "placeholder": null,
+          "aria": null,
+          "html": "<input id=\"clinic_email\" type=\"email\" data-slot=\"input\" class=\"h-11 w-full min-w-0 rounded-xl border border-input bg-background px-3 py-2 text-sm transition-colors outline-none file:inline-flex file:h-6 file:border-0 fil"
+        },
+        {
+          "tag": "INPUT",
+          "type": null,
+          "id": "clinic_address",
+          "name": "clinic_address",
+          "placeholder": null,
+          "aria": null,
+          "html": "<input id=\"clinic_address\" data-slot=\"input\" class=\"h-11 w-full min-w-0 rounded-xl border border-input bg-background px-3 py-2 text-sm transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transp"
+        }
+      ],
+      "unlabelledIconButtons": [],
+      "duplicateIds": [],
+      "headingLevels": [
+        1,
+        2,
+        2
+      ],
+      "mainLandmark": true,
+      "skipLink": false,
+      "htmlLang": "id"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "axe": {
+      "violations": [
+        {
+          "id": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "nodes": [
+            {
+              "target": [
+                "#clinic_name"
+              ],
+              "html": "<input id=\"clinic_name\" data-slot=\"input\" required=\"\" class=\"h-11 w-full min-w-0 ...\" name=\"clinic_name\" value=\"Hafta Fisioterapi\">",
+              "failure": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                "#clinic_phone"
+              ],
+              "html": "<input id=\"clinic_phone\" data-slot=\"input\" class=\"h-11 w-full min-w-0 ...\" name=\"clinic_phone\" value=\"0812-3293-2872\">",
+              "failure": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                "#clinic_email"
+              ],
+              "html": "<input id=\"clinic_email\" type=\"email\" data-slot=\"input\" class=\"h-11 w-full min-w-0 ...\" name=\"clinic_email\" value=\"\">",
+              "failure": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                "#clinic_address"
+              ],
+              "html": "<input id=\"clinic_address\" data-slot=\"input\" class=\"h-11 w-full min-w-0 ...\" name=\"clinic_address\" value=\"Jl. Pd. Sidokare Ind...\">",
+              "failure": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            }
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passes": 26
+    }
+  }
+]

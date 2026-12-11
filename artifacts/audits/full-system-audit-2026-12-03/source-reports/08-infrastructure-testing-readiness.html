@@ -1,0 +1,246 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>08 — Infrastructure, Testing &amp; Production Readiness</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, Arial, sans-serif; color:#231c14; font-size:10.2pt; line-height:1.55; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing:-.02em; }
+h2 { font-size: 15pt; margin: 0 0 8px; color:#181700; border-left:4px solid #ff951c; padding-left:10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+p { margin: 7px 0; }
+.muted { color:#7f6f5e; }
+.small { font-size:8.6pt; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:8.4pt; background:#faf7f2; padding:1px 4px; border-radius:4px; }
+.cover { min-height: 240mm; display:flex; flex-direction:column; justify-content:space-between; border-top:10px solid #ff951c; padding:26mm 0 0; }
+.cover .eyebrow { font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#7f4100; font-weight:700; }
+.cover h1 { margin-top:10px; max-width: 150mm; }
+.cover .sub { font-size:13pt; color:#5e5044; max-width:150mm; margin-top:10px; }
+.cover .meta { margin-top: 22mm; }
+.cover .stamp { display:inline-block; margin-top:16mm; padding:8px 14px; border:1px solid #ffd093; border-radius:999px; color:#7f4100; font-weight:700; font-size:9pt; }
+.cover .foot { border-top:1px solid #e7e5e4; padding-top:8px; color:#8a8175; font-size:8.5pt; }
+.toc { margin: 8px 0 0; padding:0; list-style:none; columns:2; column-gap: 16mm; }
+.toc li { padding:4px 0; border-bottom:1px dotted #e7e5e4; break-inside:avoid; }
+.toc b { color:#7f4100; }
+.section { break-before: page; }
+.section:first-of-type { break-before: auto; }
+.badge { display:inline-block; color:#fff; font-weight:800; font-size:8pt; padding:2px 7px; border-radius:999px; letter-spacing:.03em; }
+.chip { display:inline-block; font-size:8pt; font-weight:600; border-radius:999px; padding:2px 7px; margin-left:4px; }
+.chip.ok { background:#e8f5e9; color:#1b5e20; }
+.chip.warn { background:#fff3e0; color:#8a4b00; }
+.tbl { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:8.8pt; }
+.tbl th { background:#faf5ed; color:#5e2f00; text-align:left; font-size:8.2pt; text-transform:uppercase; letter-spacing:.06em; }
+.tbl th,.tbl td { border:1px solid #ece4d9; padding:5px 6px; vertical-align:top; }
+.tbl tr { break-inside:avoid; }
+.tbl.findings td:nth-child(2) { white-space:nowrap; }
+.kv { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; }
+.kv th { width:32mm; text-align:left; vertical-align:top; padding:5px 8px 5px 0; color:#7f4100; font-size:8.4pt; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #f0e9df; }
+.kv td { padding:5px 0; border-bottom:1px solid #f0e9df; }
+.kv ul { margin:0; padding-left:16px; }
+.finding { break-inside:auto; border:1px solid #ece4d9; border-left:4px solid #ff951c; border-radius:8px; padding:10px 12px; margin:10px 0 14px; }
+.finding-head { display:flex; align-items:center; gap:6px; break-after:avoid; }
+.fid { font-family:monospace; font-weight:800; color:#7f4100; }
+.conf { margin-left:auto; font-size:8pt; color:#8a8175; }
+.fig { margin: 10px 0 14px; break-inside: avoid; text-align:center; }
+.fig img { max-width:100%; max-height: 165mm; object-fit: contain; border:1px solid #e7e5e4; border-radius:6px; }
+.fig figcaption { font-size:8.2pt; color:#7f6f5e; margin-top:4px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid .fig { margin:0; }
+.grid .fig img { width:100%; height:52mm; object-fit:contain; }
+.callout { background:#faf5ed; border:1px solid #ffd093; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.callout.danger { background:#fdf2f2; border-color:#f5b5b5; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 12px; }
+.kpi div { border:1px solid #ece4d9; border-radius:8px; padding:8px; }
+.kpi b { display:block; font-size:18pt; color:#181700; }
+.kpi span { font-size:8pt; color:#7f6f5e; text-transform:uppercase; letter-spacing:.08em; }
+.bar { height:9px; background:#f1e8dc; border-radius:99px; overflow:hidden; margin-top:3px; }
+.bar > i { display:block; height:100%; background:#ff951c; }
+ul,ol { margin:6px 0 8px; padding-left:18px; }
+li { margin:2px 0; }
+.pagebreak { break-before:page; }
+.avoid { break-inside:avoid; }
+.center { text-align:center; }
+.tiny { font-size:7.8pt; color:#8a8175; }
+.arch { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+.arch .row { display:flex; gap:5px; }
+.arch .node { flex:1; border:1px solid #e7e5e4; border-radius:6px; padding:6px; font-size:8pt; background:#fff; }
+.arch .node b { display:block; color:#7f4100; }
+</style></head><body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Hafta Fisioterapi · Audit Sistem Menyeluruh</div>
+      <h1>08 — Infrastructure, Testing &amp; Production Readiness</h1>
+      <p class="sub">Baseline environment, quality gate, CI/CD, blocker, dan risk register.</p>
+      <div class="stamp">Audit-only · tidak ada perubahan source aplikasi</div>
+    </div>
+    <div class="meta small">
+      <table class="kv">
+        <tr><th>Tanggal audit</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+        <tr><th>Branch / commit</th><td><code>develop</code> / <code>2eaf40a8745d</code></td></tr>
+        <tr><th>Environment</th><td>Local production build (next start), Neon development database, dummy accounts only</td></tr>
+        <tr><th>Stack</th><td>Next.js 16.3.0 · React 19.2.8 · Node 24.20.0 · pnpm 10.28.0</td></tr>
+        <tr><th>Data</th><td>Hanya akun dummy <code>*.dummy.hafta.test</code>; tidak ada data pasien nyata di laporan ini</td></tr>
+      </table>
+    </div>
+    <div class="foot">Dokumen internal. Temuan dan bukti harus ditinjau sebelum remediasi. Laporan tidak menyatakan kepatuhan hukum.</div>
+  </section>
+  <section class="section">
+    <h2>Daftar isi</h2>
+    <ul class="toc"><li><b>1.</b> Baseline</li><li><b>2.</b> Quality gate</li><li><b>3.</b> CI/CD</li><li><b>4.</b> Env & secrets</li><li><b>5.</b> Blockers</li><li><b>6.</b> Temuan</li></ul>
+    <div class="callout small" style="margin-top:14px">
+      <b>Cara membaca:</b> setiap temuan memiliki ID unik yang sama pada seluruh laporan, findings.json/csv, backlog, dan Visual Atlas.
+      Status <i>Confirmed</i> berarti bukti source/runtime tersedia; <i>Suspected / measured locally</i> berarti masih memerlukan verifikasi tambahan.
+    </div>
+    <h3 style="margin-top:18px">Ringkasan audit</h3>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Commit / branch</td><td>2eaf40a8745d / develop</td></tr><tr><td>Route terinventarisasi</td><td>65 (49 page, 10 API)</td></tr><tr><td>Screenshot</td><td>164 record / 152 unik</td></tr><tr><td>Role</td><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER</td></tr><tr><td>Responsive checks</td><td>360 · overflow 0</td></tr><tr><td>Status temuan</td><td>33 confirmed · 3 perlu verifikasi</td></tr></tbody></table>
+    <div class="callout small"><b>Environment:</b> Local production build (next start), Neon development database, dummy accounts only. <b>Metode:</b> static review, inventory, production build lokal, browser walkthrough, axe-core 4.13, API probes read-only, DB metadata read-only. Write flow tidak dijalankan.</div>
+  </section>
+  
+  <section class="section">
+    <h2>1. Baseline environment</h2>
+    <table class="tbl "><thead><tr><th>Field</th><th>Nilai</th></tr></thead><tbody><tr><td>Branch / commit</td><td>develop / 2eaf40a8745d74638e18c78d0d25a5114d88d83c</td></tr><tr><td>Node / pnpm</td><td>24.20.0 / 10.28.0</td></tr><tr><td>Next / React</td><td>16.3.0 / 19.2.8</td></tr><tr><td>CI Node</td><td>22 (berbeda dari lokal 24)</td></tr><tr><td>Package manager</td><td>pnpm 10.28.0 + package-lock.json stale</td></tr><tr><td>Hosting config</td><td>vercel.json cron harian 01:00 UTC; tidak ada workflow deploy eksplisit</td></tr></tbody></table>
+    <h2>2. Quality gate aktual</h2>
+    <table class="tbl "><thead><tr><th>Perintah</th><th>Exit</th><th>Hasil</th></tr></thead><tbody><tr><td>pnpm typecheck</td><td>0</td><td>PASS</td></tr><tr><td>pnpm build</td><td>0</td><td>PASS (48.8s)</td></tr><tr><td>pnpm test</td><td>0</td><td>159 test / 17 file PASS</td></tr><tr><td>pnpm lint</td><td>1</td><td>440 problems (343 error, 97 warning)</td></tr><tr><td>pnpm test:e2e:errors</td><td>0</td><td>8/8 PASS</td></tr><tr><td>pnpm test:e2e:overlays</td><td>0</td><td>4/4 PASS</td></tr><tr><td>pnpm test:e2e:forms</td><td>1</td><td>4/5 PASS; 1 gagal karena rate limit login (UX-004), bukan form</td></tr><tr><td>drizzle-kit check</td><td>0</td><td>Everything fine</td></tr></tbody></table>
+    <pre class="mono" style="white-space:pre-wrap;max-height:60mm;overflow:hidden">&gt; hafta-fisioterapi@0.1.0 lint /Users/mac/Documents/CODE/cln-haftateraphys
+&gt; eslint .
+
+
+/Users/mac/Documents/CODE/cln-haftateraphys/components/dashboard/notification-bell.tsx
+  82:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/mac/Documents/CODE/cln-haftateraphys/components/dashboard/notification-bell.tsx:82:5
+  80 |
+  81 |   useEffect(() =&gt; {
+&gt; 82 |     setNotifications(initialNotifications);
+     |     ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  83 |     setCount(unreadCount);
+  84 |   }, [initialNotificat</pre>
+    <h2>3. CI/CD</h2>
+    <p>CI menjalankan checkout, pnpm, Node 22, install frozen, typecheck, unit test, build. <b>Tidak</b> menjalankan lint atau E2E (dikomentari). Tidak ada step deploy/rollback; Vercel cron terkonfigurasi.</p>
+    <h2>4. Environment & secrets</h2>
+    <ul>
+      <li><code>.env</code> tidak terlacak; <code>.env.example</code> tersedia; tidak ada secret ditemukan di repo.</li>
+      <li><code>PUBLIC_APP_HOST</code> dipakai proxy tetapi tidak ada di .env.example (INFRA-003).</li>
+      <li>Dua lockfile; <code>next: latest</code> (ARCH-001).</li>
+      <li>Backup/restore & monitoring tidak ada (INFRA-001/002).</li>
+    </ul>
+    <h2>5. Readiness blockers</h2>
+    <table class="tbl "><thead><tr><th>Blocker</th><th>Prioritas</th><th>Dampak</th></tr></thead><tbody><tr><td>Backup/restore/retensi</td><td>P0</td><td>Tidak dapat production</td></tr><tr><td>MFA staf</td><td>P1</td><td>Risiko account takeover</td></tr><tr><td>Booking race</td><td>P1</td><td>Jadwal ganda</td></tr><tr><td>Label form</td><td>P1</td><td>Aksesibilitas kritis</td></tr><tr><td>Monitoring/health</td><td>P1</td><td>Insiden tidak terdeteksi</td></tr><tr><td>Lint/CI gate</td><td>P2</td><td>Regresi lolos</td></tr><tr><td>Prototype klinis</td><td>P1</td><td>Kebingungan pasien</td></tr></tbody></table>
+    <h2>6. Temuan</h2>
+    <section class="finding">
+  <div class="finding-head"><span class="fid">INFRA-001</span><span class="badge" style="background:#b91c1c">P0</span><span class="conf">High</span><span class="chip ok">Confirmed missing control</span></div>
+  <h3>Backup, restore, dan retensi rekam medis belum terbukti</h3>
+  <p class="muted">Infrastructure / Data lifecycle · Clinical records lifecycle</p>
+  <p>Belum ada prosedur backup/restore Neon + R2 yang terdokumentasi dan diuji, serta belum ada kebijakan retensi/arsip rekam medis. Ini adalah release blocker yang sudah tercatat di docs/REMAINING-WORK.md dan docs/SECURITY.md.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Kehilangan data klinis tidak dapat dipulihkan dengan prosedur yang terverifikasi; kesiapan operasional dan kepatuhan retensi tidak dapat dibuktikan.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed (documentation/process gap)</b> — Tidak ada runbook restore, bukti uji restore, atau kebijakan retensi. Audit tidak melakukan restore karena akan mengubah database.</td></tr>
+    <tr><th>Peran / route</th><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER / /dashboard, /dashboard/progress, /dashboard/documents</td></tr>
+    <tr><th>Komponen</th><td>Neon PostgreSQL, Cloudflare R2</td></tr>
+    <tr><th>Bukti</th><td><ul><li>docs/REMAINING-WORK.md §3 (P0) — backup/restore/retensi belum selesai</li><li>docs/SECURITY.md §20 — backup and recovery requirement</li><li>docs/DATABASE.md §10 — backup/recovery</li><li>Tidak ada health/backup runbook di repository</li></ul></td></tr>
+    <tr><th>Source</th><td><code>docs/REMAINING-WORK.md</code> <code>docs/SECURITY.md</code> <code>docs/DATABASE.md</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Tetapkan RPO/RTO, aktifkan backup terkelola Neon + versioning/lifecycle R2, tulis runbook restore, lakukan restore drill di environment terpisah, dan tetapkan retensi rekam medis bersama pemilik klinik.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Runbook backup/restore tersedia dan diuji dengan bukti tanggal, operator, dan hasil.</li><li>Kebijakan retensi/arsip disetujui pemilik klinik.</li><li>Restore drill menghasilkan data yang konsisten tanpa kehilangan rekam final.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Restore drill terjadwal + checklist rekonsiliasi jumlah rekam dan lampiran.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Infrastructure owner, Clinic owner (retention policy)</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">INFRA-002</span><span class="badge" style="background:#ea580c">P1</span><span class="conf">High</span><span class="chip ok">Confirmed missing control</span></div>
+  <h3>Tidak ada monitoring error produksi, alert, atau health check</h3>
+  <p class="muted">Observability / Reliability · Operations</p>
+  <p>Error boundary hanya menulis console dan menampilkan referensi; tidak ada Sentry/OpenTelemetry, alert, health endpoint, atau korelasi referensi ke log terpusat.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Insiden produksi tidak terdeteksi proaktif; referensi insiden tidak dapat ditelusuri oleh tim tanpa akses log platform. MTTR meningkat.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Integrasi observability belum diimplementasikan (tercatat di REMAINING-WORK §8).</td></tr>
+    <tr><th>Peran / route</th><td>SUPER_ADMIN, ADMIN / *</td></tr>
+    <tr><th>Komponen</th><td>app/error.tsx, app/global-error.tsx, lib/audit.ts</td></tr>
+    <tr><th>Bukti</th><td><ul><li>docs/REMAINING-WORK.md §8 — monitoring belum ada</li><li>Tidak ditemukan Sentry/OTel/health route di source</li><li>Error boundary hanya console.error dengan digest</li></ul></td></tr>
+    <tr><th>Source</th><td><code>app/error.tsx:44</code> <code>app/global-error.tsx:18</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Tambahkan error monitoring dengan redaksi ketat, korelasi digest → event, alert untuk error rate/5xx, dan endpoint health/readiness.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Error produksi tercatat dengan digest dan tanpa data pasien.</li><li>Alert teruji untuk kegagalan kritis.</li><li>Health check tersedia dan dimonitor.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Simulasi error di staging; cek event, alert, dan redaksi.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Vendor/observability decision</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">INFRA-003</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed documentation gap</span></div>
+  <h3>PUBLIC_APP_HOST tidak terdokumentasi di .env.example; isolasi host belum diuji</h3>
+  <p class="muted">Infrastructure / Configuration · Deployment topology</p>
+  <p>Proxy memakai PUBLIC_APP_HOST untuk menyembunyikan /dashboard pada public host, tetapi variabel tidak ada di .env.example dan hanya helper yang diuji unit.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Jika lupa dikonfigurasi, dashboard tetap dapat diakses di public host (masih butuh auth) dan asumsi deployment tidak terpenuhi.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Dokumentasi env tidak lengkap; tidak ada integration test proxy.</td></tr>
+    <tr><th>Peran / route</th><td> / /dashboard/*</td></tr>
+    <tr><th>Komponen</th><td>proxy.ts, lib/security/host-routing.ts, .env.example</td></tr>
+    <tr><th>Bukti</th><td><ul><li>proxy.ts:96</li><li>.env.example tidak memuat PUBLIC_APP_HOST</li><li>tests/authorization/host-routing.test.ts hanya helper</li></ul></td></tr>
+    <tr><th>Source</th><td><code>proxy.ts:96</code> <code>lib/security/host-routing.ts:12</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Dokumentasikan env, tambahkan integration test proxy, dan verifikasi di staging.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Public host /dashboard → 404.</li><li>Dokumentasi env lengkap.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Uji host header di staging.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Deployment config</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">TEST-001</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Quality gate tidak lengkap: lint gagal dan CI melewatkan lint serta E2E</h3>
+  <p class="muted">Testing / Quality gate · Engineering quality</p>
+  <p>pnpm lint gagal (343 error: 342 dari public/pdfjs vendored + 1 notification-bell), CI secara eksplisit tidak menjalankan lint, dan tidak menjalankan E2E overlay/form/error.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Regresi aksesibilitas, error handling, dan overlay dapat lolos tanpa gate. Klaim &quot;lint bersih&quot; pada laporan QA sebelumnya tidak sesuai kondisi saat ini.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Vendor PDF.js tidak di-ignore; satu error hook pre-existing; CI sengaja menonaktifkan step lint.</td></tr>
+    <tr><th>Peran / route</th><td> / </td></tr>
+    <tr><th>Komponen</th><td>.github/workflows/ci.yml, eslint.config.mjs, package.json</td></tr>
+    <tr><th>Bukti</th><td><ul><li>.github/workflows/ci.yml:53-59 — lint commented out</li><li>pnpm lint: 440 problems (343 errors, 97 warnings)</li><li>ESLint scoped pada file audit: bersih</li></ul></td></tr>
+    <tr><th>Source</th><td><code>.github/workflows/ci.yml:53</code> <code>components/dashboard/notification-bell.tsx:82</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Ignore public/pdfjs/** di ESLint, perbaiki set-state-in-effect, aktifkan lint + E2E di CI, dan tambahkan coverage report.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>pnpm lint exit 0 pada seluruh repo.</li><li>CI menjalankan lint dan E2E kritis.</li><li>Tidak ada regresi tanpa gate.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Jalankan CI pada PR; cek status check.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Lint fixes</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">ARCH-001</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Reproducibility dependency: next &quot;latest&quot;, dua lockfile, dan dependency tidak terpakai</h3>
+  <p class="muted">Architecture / Dependencies · Build reproducibility</p>
+  <p>package.json memakai &quot;next&quot;: &quot;latest&quot; dan &quot;eslint-config-next&quot;: &quot;latest&quot;; package-lock.json (npm, 536 KB, Agustus) masih ada bersama pnpm-lock.yaml. jspdf, html2canvas, shadcn, dan @radix-ui/react-slot tidak diimpor source.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Install di masa depan dapat mengambil versi berbeda; dua lockfile membingungkan deployment; dependency mati menambah surface/size.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Dependency hygiene belum dikonsolidasikan.</td></tr>
+    <tr><th>Peran / route</th><td> / </td></tr>
+    <tr><th>Komponen</th><td>package.json, package-lock.json, pnpm-lock.yaml</td></tr>
+    <tr><th>Bukti</th><td><ul><li>package.json:60 next latest</li><li>dua lockfile ada</li><li>import scan: jspdf 0, html2canvas 0, shadcn 0, @radix-ui/react-slot 0</li></ul></td></tr>
+    <tr><th>Source</th><td><code>package.json:60</code> <code>package.json:56</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Pin versi major/minor, hapus package-lock.json jika pnpm satu-satunya package manager, hapus dependency mati.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Satu lockfile, versi pinned, build reproducible.</li><li>Dependency mati dihapus.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>pnpm install --frozen-lockfile di CI bersih.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Dependency review</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">SEC-003</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed missing control</span></div>
+  <h3>Rate limit belum mencakup per akun, export/download, dan endpoint publik</h3>
+  <p class="muted">Security / Abuse prevention · Abuse prevention</p>
+  <p>Rate limit auth per IP ada, tetapi belum per akun, belum untuk export/download sensitif, dan /api/reviews/regions tidak dibatasi. REMAINING-WORK mencatat gap ini.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Brute force terdistribusi/credential stuffing per akun dan scraping/abuse export lebih sulit dimitigasi.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Kebijakan rate limit hanya untuk endpoint auth tertentu.</td></tr>
+    <tr><th>Peran / route</th><td>USER, STAFF, THERAPIST, ADMIN, SUPER_ADMIN / /api/documents/[id], /dashboard/progress/[recordId]/pdf, /api/reviews, /api/regions, /api/auth/sign-in</td></tr>
+    <tr><th>Komponen</th><td>proxy.ts, lib/security/rate-limit.ts, app/api/reviews/route.ts, app/api/regions/route.ts</td></tr>
+    <tr><th>Bukti</th><td><ul><li>lib/security/rate-limit.ts:13-23</li><li>proxy.ts checkRateLimit hanya policy auth</li><li>docs/REMAINING-WORK.md §1</li></ul></td></tr>
+    <tr><th>Source</th><td><code>lib/security/rate-limit.ts:13</code> <code>app/api/reviews/route.ts:7</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Tambahkan limit per akun untuk login, limit export/download, dan cache/rate limit endpoint publik.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Percobaan per akun dibatasi lintas IP.</li><li>Export/download memiliki limit.</li><li>Endpoint publik tidak dapat di-scrape tanpa batas.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Load test terkontrol + test rate limit.</td></tr>
+    <tr><th>Effort / dependency</th><td>M / Rate limit store</td></tr>
+  </table>
+</section>
+  </section>
+  </body></html>

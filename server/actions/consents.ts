@@ -32,40 +32,45 @@ async function getOwnPatientId(userId: string) {
   return patient.id;
 }
 
-async function syncIntakeConsentFlags(
-  patientId: string,
-  type: ConsentType,
-  granted: boolean,
-  at: Date,
-) {
-  if (type !== 'PRIVACY_DATA_PROCESSING' && type !== 'MEDIA_PUBLICATION') return;
-
-  const db = getDb();
-  const [latestIntake] = await db
+async function getLatestIntakeId(patientId: string): Promise<string | null> {
+  const [latestIntake] = await getDb()
     .select({ id: patientIntakes.id })
     .from(patientIntakes)
     .where(eq(patientIntakes.patientId, patientId))
     .orderBy(desc(patientIntakes.version))
     .limit(1);
 
-  if (!latestIntake) return;
+  return latestIntake?.id ?? null;
+}
 
+/**
+ * Query update flag intake dibangun terpisah agar dapat dijalankan dalam batch
+ * yang sama dengan perubahan consent (consistency consent <-> intake).
+ */
+function buildIntakeConsentUpdate(
+  intakeId: string,
+  type: ConsentType,
+  granted: boolean,
+  at: Date,
+) {
+  if (type !== 'PRIVACY_DATA_PROCESSING' && type !== 'MEDIA_PUBLICATION') return null;
+
+  const db = getDb();
   if (type === 'PRIVACY_DATA_PROCESSING') {
-    await db
+    return db
       .update(patientIntakes)
       .set({
         privacyConsent: granted ? 1 : 0,
         privacyConsentAt: granted ? at : null,
         updatedAt: new Date(),
       })
-      .where(eq(patientIntakes.id, latestIntake.id));
-    return;
+      .where(eq(patientIntakes.id, intakeId));
   }
 
-  await db
+  return db
     .update(patientIntakes)
     .set({ mediaConsent: granted ? 1 : 0, updatedAt: new Date() })
-    .where(eq(patientIntakes.id, latestIntake.id));
+    .where(eq(patientIntakes.id, intakeId));
 }
 
 export async function grantMyConsent(input: unknown) {
@@ -80,7 +85,7 @@ export async function grantMyConsent(input: unknown) {
   const db = getDb();
   const now = new Date();
 
-  await db
+  const consentUpsert = db
     .insert(consents)
     .values({
       patientId,
@@ -105,7 +110,12 @@ export async function grantMyConsent(input: unknown) {
       },
     });
 
-  await syncIntakeConsentFlags(patientId, type, true, now);
+  const latestIntakeId = await getLatestIntakeId(patientId);
+  const intakeUpdate = latestIntakeId
+    ? buildIntakeConsentUpdate(latestIntakeId, type, true, now)
+    : null;
+
+  await db.batch(intakeUpdate ? [consentUpsert, intakeUpdate] : [consentUpsert]);
 
   await createAuditLog({
     action: 'consent.granted',
@@ -148,7 +158,7 @@ export async function withdrawMyConsent(input: unknown) {
     throw new Error('Persetujuan sudah ditarik.');
   }
 
-  await db
+  const consentUpdate = db
     .update(consents)
     .set({
       status: 'WITHDRAWN',
@@ -157,7 +167,12 @@ export async function withdrawMyConsent(input: unknown) {
     })
     .where(eq(consents.id, target.id));
 
-  await syncIntakeConsentFlags(patientId, type, false, now);
+  const latestIntakeId = await getLatestIntakeId(patientId);
+  const intakeUpdate = latestIntakeId
+    ? buildIntakeConsentUpdate(latestIntakeId, type, false, now)
+    : null;
+
+  await db.batch(intakeUpdate ? [consentUpdate, intakeUpdate] : [consentUpdate]);
 
   await createAuditLog({
     action: 'consent.withdrawn',

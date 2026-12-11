@@ -14,6 +14,10 @@ const USER_LIST_ROLES: readonly Role[] = ['SUPER_ADMIN', 'ADMIN', 'STAFF'];
 
 const ROUTE_RULES: readonly DashboardRouteRule[] = [
   { pattern: /^\/dashboard$/, roles: ALL_ROLES },
+  // Halaman error in-shell: harus dapat dirender di dalam dashboard shell untuk
+  // semua role tanpa membuka resource lain.
+  { pattern: /^\/dashboard\/forbidden(?:\/|$)/, roles: ALL_ROLES },
+  { pattern: /^\/dashboard\/status(?:\/|$)/, roles: ALL_ROLES },
   { pattern: /^\/dashboard\/profile(?:\/|$)/, roles: ALL_ROLES },
   { pattern: /^\/dashboard\/patients(?:\/|$)/, roles: STAFF_ROLES },
   { pattern: /^\/dashboard\/calendar-events(?:\/|$)/, roles: ADMIN_ROLES },
@@ -43,4 +47,17 @@ export function canAccessDashboardPath(role: Role, pathname: string) {
   const normalized = pathname.split('?')[0]?.replace(/\/+$/, '') || '/dashboard';
   const rule = ROUTE_RULES.find((item) => item.pattern.test(normalized));
   return rule ? rule.roles.includes(role) : false;
+}
+
+/**
+ * Path yang memang punya aturan dashboard.
+ *
+ * Dipakai layout untuk membedakan dua kasus:
+ * - route dikenal tetapi role tidak berizin -> 404 disclosure-safe in-shell;
+ * - route tidak dikenal -> biarkan catch-all `[...unmatched]` memanggil
+ *   `notFound()` sehingga respons HTTP tetap 404 dan shell tetap tampil.
+ */
+export function isKnownDashboardPath(pathname: string) {
+  const normalized = pathname.split('?')[0]?.replace(/\/+$/, '') || '/dashboard';
+  return ROUTE_RULES.some((item) => item.pattern.test(normalized));
 }

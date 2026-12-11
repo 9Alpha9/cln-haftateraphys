@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-03T18:32:30.828Z",
+  "reports": [
+    {
+      "file": "00-executive-summary",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/00-executive-summary.pdf",
+      "title": "00 — Executive Summary"
+    },
+    {
+      "file": "01-ui-ux-design-system",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/01-ui-ux-design-system.pdf",
+      "title": "01 — UI/UX & Design System Audit"
+    },
+    {
+      "file": "02-responsive-accessibility-animation",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/02-responsive-accessibility-animation.pdf",
+      "title": "02 — Responsive, Accessibility & Animation"
+    },
+    {
+      "file": "03-functional-business-logic",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/03-functional-business-logic.pdf",
+      "title": "03 — Functional & Business Logic"
+    },
+    {
+      "file": "04-bug-regression",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/04-bug-regression.pdf",
+      "title": "04 — Bug & Regression Audit"
+    },
+    {
+      "file": "05-security-privacy-data-integrity",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/05-security-privacy-data-integrity.pdf",
+      "title": "05 — Security, Privacy & Data Integrity"
+    },
+    {
+      "file": "06-performance-reliability",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/06-performance-reliability.pdf",
+      "title": "06 — Performance & Reliability"
+    },
+    {
+      "file": "07-architecture-code-quality-dependencies",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/07-architecture-code-quality-dependencies.pdf",
+      "title": "07 — Architecture, Code Quality & Dependencies"
+    },
+    {
+      "file": "08-infrastructure-testing-readiness",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/08-infrastructure-testing-readiness.pdf",
+      "title": "08 — Infrastructure, Testing & Production Readiness"
+    },
+    {
+      "file": "09-feature-completeness",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/09-feature-completeness.pdf",
+      "title": "09 — Feature Completeness & Product Gap Analysis"
+    },
+    {
+      "file": "10-remediation-roadmap",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/10-remediation-roadmap.pdf",
+      "title": "10 — Prioritized Remediation Roadmap"
+    },
+    {
+      "file": "11-visual-atlas",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/11-visual-atlas.pdf",
+      "title": "11 — Full Application Visual Atlas"
+    },
+    {
+      "file": "master-audit-report",
+      "pdf": "/Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/reports/master-audit-report.pdf",
+      "title": "Master Audit Report"
+    }
+  ]
+}

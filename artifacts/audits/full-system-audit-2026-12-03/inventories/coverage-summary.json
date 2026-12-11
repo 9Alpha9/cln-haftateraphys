@@ -1,0 +1,104 @@
+{
+  "audit": {
+    "date": "2026-12-04",
+    "timezone": "Asia/Jakarta",
+    "branch": "develop",
+    "commit": "2eaf40a8745d74638e18c78d0d25a5114d88d83c",
+    "version": "0.1.0",
+    "environment": "Local production build (next start), Neon development database, dummy accounts only",
+    "next": "16.3.0",
+    "react": "19.2.8",
+    "node": "24.20.0",
+    "pnpm": "10.28.0",
+    "baseUrl": "http://localhost:3000"
+  },
+  "generatedAt": "2026-12-03T18:29:39.464Z",
+  "counts": {
+    "P0": 1,
+    "P1": 5,
+    "P2": 14,
+    "P3": 16
+  },
+  "verification": {
+    "confirmed": 33,
+    "needsVerification": 3
+  },
+  "routes": {
+    "total": 65,
+    "pages": 49,
+    "api": 10,
+    "dynamic": 6,
+    "errorBoundaries": 4
+  },
+  "coverage": {
+    "screenshotRecords": 164,
+    "uniqueScreenshots": 152,
+    "axePages": 11,
+    "axePagesWithViolations": 2,
+    "responsiveChecks": 360,
+    "responsiveOverflowIssues": 0,
+    "rolesTested": [
+      "SUPER_ADMIN",
+      "ADMIN",
+      "THERAPIST",
+      "STAFF",
+      "USER"
+    ]
+  },
+  "axeSummary": [
+    {
+      "role": "USER",
+      "url": "/dashboard",
+      "violations": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2
+        },
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "nodes": 1
+        },
+        {
+          "id": "dlitem",
+          "impact": "serious",
+          "nodes": 8
+        }
+      ]
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "url": "/dashboard/settings",
+      "violations": [
+        {
+          "id": "label",
+          "impact": "critical",
+          "nodes": 4
+        }
+      ]
+    }
+  ],
+  "features": {
+    "total": 33,
+    "byStatus": {
+      "COMPLETE": 8,
+      "COMPLETE (not submitted)": 1,
+      "PARTIAL": 7,
+      "COMPLETE (read/code)": 1,
+      "COMPLETE (read)": 9,
+      "COMPLETE (code/read)": 1,
+      "COMPLETE (code/tests)": 1,
+      "PARTIAL / NOT IMPLEMENTED": 1,
+      "COMPLETE (public/dashboard)": 1,
+      "MOCK/PLACEHOLDER": 1,
+      "NOT APPLICABLE": 1,
+      "NOT IMPLEMENTED": 1
+    }
+  }
+}

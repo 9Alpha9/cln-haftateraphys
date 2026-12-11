@@ -1,0 +1,1870 @@
+{
+  "audit": {
+    "date": "2026-12-04",
+    "timezone": "Asia/Jakarta",
+    "branch": "develop",
+    "commit": "2eaf40a8745d74638e18c78d0d25a5114d88d83c",
+    "version": "0.1.0",
+    "environment": "Local production build (next start), Neon development database, dummy accounts only",
+    "next": "16.3.0",
+    "react": "19.2.8",
+    "node": "24.20.0",
+    "pnpm": "10.28.0",
+    "baseUrl": "http://localhost:3000"
+  },
+  "counts": {
+    "P0": 1,
+    "P1": 5,
+    "P2": 14,
+    "P3": 16
+  },
+  "verification": {
+    "confirmed": 33,
+    "needsVerification": 3
+  },
+  "findings": [
+    {
+      "id": "INFRA-001",
+      "category": "Infrastructure / Data lifecycle",
+      "title": "Backup, restore, dan retensi rekam medis belum terbukti",
+      "severity": "P0",
+      "urgency": "Immediate",
+      "confidence": "High",
+      "status": "Confirmed missing control",
+      "roles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ],
+      "routes": [
+        "/dashboard",
+        "/dashboard/progress",
+        "/dashboard/documents"
+      ],
+      "components": [
+        "Neon PostgreSQL",
+        "Cloudflare R2"
+      ],
+      "feature": "Clinical records lifecycle",
+      "description": "Belum ada prosedur backup/restore Neon + R2 yang terdokumentasi dan diuji, serta belum ada kebijakan retensi/arsip rekam medis. Ini adalah release blocker yang sudah tercatat di docs/REMAINING-WORK.md dan docs/SECURITY.md.",
+      "impact": "Kehilangan data klinis tidak dapat dipulihkan dengan prosedur yang terverifikasi; kesiapan operasional dan kepatuhan retensi tidak dapat dibuktikan.",
+      "rootCauseStatus": "Confirmed (documentation/process gap)",
+      "rootCause": "Tidak ada runbook restore, bukti uji restore, atau kebijakan retensi. Audit tidak melakukan restore karena akan mengubah database.",
+      "evidence": [
+        "docs/REMAINING-WORK.md §3 (P0) — backup/restore/retensi belum selesai",
+        "docs/SECURITY.md §20 — backup and recovery requirement",
+        "docs/DATABASE.md §10 — backup/recovery",
+        "Tidak ada health/backup runbook di repository"
+      ],
+      "sourceRefs": [
+        "docs/REMAINING-WORK.md",
+        "docs/SECURITY.md",
+        "docs/DATABASE.md"
+      ],
+      "recommendation": "Tetapkan RPO/RTO, aktifkan backup terkelola Neon + versioning/lifecycle R2, tulis runbook restore, lakukan restore drill di environment terpisah, dan tetapkan retensi rekam medis bersama pemilik klinik.",
+      "acceptance": [
+        "Runbook backup/restore tersedia dan diuji dengan bukti tanggal, operator, dan hasil.",
+        "Kebijakan retensi/arsip disetujui pemilik klinik.",
+        "Restore drill menghasilkan data yang konsisten tanpa kehilangan rekam final."
+      ],
+      "verification": "Restore drill terjadwal + checklist rekonsiliasi jumlah rekam dan lampiran.",
+      "effort": "M",
+      "dependencies": [
+        "Infrastructure owner",
+        "Clinic owner (retention policy)"
+      ],
+      "evidenceIds": [
+        "DOC-REMAINING-WORK",
+        "DOC-SECURITY"
+      ]
+    },
+    {
+      "id": "A11Y-001",
+      "category": "Accessibility / Design system",
+      "title": "Komponen Label merender <span>, seluruh label form tidak terasosiasi",
+      "severity": "P1",
+      "urgency": "High",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ],
+      "routes": [
+        "/login",
+        "/register",
+        "/forgot-password",
+        "/dashboard/settings",
+        "/dashboard/profile"
+      ],
+      "components": [
+        "components/ui/label.tsx",
+        "components/auth/*",
+        "components/dashboard/settings-form.tsx"
+      ],
+      "feature": "Forms & accessibility",
+      "description": "Label global merender <span> dan membuang htmlFor. Akibatnya 48 penggunaan <Label> tidak memberi nama programatik pada input; axe menandai 4 input Pengaturan sebagai critical, dan input login/register/forgot-password tidak memiliki accessible name.",
+      "impact": "Screen reader tidak mengumumkan tujuan field; pengguna keyboard/screen reader tidak dapat mengisi form dengan andal. Ini memengaruhi login, registrasi, reset password, dan form administrasi.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Implementasi komponen global salah elemen (span) dan tidak meneruskan htmlFor.",
+      "evidence": [
+        "components/ui/label.tsx:7-15 — komponen menerima htmlFor tetapi merender <span> dan tidak memakainya",
+        "Axe /dashboard/settings: rule label, impact critical, 4 nodes (#clinic_name, #clinic_phone, #clinic_email, #clinic_address)",
+        "DOM check /login, /register, /forgot-password: 7 visible inputs tanpa accessible name",
+        "Evidence: evidence/a11y-detail.json; annotated/A11Y-001_login_labels.png"
+      ],
+      "sourceRefs": [
+        "components/ui/label.tsx:7",
+        "components/auth/login-form.tsx:286",
+        "components/dashboard/settings-form.tsx:57"
+      ],
+      "recommendation": "Ubah Label menjadi <label htmlFor={htmlFor}> dengan className yang sama; audit semua pemakaian tanpa htmlFor (mis. <Label>Pasien</Label>) dan hubungkan ke kontrol melalui id/aria-labelledby. Tambahkan regression test axe untuk login dan settings.",
+      "acceptance": [
+        "Semua input pada login, register, reset, settings, dan form utama memiliki accessible name.",
+        "Axe rule label = 0 violation pada halaman yang diuji.",
+        "Tidak ada perubahan visual yang tidak disetujui."
+      ],
+      "verification": "Axe + keyboard/screen reader spot-check; unit/E2E regression.",
+      "effort": "S",
+      "dependencies": [
+        "A11Y-002"
+      ],
+      "evidenceIds": [
+        "A11Y-DETAIL",
+        "SHOT-LOGIN",
+        "ANNOT-A11Y-001"
+      ]
+    },
+    {
+      "id": "DATA-001",
+      "category": "Data integrity / Concurrency",
+      "title": "Cek konflik jadwal dan insert appointment tidak atomik",
+      "severity": "P1",
+      "urgency": "High",
+      "confidence": "High",
+      "status": "Confirmed (source + schema)",
+      "roles": [
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ],
+      "routes": [
+        "/dashboard/appointments/new",
+        "/dashboard/calendar",
+        "/dashboard/appointments"
+      ],
+      "components": [
+        "server/actions/appointments.ts",
+        "server/actions/appointment-requests.ts",
+        "db/schema/appointments.ts"
+      ],
+      "feature": "Appointment scheduling",
+      "description": "createAppointment dan requestPatientAppointment membaca appointment aktif lalu memeriksa overlap di aplikasi, kemudian insert pada statement terpisah. Database tidak memiliki unique/exclusion constraint untuk slot terapis.",
+      "impact": "Dua request bersamaan dapat lolos pengecekan dan membuat dua appointment overlap untuk terapis yang sama; pasien/staf melihat jadwal ganda dan operasional klinik terganggu.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Check-then-insert tanpa transaksi interaktif (driver neon-http tidak mendukung db.transaction) dan tanpa constraint DB yang menjamin invariant jadwal.",
+      "evidence": [
+        "server/actions/appointments.ts:89-113 — select existing lalu insert",
+        "server/actions/appointment-requests.ts:130-165 — pola yang sama",
+        "DB metadata: appointments hanya memiliki PK + 3 index non-unik; tidak ada exclusion/unique slot",
+        "evidence/database/metadata.json"
+      ],
+      "sourceRefs": [
+        "server/actions/appointments.ts:89",
+        "server/actions/appointment-requests.ts:130",
+        "db/schema/appointments.ts:38"
+      ],
+      "recommendation": "Terapkan invariant di database: exclusion constraint pada rentang waktu terapis (butuh representasi timestamp/range) atau slot unik per terapis; gunakan transaksi/RPC atomik. Alternatif: migrasi ke driver transaksional untuk operasi booking.",
+      "acceptance": [
+        "Dua request paralel untuk slot yang sama menghasilkan tepat satu appointment.",
+        "Database menolak overlap, bukan hanya UI.",
+        "Ada test konkurensi yang gagal jika constraint dihapus."
+      ],
+      "verification": "Test paralel terkontrol pada database test; cek constraint dan audit.",
+      "effort": "M",
+      "dependencies": [
+        "Database migration",
+        "Booking flow"
+      ],
+      "evidenceIds": [
+        "DB-METADATA"
+      ]
+    },
+    {
+      "id": "SEC-001",
+      "category": "Security / Authentication",
+      "title": "MFA belum diwajibkan untuk ADMIN dan SUPER_ADMIN",
+      "severity": "P1",
+      "urgency": "High",
+      "confidence": "High",
+      "status": "Confirmed requirement gap",
+      "roles": [
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "routes": [
+        "/login",
+        "/dashboard/profile"
+      ],
+      "components": [
+        "lib/auth/index.ts",
+        "components/dashboard/settings-form.tsx",
+        "components/auth/two-factor-card.tsx"
+      ],
+      "feature": "Authentication",
+      "description": "MFA TOTP tersedia sebagai opt-in, tetapi tidak ada enforcement untuk ADMIN/SUPER_ADMIN. Dokumen AUTH-005 menyebut MFA sebagai target wajib sebelum production.",
+      "impact": "Akun administratif dengan akses ke data pasien hanya dilindungi password; risiko account takeover lebih tinggi.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Plugin twoFactor aktif, tetapi tidak ada gate enrolment/verification pada login atau requireSession untuk role staf.",
+      "evidence": [
+        "lib/auth/index.ts:91 — plugin twoFactor",
+        "components/dashboard/settings-form.tsx:136 — teks \"MFA staf tersedia (opt-in ...)\"",
+        "docs/MASTER-PRD.md AUTH-005 — wajib sebelum production untuk ADMIN/SUPER_ADMIN"
+      ],
+      "sourceRefs": [
+        "lib/auth/index.ts:91",
+        "components/dashboard/settings-form.tsx:136",
+        "docs/MASTER-PRD.md:214"
+      ],
+      "recommendation": "Wajibkan enrolment MFA bagi ADMIN/SUPER_ADMIN sebelum mengakses dashboard, dengan alur setup yang aman dan recovery code; dokumentasikan kebijakan.",
+      "acceptance": [
+        "ADMIN/SUPER_ADMIN tanpa MFA tidak dapat menyelesaikan login ke dashboard.",
+        "Enrolment, verifikasi, dan recovery diuji.",
+        "Audit event enrolment/login MFA tersedia."
+      ],
+      "verification": "E2E login per role + negative test tanpa MFA.",
+      "effort": "M",
+      "dependencies": [
+        "Auth policy approval"
+      ],
+      "evidenceIds": [
+        "DOC-PRD",
+        "AUTH-CONFIG"
+      ]
+    },
+    {
+      "id": "GAP-001",
+      "category": "Product / Clinical safety",
+      "title": "Halaman /therapy-analysis menampilkan data klinis dummy dan klaim AI kepada pengguna",
+      "severity": "P1",
+      "urgency": "High",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER",
+        "THERAPIST"
+      ],
+      "routes": [
+        "/therapy-analysis"
+      ],
+      "components": [
+        "app/therapy-analysis/page.tsx",
+        "components/therapy-analysis/data.ts",
+        "components/therapy-analysis/therapy-analysis-view.tsx"
+      ],
+      "feature": "Unreleased prototype",
+      "description": "Route terproteksi tetapi tidak terhubung ke navigasi ini menampilkan vital signs, lab, resep, jadwal, dan \"AI Analytics — Fraktur Vertebral\" dari mock data. Tidak ada h1/main landmark dan desainnya berbeda dari Hafta.",
+      "impact": "Pasien dapat mengira data dummy sebagai kondisi medis nyata dan mengambil keputusan berdasarkan klaim AI palsu. Ini risiko kepercayaan dan keselamatan klinis, bukan sekadar UI prototype.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Prototype di-commit sebagai route produksi tanpa feature flag, label demo, atau integrasi data nyata.",
+      "evidence": [
+        "components/therapy-analysis/data.ts:1-5 — \"Semua nilai adalah dummy\"",
+        "app/therapy-analysis/page.tsx — requireSession + PROGRESS_READ, tanpa feature flag",
+        "Screenshot user_therapy-analysis_1440/390; axe: 0 h1, 0 main, 5 contrast violations, scrollable-region-focusable",
+        "GAP-001_therapy_mock annotated screenshot"
+      ],
+      "sourceRefs": [
+        "app/therapy-analysis/page.tsx:14",
+        "components/therapy-analysis/data.ts:2"
+      ],
+      "recommendation": "Nonaktifkan/remove route dari production sampai terhubung ke data nyata, atau beri label \"Demo\" yang jelas dan batasi ke development. Jika akan dijadikan fitur, definisikan requirement, data source, disclaimer AI, dan review klinis.",
+      "acceptance": [
+        "Production tidak menyajikan data klinis dummy sebagai data pengguna.",
+        "Jika fitur dilanjutkan: ada requirement, data nyata, disclaimer, dan h1/main/a11y.",
+        "Route tidak dapat diakses publik tanpa keputusan produk."
+      ],
+      "verification": "Route inventory + akses role + screenshot; product sign-off.",
+      "effort": "S",
+      "dependencies": [
+        "Product decision"
+      ],
+      "evidenceIds": [
+        "SHOT-THERAPY",
+        "ANNOT-GAP-001",
+        "A11Y-THERAPY"
+      ]
+    },
+    {
+      "id": "INFRA-002",
+      "category": "Observability / Reliability",
+      "title": "Tidak ada monitoring error produksi, alert, atau health check",
+      "severity": "P1",
+      "urgency": "High",
+      "confidence": "High",
+      "status": "Confirmed missing control",
+      "roles": [
+        "SUPER_ADMIN",
+        "ADMIN"
+      ],
+      "routes": [
+        "*"
+      ],
+      "components": [
+        "app/error.tsx",
+        "app/global-error.tsx",
+        "lib/audit.ts"
+      ],
+      "feature": "Operations",
+      "description": "Error boundary hanya menulis console dan menampilkan referensi; tidak ada Sentry/OpenTelemetry, alert, health endpoint, atau korelasi referensi ke log terpusat.",
+      "impact": "Insiden produksi tidak terdeteksi proaktif; referensi insiden tidak dapat ditelusuri oleh tim tanpa akses log platform. MTTR meningkat.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Integrasi observability belum diimplementasikan (tercatat di REMAINING-WORK §8).",
+      "evidence": [
+        "docs/REMAINING-WORK.md §8 — monitoring belum ada",
+        "Tidak ditemukan Sentry/OTel/health route di source",
+        "Error boundary hanya console.error dengan digest"
+      ],
+      "sourceRefs": [
+        "app/error.tsx:44",
+        "app/global-error.tsx:18"
+      ],
+      "recommendation": "Tambahkan error monitoring dengan redaksi ketat, korelasi digest → event, alert untuk error rate/5xx, dan endpoint health/readiness.",
+      "acceptance": [
+        "Error produksi tercatat dengan digest dan tanpa data pasien.",
+        "Alert teruji untuk kegagalan kritis.",
+        "Health check tersedia dan dimonitor."
+      ],
+      "verification": "Simulasi error di staging; cek event, alert, dan redaksi.",
+      "effort": "M",
+      "dependencies": [
+        "Vendor/observability decision"
+      ],
+      "evidenceIds": [
+        "DOC-REMAINING-WORK"
+      ]
+    },
+    {
+      "id": "TEST-001",
+      "category": "Testing / Quality gate",
+      "title": "Quality gate tidak lengkap: lint gagal dan CI melewatkan lint serta E2E",
+      "severity": "P2",
+      "urgency": "High",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [],
+      "routes": [],
+      "components": [
+        ".github/workflows/ci.yml",
+        "eslint.config.mjs",
+        "package.json"
+      ],
+      "feature": "Engineering quality",
+      "description": "pnpm lint gagal (343 error: 342 dari public/pdfjs vendored + 1 notification-bell), CI secara eksplisit tidak menjalankan lint, dan tidak menjalankan E2E overlay/form/error.",
+      "impact": "Regresi aksesibilitas, error handling, dan overlay dapat lolos tanpa gate. Klaim \"lint bersih\" pada laporan QA sebelumnya tidak sesuai kondisi saat ini.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Vendor PDF.js tidak di-ignore; satu error hook pre-existing; CI sengaja menonaktifkan step lint.",
+      "evidence": [
+        ".github/workflows/ci.yml:53-59 — lint commented out",
+        "pnpm lint: 440 problems (343 errors, 97 warnings)",
+        "ESLint scoped pada file audit: bersih"
+      ],
+      "sourceRefs": [
+        ".github/workflows/ci.yml:53",
+        "components/dashboard/notification-bell.tsx:82"
+      ],
+      "recommendation": "Ignore public/pdfjs/** di ESLint, perbaiki set-state-in-effect, aktifkan lint + E2E di CI, dan tambahkan coverage report.",
+      "acceptance": [
+        "pnpm lint exit 0 pada seluruh repo.",
+        "CI menjalankan lint dan E2E kritis.",
+        "Tidak ada regresi tanpa gate."
+      ],
+      "verification": "Jalankan CI pada PR; cek status check.",
+      "effort": "S",
+      "dependencies": [
+        "Lint fixes"
+      ],
+      "evidenceIds": [
+        "TEST-LINT",
+        "TEST-CI"
+      ]
+    },
+    {
+      "id": "SEC-002",
+      "category": "Security / Authentication",
+      "title": "Verifikasi email tidak diwajibkan sebelum operasi sensitif",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed requirement gap",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN"
+      ],
+      "routes": [
+        "/login",
+        "/register",
+        "/dashboard/profile"
+      ],
+      "components": [
+        "lib/auth/index.ts",
+        "lib/auth/require-session.ts"
+      ],
+      "feature": "Authentication",
+      "description": "requireEmailVerification=false dan tidak ada gate emailVerified pada requireSession/operasi sensitif; UI hanya menampilkan kartu verifikasi opsional.",
+      "impact": "Email salah/typo atau impersonasi tidak terhalang; reset password dan notifikasi dapat salah sasaran. Bertentangan dengan AUTH-002.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Email verification disediakan sebagai fitur opsional, bukan enforcement.",
+      "evidence": [
+        "lib/auth/index.ts:31",
+        "Tidak ada referensi emailVerified di requireSession/server actions"
+      ],
+      "sourceRefs": [
+        "lib/auth/index.ts:31",
+        "docs/MASTER-PRD.md:202"
+      ],
+      "recommendation": "Wajibkan verifikasi untuk operasi sensitif (booking, unggah dokumen, export, intake submit) atau sebelum akses portal; sediakan alur kirim ulang yang jelas.",
+      "acceptance": [
+        "Akun belum verifikasi tidak dapat melakukan operasi sensitif.",
+        "Alur verifikasi diuji end-to-end."
+      ],
+      "verification": "E2E akun unverified + verified.",
+      "effort": "S",
+      "dependencies": [
+        "Email provider",
+        "Product policy"
+      ],
+      "evidenceIds": [
+        "AUTH-CONFIG"
+      ]
+    },
+    {
+      "id": "DATA-002",
+      "category": "Data integrity / Concurrency",
+      "title": "Amandemen rekam dapat dibuat ganda karena check-then-insert tanpa constraint",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed (source + schema)",
+      "roles": [
+        "ADMIN",
+        "THERAPIST"
+      ],
+      "routes": [
+        "/dashboard/progress"
+      ],
+      "components": [
+        "server/actions/therapy-progress.ts",
+        "db/schema/therapy-progress.ts"
+      ],
+      "feature": "Clinical record amendment",
+      "description": "createProgressAmendment memeriksa apakah sudah ada amandemen aktif, lalu insert draft baru. Tidak ada partial unique index pada amended_from_id WHERE superseded_at IS NULL.",
+      "impact": "Dua amandemen aktif untuk satu rekam dapat muncul bersamaan; kebingungan versi dan risiko koreksi klinis ganda.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Invariant tidak ditegakkan database.",
+      "evidence": [
+        "server/actions/therapy-progress.ts:258-275",
+        "DB: tidak ada unique partial index amandemen aktif",
+        "evidence/database/metadata.json"
+      ],
+      "sourceRefs": [
+        "server/actions/therapy-progress.ts:258",
+        "db/schema/therapy-progress.ts:52"
+      ],
+      "recommendation": "Tambahkan partial unique index (amended_from_id) WHERE superseded_at IS NULL; tangani konflik dengan pesan yang jelas.",
+      "acceptance": [
+        "Hanya satu amandemen aktif per rekam.",
+        "Test konkurensi gagal jika index dihapus."
+      ],
+      "verification": "Migration + test paralel.",
+      "effort": "S",
+      "dependencies": [
+        "Migration"
+      ],
+      "evidenceIds": [
+        "DB-METADATA"
+      ]
+    },
+    {
+      "id": "DATA-003",
+      "category": "Data integrity",
+      "title": "Perubahan consent dan flag intake tidak atomik",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "Medium",
+      "status": "Suspected",
+      "roles": [
+        "USER"
+      ],
+      "routes": [
+        "/dashboard/consent",
+        "/dashboard/intake"
+      ],
+      "components": [
+        "server/actions/consents.ts"
+      ],
+      "feature": "Consent",
+      "description": "grantMyConsent/withdrawMyConsent menulis consents lalu syncIntakeConsentFlags pada statement terpisah tanpa transaksi; kegagalan di tengah dapat meninggalkan status consent dan form intake tidak sinkron.",
+      "impact": "Status persetujuan dapat berbeda antara halaman consent dan intake, memengaruhi bukti persetujuan.",
+      "rootCauseStatus": "Suspected",
+      "rootCause": "Tidak ada transaksi/batch untuk dua tabel terkait.",
+      "evidence": [
+        "server/actions/consents.ts:52-70 (update intake)",
+        "server/actions/consents.ts:71-120 (insert consent lalu sync)"
+      ],
+      "sourceRefs": [
+        "server/actions/consents.ts:52",
+        "server/actions/consents.ts:96"
+      ],
+      "recommendation": "Bungkus update consent + flag intake dalam db.batch/transaction; tambahkan rekonsiliasi.",
+      "acceptance": [
+        "Kedua tabel selalu konsisten setelah sukses/gagal.",
+        "Test kegagalan parsial."
+      ],
+      "verification": "Simulasi kegagalan update kedua.",
+      "effort": "S",
+      "dependencies": [
+        "DB driver support"
+      ],
+      "evidenceIds": [
+        "SOURCE-CONSENT"
+      ]
+    },
+    {
+      "id": "DATA-004",
+      "category": "Data integrity / Security",
+      "title": "Penghapusan akun memakai banyak raw SQL non-transaksional dan membocorkan pesan error internal",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "SUPER_ADMIN"
+      ],
+      "routes": [
+        "/dashboard/users"
+      ],
+      "components": [
+        "server/actions/delete-user.ts"
+      ],
+      "feature": "Account management",
+      "description": "deleteUser melakukan puluhan DELETE berurutan dengan raw SQL untuk melewati FK, tanpa transaksi. Jika satu langkah gagal, akun dapat terhapus sebagian. Error DB dikembalikan ke client.",
+      "impact": "Data akun/profil dapat tertinggal dalam kondisi tidak konsisten; pesan error internal dapat terpapar. Hanya untuk akun tanpa jejak klinis, tetapi tetap ireversibel.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Raw SQL deletion sequence + catch mengembalikan error.message.",
+      "evidence": [
+        "server/actions/delete-user.ts:103-150",
+        "server/actions/delete-user.ts:168-173"
+      ],
+      "sourceRefs": [
+        "server/actions/delete-user.ts:107",
+        "server/actions/delete-user.ts:170"
+      ],
+      "recommendation": "Gunakan satu transaksi/RPC database, hentikan penggunaan raw SQL jika tidak perlu, dan kembalikan pesan generik yang tercatat di server.",
+      "acceptance": [
+        "Penghapusan all-or-nothing.",
+        "Tidak ada detail DB di response client."
+      ],
+      "verification": "Test kegagalan di tengah transaksi.",
+      "effort": "M",
+      "dependencies": [
+        "DB transaction strategy"
+      ],
+      "evidenceIds": [
+        "SOURCE-DELETE-USER"
+      ]
+    },
+    {
+      "id": "A11Y-002",
+      "category": "Accessibility",
+      "title": "Input pencarian pasien/progress hanya memakai placeholder",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "STAFF",
+        "THERAPIST",
+        "ADMIN"
+      ],
+      "routes": [
+        "/dashboard/patients",
+        "/dashboard/progress"
+      ],
+      "components": [
+        "components/dashboard/patient-list-filters.tsx",
+        "components/dashboard/progress/progress-management-view.tsx"
+      ],
+      "feature": "Search & filtering",
+      "description": "Dua input pencarian tidak memiliki label/aria-label; hanya placeholder. Placeholder hilang saat mengetik dan bukan accessible name.",
+      "impact": "Pengguna screen reader tidak mengetahui fungsi input pencarian.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Input dibuat tanpa <label> atau aria-label.",
+      "evidence": [
+        "DOM check: INPUT placeholder \"Cari nama pasien\" tanpa accessible name",
+        "DOM check: INPUT placeholder \"Cari No. RM...\" tanpa accessible name",
+        "evidence/a11y-detail.json"
+      ],
+      "sourceRefs": [
+        "components/dashboard/patients/patient-table-client.tsx",
+        "components/dashboard/progress/progress-management-view.tsx"
+      ],
+      "recommendation": "Tambahkan aria-label atau label tersembunyi yang terasosiasi pada kedua input.",
+      "acceptance": [
+        "Kedua input memiliki accessible name.",
+        "Axe label/name check bersih."
+      ],
+      "verification": "Axe + screen reader.",
+      "effort": "XS",
+      "dependencies": [
+        "A11Y-001"
+      ],
+      "evidenceIds": [
+        "A11Y-DETAIL"
+      ]
+    },
+    {
+      "id": "A11Y-003",
+      "category": "Accessibility",
+      "title": "Tabs grafik pasien memakai aria-controls tanpa tabpanel dan kontras tab tidak aktif gagal",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER"
+      ],
+      "routes": [
+        "/dashboard"
+      ],
+      "components": [
+        "components/patient/patient-dashboard-overview.tsx",
+        "components/ui/tabs.tsx"
+      ],
+      "feature": "Patient progress chart",
+      "description": "Tabs Nyeri/Rentang Gerak/Kekuatan dibuat tanpa TabsContent sehingga aria-controls menunjuk id tabpanel yang tidak ada; tab tidak aktif memiliki kontras 3.65:1 pada 11px.",
+      "impact": "ARIA tidak valid dan label tab sulit dibaca; pengguna screen reader mendapat kontrol yang menunjuk konten tidak ada.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Tabs dipakai sebagai segmented control tanpa panel; warna inherited muted/70 terlalu terang.",
+      "evidence": [
+        "Axe /dashboard: aria-valid-attr-value critical; color-contrast 2 nodes (3.65:1)",
+        "Screenshot annotated A11Y-003_tabs.png"
+      ],
+      "sourceRefs": [
+        "components/patient/patient-dashboard-overview.tsx:438",
+        "components/ui/tabs.tsx:29"
+      ],
+      "recommendation": "Gunakan radio/segmented buttons dengan aria-pressed, atau render TabsContent nyata; naikkan kontras label.",
+      "acceptance": [
+        "Tidak ada aria-controls invalid.",
+        "Kontras label ≥4.5:1.",
+        "Perpindahan grafik dapat dioperasikan keyboard."
+      ],
+      "verification": "Axe + keyboard + visual.",
+      "effort": "S",
+      "dependencies": [],
+      "evidenceIds": [
+        "A11Y-DETAIL",
+        "ANNOT-A11Y-003"
+      ]
+    },
+    {
+      "id": "A11Y-004",
+      "category": "Accessibility",
+      "title": "Product tour menambahkan atribut ARIA tidak valid ke elemen header",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN"
+      ],
+      "routes": [
+        "/dashboard/documents",
+        "/dashboard/profile",
+        "/dashboard/exercises"
+      ],
+      "components": [
+        "components/product-tour/product-tour-provider.tsx",
+        "components/dashboard/dashboard-page-header.tsx"
+      ],
+      "feature": "Product tour",
+      "description": "Driver.js menambahkan aria-haspopup/aria-expanded/aria-controls ke <header> saat tour aktif; aria-expanded tidak diizinkan pada elemen header.",
+      "impact": "ARIA tidak valid dapat membingungkan assistive technology saat tour berjalan.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Target tour berupa container header, bukan kontrol yang memiliki semantik popup.",
+      "evidence": [
+        "Axe aria-allowed-attr critical pada /dashboard/documents dan /dashboard/profile",
+        "HTML header driver-active-element"
+      ],
+      "sourceRefs": [
+        "components/dashboard/dashboard-page-header.tsx:18",
+        "components/product-tour/tours/patient-pages.ts:116"
+      ],
+      "recommendation": "Targetkan tombol/elemen kontrol untuk step, atau gunakan wrapper non-semantik; verifikasi axe saat tour aktif.",
+      "acceptance": [
+        "Tidak ada aria-allowed-attr pada tour aktif.",
+        "Tour tetap dapat dioperasikan keyboard."
+      ],
+      "verification": "Axe dengan tour terbuka + keyboard.",
+      "effort": "S",
+      "dependencies": [
+        "UX-001"
+      ],
+      "evidenceIds": [
+        "A11Y-DETAIL"
+      ]
+    },
+    {
+      "id": "A11Y-005",
+      "category": "Accessibility / Mobile",
+      "title": "Banyak target sentuh 40px, di bawah standar 44px proyek",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN"
+      ],
+      "routes": [
+        "/dashboard/patients",
+        "/dashboard/users",
+        "/dashboard/documents",
+        "/dashboard",
+        "/login"
+      ],
+      "components": [
+        "components/ui/pagination-bar.tsx",
+        "components/dashboard/*",
+        "components/patient/patient-dashboard-overview.tsx"
+      ],
+      "feature": "Mobile interaction",
+      "description": "Pengukuran 390px menemukan Filter/Detail/pagination/password toggle 40px, tab grafik 32px, dan beberapa link navigasi 40px. Standar internal Hafta menargetkan 44px.",
+      "impact": "Risiko salah tekan pada perangkat sentuh, terutama untuk pengguna dengan keterbatasan motorik.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Kelas h-10/h-9/py-1.5 dipakai pada kontrol yang seharusnya 44px; tap-target utility belum diterapkan konsisten.",
+      "evidence": [
+        "evidence/a11y-detail.json + tap-target audit (40px, 32px)",
+        "Screenshot annotated A11Y-004_touch_targets.png",
+        "docs/REMAINING-WORK.md §5 mencatat sisa 40px"
+      ],
+      "sourceRefs": [
+        "components/ui/pagination-bar.tsx",
+        "components/patient/patient-dashboard-overview.tsx:445"
+      ],
+      "recommendation": "Terapkan .tap-target atau min-h-11/min-w-11 pada kontrol sentuh utama; audit seluruh tombol ikon.",
+      "acceptance": [
+        "Kontrol utama ≥44px pada 320–430px.",
+        "Tidak ada overlap target."
+      ],
+      "verification": "Pengukuran otomatis + uji sentuh.",
+      "effort": "S",
+      "dependencies": [
+        "Design system review"
+      ],
+      "evidenceIds": [
+        "A11Y-DETAIL",
+        "ANNOT-A11Y-004"
+      ]
+    },
+    {
+      "id": "UX-001",
+      "category": "UX / Onboarding",
+      "title": "Product tour otomatis muncul terpisah di setiap halaman dan menutupi tugas",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER"
+      ],
+      "routes": [
+        "/dashboard",
+        "/dashboard/exercises",
+        "/dashboard/history",
+        "/dashboard/consent"
+      ],
+      "components": [
+        "components/product-tour/*"
+      ],
+      "feature": "Onboarding",
+      "description": "Setiap halaman memiliki tour sendiri yang auto-start pada kunjungan pertama, sehingga pengguna berpindah halaman dan terus mendapat overlay yang menutupi konten (bukti: dashboard, latihan, riwayat, consent).",
+      "impact": "Menambah friksi dan cognitive load; pengguna harus menutup tour berulang sebelum menyelesaikan tugas.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Auto-start per tour key per halaman; tidak ada onboarding terpadu atau jeda setelah tour sebelumnya.",
+      "evidence": [
+        "Screenshot user_dashboard_1440, user_dashboard-exercises_1440, user_dashboard-history_1440, user_dashboard-consent_1440",
+        "Annotated UX-001_tour_overlay.png"
+      ],
+      "sourceRefs": [
+        "components/product-tour/product-tour-provider.tsx:255-276"
+      ],
+      "recommendation": "Gunakan satu alur onboarding singkat, tampilkan tour hanya saat diminta, atau jeda beberapa hari setelah tour sebelumnya.",
+      "acceptance": [
+        "Tour tidak menghalangi tugas berulang.",
+        "Status selesai/dilewati dihormati lintas halaman."
+      ],
+      "verification": "Uji first-run multi-halaman + keyboard.",
+      "effort": "S",
+      "dependencies": [
+        "Product decision"
+      ],
+      "evidenceIds": [
+        "ANNOT-UX-001"
+      ]
+    },
+    {
+      "id": "PERF-001",
+      "category": "Performance / Reliability",
+      "title": "TTFB dashboard dingin 1,4 dtk dan LCP hingga 2,95 dtk; JS 579–608 KB",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "Medium",
+      "status": "Measured locally; production unverified",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "routes": [
+        "/dashboard",
+        "/dashboard/progress",
+        "/dashboard/settings"
+      ],
+      "components": [
+        "app/dashboard/layout.tsx",
+        "server/queries/*"
+      ],
+      "feature": "Performance",
+      "description": "Pada production build lokal, dashboard run pertama TTFB 1.465 ms dan LCP 2.952 ms; JS transfer 579 KB (dashboard) dan 608 KB (progress). Variasi run kedua besar (408 ms/1.124 ms).",
+      "impact": "Perceived load lambat pada koneksi/perangkat nyata; biaya query layout + bundle tinggi.",
+      "rootCauseStatus": "Suspected",
+      "rootCause": "Layout dashboard melakukan beberapa query + bundle client besar (motion, charts, icon set) + Neon cold start. Belum ada RUM.",
+      "evidence": [
+        "evidence/performance/page-metrics-raw.json",
+        "JS transfer 321 KB public, 579 KB dashboard, 608 KB progress",
+        "CLS 0–0.0018 (baik)"
+      ],
+      "sourceRefs": [
+        "app/dashboard/layout.tsx",
+        "components/patient/patient-dashboard-shell.tsx"
+      ],
+      "recommendation": "Ukur RUM produksi (LCP/INP/TTFB), audit query layout, code-split chart/tour, dan pertimbangkan cache/skeleton.",
+      "acceptance": [
+        "RUM p75 LCP <2,5 dtk pada perangkat target.",
+        "TTFB p75 terkontrol.",
+        "Bundle dashboard turun terukur."
+      ],
+      "verification": "RUM + Lighthouse/WebPageTest produksi.",
+      "effort": "M",
+      "dependencies": [
+        "Production telemetry"
+      ],
+      "evidenceIds": [
+        "PERF-METRICS"
+      ]
+    },
+    {
+      "id": "SEC-003",
+      "category": "Security / Abuse prevention",
+      "title": "Rate limit belum mencakup per akun, export/download, dan endpoint publik",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed missing control",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "routes": [
+        "/api/documents/[id]",
+        "/dashboard/progress/[recordId]/pdf",
+        "/api/reviews",
+        "/api/regions",
+        "/api/auth/sign-in"
+      ],
+      "components": [
+        "proxy.ts",
+        "lib/security/rate-limit.ts",
+        "app/api/reviews/route.ts",
+        "app/api/regions/route.ts"
+      ],
+      "feature": "Abuse prevention",
+      "description": "Rate limit auth per IP ada, tetapi belum per akun, belum untuk export/download sensitif, dan /api/reviews/regions tidak dibatasi. REMAINING-WORK mencatat gap ini.",
+      "impact": "Brute force terdistribusi/credential stuffing per akun dan scraping/abuse export lebih sulit dimitigasi.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Kebijakan rate limit hanya untuk endpoint auth tertentu.",
+      "evidence": [
+        "lib/security/rate-limit.ts:13-23",
+        "proxy.ts checkRateLimit hanya policy auth",
+        "docs/REMAINING-WORK.md §1"
+      ],
+      "sourceRefs": [
+        "lib/security/rate-limit.ts:13",
+        "app/api/reviews/route.ts:7"
+      ],
+      "recommendation": "Tambahkan limit per akun untuk login, limit export/download, dan cache/rate limit endpoint publik.",
+      "acceptance": [
+        "Percobaan per akun dibatasi lintas IP.",
+        "Export/download memiliki limit.",
+        "Endpoint publik tidak dapat di-scrape tanpa batas."
+      ],
+      "verification": "Load test terkontrol + test rate limit.",
+      "effort": "M",
+      "dependencies": [
+        "Rate limit store"
+      ],
+      "evidenceIds": [
+        "SOURCE-RATE-LIMIT"
+      ]
+    },
+    {
+      "id": "ARCH-001",
+      "category": "Architecture / Dependencies",
+      "title": "Reproducibility dependency: next \"latest\", dua lockfile, dan dependency tidak terpakai",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [],
+      "routes": [],
+      "components": [
+        "package.json",
+        "package-lock.json",
+        "pnpm-lock.yaml"
+      ],
+      "feature": "Build reproducibility",
+      "description": "package.json memakai \"next\": \"latest\" dan \"eslint-config-next\": \"latest\"; package-lock.json (npm, 536 KB, Agustus) masih ada bersama pnpm-lock.yaml. jspdf, html2canvas, shadcn, dan @radix-ui/react-slot tidak diimpor source.",
+      "impact": "Install di masa depan dapat mengambil versi berbeda; dua lockfile membingungkan deployment; dependency mati menambah surface/size.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Dependency hygiene belum dikonsolidasikan.",
+      "evidence": [
+        "package.json:60 next latest",
+        "dua lockfile ada",
+        "import scan: jspdf 0, html2canvas 0, shadcn 0, @radix-ui/react-slot 0"
+      ],
+      "sourceRefs": [
+        "package.json:60",
+        "package.json:56"
+      ],
+      "recommendation": "Pin versi major/minor, hapus package-lock.json jika pnpm satu-satunya package manager, hapus dependency mati.",
+      "acceptance": [
+        "Satu lockfile, versi pinned, build reproducible.",
+        "Dependency mati dihapus."
+      ],
+      "verification": "pnpm install --frozen-lockfile di CI bersih.",
+      "effort": "S",
+      "dependencies": [
+        "Dependency review"
+      ],
+      "evidenceIds": [
+        "DEP-AUDIT"
+      ]
+    },
+    {
+      "id": "UX-004",
+      "category": "UX / Security feedback",
+      "title": "Rate limit login ditampilkan sebagai \"email atau kata sandi tidak sesuai\"",
+      "severity": "P2",
+      "urgency": "Medium",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "routes": [
+        "/login"
+      ],
+      "components": [
+        "components/auth/login-form.tsx",
+        "proxy.ts",
+        "lib/security/rate-limit.ts"
+      ],
+      "feature": "Authentication",
+      "description": "Login form memetakan semua error selain EMAIL_NOT_VERIFIED/ACCOUNT_SUSPENDED menjadi pesan kredensial salah. Saat proxy mengembalikan 429, pengguna melihat pesan kredensial yang menyesatkan. Ini teramati saat suite E2E form melakukan login berulang: login ke-4 gagal karena 429 tetapi snapshot menampilkan \"Email atau kata sandi tidak sesuai\".",
+      "impact": "Pengguna mengira password salah dan terus mencoba, memperpanjang blokir rate limit; dukungan menerima laporan yang salah. Ini juga membuat E2E login flaky.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Tidak ada penanganan status 429/RATE_LIMIT_EXCEEDED di login form; error fallback generik.",
+      "evidence": [
+        "tests/e2e/form-control-states.log — 4 passed, 1 failed pada login ke-4; snapshot menampilkan pesan kredensial",
+        "proxy.ts mengembalikan 429 + Retry-After",
+        "login-form.tsx fallback error kredensial generik"
+      ],
+      "sourceRefs": [
+        "components/auth/login-form.tsx:140",
+        "proxy.ts:31"
+      ],
+      "recommendation": "Deteksi status 429/Retry-After, tampilkan pesan \"Terlalu banyak percobaan, coba lagi dalam N detik\", nonaktifkan tombol sementara, dan gunakan storageState pada E2E agar tidak login berulang.",
+      "acceptance": [
+        "429 menampilkan pesan rate limit yang berbeda dari kredensial salah.",
+        "Tidak ada retry loop UI saat 429.",
+        "E2E auth tidak bergantung pada login berulang."
+      ],
+      "verification": "Test 16 login gagal + 1 login valid; cek pesan dan Retry-After.",
+      "effort": "S",
+      "dependencies": [
+        "TEST-001"
+      ],
+      "evidenceIds": [
+        "TEST-E2E-FORMS"
+      ]
+    },
+    {
+      "id": "RESP-001",
+      "category": "Responsive / UX",
+      "title": "Tabel Log Audit di mobile hanya dapat di-scroll horizontal tanpa affordance",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "routes": [
+        "/dashboard/audit-logs"
+      ],
+      "components": [
+        "app/dashboard/audit-logs/page.tsx",
+        "components/ui/table.tsx"
+      ],
+      "feature": "Audit viewer",
+      "description": "Pada 390px tabel 1.078px berada di wrapper scroll vertikal; kolom Target/Detail/Aksi tidak terlihat dan tidak ada petunjuk horizontal scroll.",
+      "impact": "Admin sulit membaca audit di ponsel; terlihat seperti data hilang.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Tabel lebar tanpa card view/scroll affordance.",
+      "evidence": [
+        "Screenshot admin_dashboard-audit-logs_390.png",
+        "DOM: wrapper 356px vs table 1078px, overflow-x auto",
+        "Annotated RESP-001_audit_table.png"
+      ],
+      "sourceRefs": [
+        "app/dashboard/audit-logs/page.tsx:76"
+      ],
+      "recommendation": "Tambahkan card list mobile atau scroll hint + sticky first column; pertahankan akses keyboard.",
+      "acceptance": [
+        "Semua kolom dapat diakses di 320–430px dengan affordance jelas."
+      ],
+      "verification": "Screenshot + uji geser/keyboard.",
+      "effort": "S",
+      "dependencies": [],
+      "evidenceIds": [
+        "SHOT-AUDIT-MOBILE",
+        "ANNOT-RESP-001"
+      ]
+    },
+    {
+      "id": "FUNC-001",
+      "category": "Functional / Authorization consistency",
+      "title": "Route rule SUPER_ADMIN mengizinkan halaman yang justru menolak/redirect",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "SUPER_ADMIN"
+      ],
+      "routes": [
+        "/dashboard/documents",
+        "/dashboard/progress"
+      ],
+      "components": [
+        "lib/permissions/dashboard-routes.ts",
+        "app/dashboard/documents/page.tsx",
+        "app/dashboard/progress/page.tsx"
+      ],
+      "feature": "Route policy",
+      "description": "SUPER_ADMIN lolos route allowlist untuk documents/progress, tetapi halaman menampilkan 404 (documents) atau redirect ke dashboard (progress) karena permission klinis tidak dimiliki (SA-005). Navigasi tidak menampilkan link, tetapi URL langsung menghasilkan state membingungkan.",
+      "impact": "Kontrak route tidak konsisten; 404/redirect yang tidak perlu dan potensi kebingungan saat audit akses.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Route rule dan page guard menggunakan matriks berbeda.",
+      "evidence": [
+        "Akses SA /dashboard/documents → h1 \"Halaman tidak ditemukan\"",
+        "Akses SA /dashboard/progress → redirect /dashboard",
+        "route rules ALL_ROLES/CLINICAL_ROLES"
+      ],
+      "sourceRefs": [
+        "lib/permissions/dashboard-routes.ts:15",
+        "app/dashboard/documents/page.tsx:19"
+      ],
+      "recommendation": "Selaraskan route rules dengan permission klinis SA, atau tambahkan guard UI yang eksplisit.",
+      "acceptance": [
+        "Route rule dan page guard konsisten untuk semua role."
+      ],
+      "verification": "Matriks akses otomatis per role.",
+      "effort": "XS",
+      "dependencies": [
+        "SA-005 policy"
+      ],
+      "evidenceIds": [
+        "ROLE-MATRIX",
+        "HTTP-STATUS"
+      ]
+    },
+    {
+      "id": "UI-001",
+      "category": "UI / Design system",
+      "title": "Design token drift: 466 hardcoded hex pada 68 file",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [],
+      "routes": [
+        "*"
+      ],
+      "components": [
+        "components/**",
+        "app/**"
+      ],
+      "feature": "Design system",
+      "description": "Warna seperti #181700 (127×), #FAFAF8 (37×), #e7e5e4 (25×) ditulis langsung, sementara token global mendefinisikan #040100, dst. Beberapa nilai menduplikasi token dengan nama berbeda.",
+      "impact": "Perubahan tema/kontras tidak konsisten; risiko regresi visual dan aksesibilitas.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Komponen historis belum dimigrasikan ke token.",
+      "evidence": [
+        "grep hex: 466 occurrences / 68 files",
+        "Top: #181700 127, #FAFAF8 37, #e7e5e4 25"
+      ],
+      "sourceRefs": [
+        "app/globals.css:12",
+        "components/auth/login-form.tsx:308"
+      ],
+      "recommendation": "Petakan nilai ke token semantik secara bertahap; larang hex baru di feature component.",
+      "acceptance": [
+        "Tidak ada hex baru di komponen fitur; token konsisten."
+      ],
+      "verification": "Lint/stylelint + visual regression.",
+      "effort": "M",
+      "dependencies": [
+        "Design system owner"
+      ],
+      "evidenceIds": [
+        "HEX-AUDIT"
+      ]
+    },
+    {
+      "id": "UI-002",
+      "category": "UI / Typography",
+      "title": "Hierarki H1 tidak konsisten (600/700/800; 28/30/48px)",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER"
+      ],
+      "routes": [
+        "/dashboard",
+        "/dashboard/history",
+        "/login",
+        "/layanan"
+      ],
+      "components": [
+        "components/patient/patient-dashboard-overview.tsx",
+        "components/dashboard/dashboard-page-header.tsx",
+        "components/dashboard/live-greeting.tsx"
+      ],
+      "feature": "Typography",
+      "description": "H1 dashboard pasien 30px/800, halaman dashboard lain 28px/600, login 30px/700, landing 48px/700. Design system mendefinisikan H1 28/36 mobile dan 36/44 desktop, weight 600–700.",
+      "impact": "Halaman terasa tidak satu sistem; hierarki visual berubah tergantung halaman.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Komponen header berbeda menggunakan skala/weight berbeda.",
+      "evidence": [
+        "Computed styles: 30/800 vs 28/600 vs 30/700 vs 48/700",
+        "evidence/type-check output"
+      ],
+      "sourceRefs": [
+        "components/patient/patient-dashboard-overview.tsx:280",
+        "components/dashboard/dashboard-page-header.tsx:29"
+      ],
+      "recommendation": "Gunakan satu komponen Heading/tipe skala untuk H1; samakan weight pada rentang token.",
+      "acceptance": [
+        "H1 konsisten pada halaman sejenis."
+      ],
+      "verification": "Computed style + screenshot.",
+      "effort": "S",
+      "dependencies": [
+        "UI-001"
+      ],
+      "evidenceIds": [
+        "TYPE-AUDIT"
+      ]
+    },
+    {
+      "id": "UX-002",
+      "category": "UX / Forms",
+      "title": "Indikator kekuatan kata sandi menampilkan \"Kurang Kuat\" sebelum pengguna mengetik",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER"
+      ],
+      "routes": [
+        "/register",
+        "/reset-password"
+      ],
+      "components": [
+        "components/auth/password-field.tsx",
+        "lib/auth/password-strength.ts"
+      ],
+      "feature": "Registration",
+      "description": "Saat field kosong, meter langsung merah dengan label \"Kurang Kuat\" dan hint panjang.",
+      "impact": "Kesan negatif/premature error; dapat menurunkan penyelesaian registrasi.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Meter dirender untuk nilai kosong.",
+      "evidence": [
+        "Screenshot public_register_1440.png",
+        "password-strength.ts: level 0 untuk length 0"
+      ],
+      "sourceRefs": [
+        "lib/auth/password-strength.ts:44",
+        "components/auth/password-field.tsx"
+      ],
+      "recommendation": "Sembunyikan meter sampai pengguna mengetik; tampilkan hanya setelah interaksi.",
+      "acceptance": [
+        "Meter tidak muncul pada field kosong."
+      ],
+      "verification": "Screenshot + test.",
+      "effort": "XS",
+      "dependencies": [],
+      "evidenceIds": [
+        "SHOT-REGISTER"
+      ]
+    },
+    {
+      "id": "ARCH-002",
+      "category": "Architecture / Dead code",
+      "title": "Delapan UI primitive tidak terpakai dan dua animation engine berjalan paralel",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "Medium",
+      "status": "Confirmed / needs product decision",
+      "roles": [],
+      "routes": [],
+      "components": [
+        "components/ui/pagination.tsx",
+        "components/ui/sheet.tsx",
+        "components/ui/chart.tsx",
+        "components/ui/number-input.tsx",
+        "components/ui/print-button.tsx",
+        "components/ui/print-footer.tsx",
+        "components/ui/separator.tsx",
+        "components/ui/notification-inbox-popover.tsx"
+      ],
+      "feature": "Code quality",
+      "description": "Delapan primitive tidak diimpor source. motion 14.9.1 dan framer-motion 13.1.0 sama-sama dipakai (6 vs 9 import) sehingga ada duplikasi engine.",
+      "impact": "Bundle dan maintenance bertambah; risiko dua pola animasi.",
+      "rootCauseStatus": "Confirmed for unused files; engine duplication is a trade-off",
+      "rootCause": "Tidak ada pemilik/roadmap untuk primitive; migrasi engine belum selesai.",
+      "evidence": [
+        "Import scan",
+        "package.json motion/framer-motion",
+        "REMAINING-WORK §9"
+      ],
+      "sourceRefs": [
+        "components/ui/*",
+        "package.json:54"
+      ],
+      "recommendation": "Putuskan hapus/pertahankan primitive; konsolidasikan ke satu engine (motion) bila memungkinkan.",
+      "acceptance": [
+        "Tidak ada komponen tanpa pemilik; satu strategi animasi."
+      ],
+      "verification": "Dependency graph + build size.",
+      "effort": "M",
+      "dependencies": [
+        "Design system decisions"
+      ],
+      "evidenceIds": [
+        "COMPONENT-INVENTORY",
+        "DEP-AUDIT"
+      ]
+    },
+    {
+      "id": "PRIV-001",
+      "category": "Privacy / Audit logging",
+      "title": "Audit metadata memuat email target dan catatan/reason bebas",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "SUPER_ADMIN",
+        "ADMIN"
+      ],
+      "routes": [
+        "/dashboard/audit-logs"
+      ],
+      "components": [
+        "server/actions/delete-user.ts",
+        "server/actions/create-user.ts",
+        "server/actions/user-roles.ts",
+        "server/actions/user-suspension.ts",
+        "server/actions/therapy-progress.ts"
+      ],
+      "feature": "Audit trail",
+      "description": "Audit meta menyimpan deletedEmail, createdEmail, targetEmail, email, reviewNote, dan amendment reason. Sebagian adalah PII/teks bebas yang dapat memuat konteks klinis.",
+      "impact": "PII/konteks klinis terduplikasi di audit log dengan retensi lebih luas; memperbesar dampak bila log diakses/diekspor.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Metadata tidak diminimalkan.",
+      "evidence": [
+        "delete-user.ts meta deletedEmail",
+        "user-roles.ts targetEmail",
+        "therapy-progress.ts reason"
+      ],
+      "sourceRefs": [
+        "server/actions/delete-user.ts:156",
+        "server/actions/user-roles.ts:78"
+      ],
+      "recommendation": "Ganti dengan ID/role; simpan teks klinis hanya di record klinis; dokumentasikan redaksi.",
+      "acceptance": [
+        "Audit meta tidak memuat email/narasi klinis bebas."
+      ],
+      "verification": "Review audit event + test.",
+      "effort": "S",
+      "dependencies": [
+        "Audit policy"
+      ],
+      "evidenceIds": [
+        "AUDIT-META-SCAN"
+      ]
+    },
+    {
+      "id": "PRIV-002",
+      "category": "Privacy / Audit evidence hygiene",
+      "title": "File cookie sesi akun dummy sempat masuk git history melalui commit otomatis",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed process incident; dummy tokens only",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN"
+      ],
+      "routes": [],
+      "components": [
+        "artifacts/audits/full-system-audit-2026-12-03/evidence/auth-states/*.json"
+      ],
+      "feature": "Audit evidence handling",
+      "description": "Commit otomatis eksternal (3db6fb0) menambahkan file storageState Playwright yang memuat cookie sesi Better Auth akun dummy. Agent audit tidak menjalankan commit; file dihapus dari working tree setelah terdeteksi dan .gitignore lokal ditambahkan.",
+      "impact": "Cookie sesi adalah token sensitif. Dampak dibatasi karena akun dummy pada database development, tetapi tetap merupakan kebiasaan yang tidak boleh terjadi pada environment nyata.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Automation meng-commit seluruh folder artifacts tanpa mengecualikan auth state; tidak ada ignore untuk file sesi.",
+      "evidence": [
+        "git log 3db6fb0 memuat evidence/auth-states/*.json",
+        "File dihapus pada working tree; .gitignore lokal ditambahkan",
+        "Tidak ada nilai token yang dimuat dalam laporan PDF"
+      ],
+      "sourceRefs": [
+        "artifacts/audits/full-system-audit-2026-12-03/evidence/auth-states"
+      ],
+      "recommendation": "Rotasi/akhiri sesi dummy, bersihkan history dengan persetujuan pemilik (filter-repo/BFG), tambahkan ignore global untuk auth state, dan jangan commit folder evidence secara otomatis.",
+      "acceptance": [
+        "Tidak ada cookie/token di repo atau history.",
+        "Automation artifacts di-ignore atau di-commit secara selektif.",
+        "Sesi dummy dirotasi."
+      ],
+      "verification": "Audit history + rotate session + verifikasi file ignore.",
+      "effort": "S",
+      "dependencies": [
+        "Git history approval"
+      ],
+      "evidenceIds": [
+        "GIT-HEAD",
+        "AUTH-STATES"
+      ]
+    },
+    {
+      "id": "DATA-005",
+      "category": "Data integrity",
+      "title": "Kolom appointments.rescheduled_from_id tidak memiliki foreign key",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [],
+      "routes": [
+        "/dashboard/appointments"
+      ],
+      "components": [
+        "db/schema/appointments.ts",
+        "database"
+      ],
+      "feature": "Appointment history",
+      "description": "rescheduledFromId adalah uuid tanpa references(); DB metadata tidak menemukan constraint FK.",
+      "impact": "Referensi dapat menjadi orphan jika appointment sumber dihapus; riwayat reschedule tidak andal.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Kolom didefinisikan tanpa FK.",
+      "evidence": [
+        "db/schema/appointments.ts:42",
+        "DB metadata: rescheduledFk []"
+      ],
+      "sourceRefs": [
+        "db/schema/appointments.ts:42"
+      ],
+      "recommendation": "Tambahkan FK ON DELETE SET NULL melalui migration.",
+      "acceptance": [
+        "FK ada dan migration aman untuk data lama."
+      ],
+      "verification": "Migration + query integritas.",
+      "effort": "XS",
+      "dependencies": [
+        "Migration approval"
+      ],
+      "evidenceIds": [
+        "DB-METADATA"
+      ]
+    },
+    {
+      "id": "PERF-002",
+      "category": "Performance / Assets",
+      "title": "Aset gambar sumber besar (44 MB; logo/model 1–2 MB)",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER"
+      ],
+      "routes": [
+        "/",
+        "/login",
+        "/register"
+      ],
+      "components": [
+        "public/images/**"
+      ],
+      "feature": "Assets",
+      "description": "public/images berukuran 44 MB; logos-text.png 1.0 MB, logos.png 1.3 MB, model 1.5–2.0 MB. Next/Image memitigasi, tetapi biaya optimasi/cold cache tetap ada.",
+      "impact": "LCP/transfer pada koneksi lambat dan biaya transformasi gambar.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Aset sumber tidak dikompres/di-resize sebelum commit.",
+      "evidence": [
+        "du -sh public/images 44M",
+        "find >500k list"
+      ],
+      "sourceRefs": [
+        "public/images"
+      ],
+      "recommendation": "Kompres ke WebP/AVIF, ukuran sesuai kebutuhan, dan hapus aset tidak terpakai.",
+      "acceptance": [
+        "Tidak ada aset >300 KB yang dipakai above-the-fold."
+      ],
+      "verification": "Lighthouse + network waterfall.",
+      "effort": "S",
+      "dependencies": [
+        "Design assets"
+      ],
+      "evidenceIds": [
+        "ASSET-AUDIT"
+      ]
+    },
+    {
+      "id": "A11Y-006",
+      "category": "Accessibility",
+      "title": "Tidak ada skip link; hierarki heading footer melompat ke h3",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "routes": [
+        "*"
+      ],
+      "components": [
+        "app/layout.tsx",
+        "components/landing/footer.tsx"
+      ],
+      "feature": "Global navigation",
+      "description": "Tidak ditemukan skip link di halaman yang diaudit; footer menggunakan h3 setelah h1 tanpa h2 pada beberapa halaman (urutan 1→3).",
+      "impact": "Pengguna keyboard harus melewati navigasi berulang; struktur heading kurang ideal untuk screen reader.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Belum ada skip link global; heading footer tidak mengikuti hierarki halaman.",
+      "evidence": [
+        "a11y-detail: skipLink false pada 12 halaman",
+        "heading sequences 1333 pada error/kontak"
+      ],
+      "sourceRefs": [
+        "app/layout.tsx",
+        "components/landing/footer.tsx"
+      ],
+      "recommendation": "Tambahkan skip link ke main dan sesuaikan heading footer (h2 + h3 atau role).",
+      "acceptance": [
+        "Skip link berfungsi dan terlihat saat fokus.",
+        "Tidak ada lompatan heading."
+      ],
+      "verification": "Keyboard + axe heading-order.",
+      "effort": "XS",
+      "dependencies": [],
+      "evidenceIds": [
+        "A11Y-DETAIL"
+      ]
+    },
+    {
+      "id": "UX-003",
+      "category": "UX / Mobile",
+      "title": "Floating WhatsApp menutupi konten landing di 390px",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "PUBLIC"
+      ],
+      "routes": [
+        "/"
+      ],
+      "components": [
+        "components/ui/floating-whatsapp.tsx"
+      ],
+      "feature": "Public support",
+      "description": "Tombol WhatsApp fixed menutupi teks fitur/kartu saat scroll pada 390px.",
+      "impact": "Beberapa baris konten tidak terbaca; gangguan visual.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Fixed bottom-right tanpa offset/hide-on-scroll.",
+      "evidence": [
+        "Screenshot public__390-scrolled.png crop",
+        "tap-target/floating audit"
+      ],
+      "sourceRefs": [
+        "components/ui/floating-whatsapp.tsx:56"
+      ],
+      "recommendation": "Sembunyikan saat scroll, kurangi ukuran, atau sediakan safe-area/offset.",
+      "acceptance": [
+        "Tidak menutupi konten penting pada 320–430px."
+      ],
+      "verification": "Screenshot scroll mobile.",
+      "effort": "XS",
+      "dependencies": [],
+      "evidenceIds": [
+        "SHOT-HOME-MOBILE"
+      ]
+    },
+    {
+      "id": "PERF-003",
+      "category": "Progressive enhancement",
+      "title": "Konten landing di bawah fold dirender opacity:0 sampai JS/scroll",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "PUBLIC"
+      ],
+      "routes": [
+        "/"
+      ],
+      "components": [
+        "components/ui/scroll-reveal.tsx",
+        "components/landing/*"
+      ],
+      "feature": "Landing page",
+      "description": "Server HTML memuat 6 elemen dengan opacity:0 (scroll reveal); tanpa JS/hydration konten tidak terlihat.",
+      "impact": "Degradasi tanpa JS dan screenshot/crawler tertentu; bukan kegagalan saat JS normal.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Framer Motion initial opacity 0 + whileInView.",
+      "evidence": [
+        "curl / → 6 opacity:0",
+        "full-page screenshot blank sebelum scroll"
+      ],
+      "sourceRefs": [
+        "components/ui/scroll-reveal.tsx:14"
+      ],
+      "recommendation": "Gunakan fallback yang terlihat (CSS animation) atau hormati no-JS dengan initial visible.",
+      "acceptance": [
+        "Konten tetap terbaca tanpa JS."
+      ],
+      "verification": "JS disabled + screenshot.",
+      "effort": "S",
+      "dependencies": [],
+      "evidenceIds": [
+        "HOME-HTML"
+      ]
+    },
+    {
+      "id": "SEO-001",
+      "category": "SEO / Metadata",
+      "title": "Judul dokumen dashboard generik; judul login menduplikasi brand",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "USER",
+        "STAFF",
+        "THERAPIST",
+        "ADMIN",
+        "SUPER_ADMIN"
+      ],
+      "routes": [
+        "/dashboard/*",
+        "/login"
+      ],
+      "components": [
+        "app/dashboard/*",
+        "app/(auth)/login/page.tsx"
+      ],
+      "feature": "Metadata",
+      "description": "Hampir semua dashboard memakai title default \"Hafta Fisioterapi\"; login menghasilkan \"Masuk — Hafta Fisioterapi | Hafta Fisioterapi\".",
+      "impact": "Tab browser tidak informatif; duplikasi brand pada SERP/login.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Tidak ada metadata per halaman dashboard; template root ditambah manual di title login.",
+      "evidence": [
+        "visual-audit titles",
+        "login metadata"
+      ],
+      "sourceRefs": [
+        "app/(auth)/login/page.tsx:5"
+      ],
+      "recommendation": "Tambahkan metadata per halaman dan hindari brand ganda.",
+      "acceptance": [
+        "Setiap halaman memiliki title unik dan ringkas."
+      ],
+      "verification": "Crawl metadata.",
+      "effort": "S",
+      "dependencies": [],
+      "evidenceIds": [
+        "VISUAL-AUDIT"
+      ]
+    },
+    {
+      "id": "INFRA-003",
+      "category": "Infrastructure / Configuration",
+      "title": "PUBLIC_APP_HOST tidak terdokumentasi di .env.example; isolasi host belum diuji",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed documentation gap",
+      "roles": [],
+      "routes": [
+        "/dashboard/*"
+      ],
+      "components": [
+        "proxy.ts",
+        "lib/security/host-routing.ts",
+        ".env.example"
+      ],
+      "feature": "Deployment topology",
+      "description": "Proxy memakai PUBLIC_APP_HOST untuk menyembunyikan /dashboard pada public host, tetapi variabel tidak ada di .env.example dan hanya helper yang diuji unit.",
+      "impact": "Jika lupa dikonfigurasi, dashboard tetap dapat diakses di public host (masih butuh auth) dan asumsi deployment tidak terpenuhi.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Dokumentasi env tidak lengkap; tidak ada integration test proxy.",
+      "evidence": [
+        "proxy.ts:96",
+        ".env.example tidak memuat PUBLIC_APP_HOST",
+        "tests/authorization/host-routing.test.ts hanya helper"
+      ],
+      "sourceRefs": [
+        "proxy.ts:96",
+        "lib/security/host-routing.ts:12"
+      ],
+      "recommendation": "Dokumentasikan env, tambahkan integration test proxy, dan verifikasi di staging.",
+      "acceptance": [
+        "Public host /dashboard → 404.",
+        "Dokumentasi env lengkap."
+      ],
+      "verification": "Uji host header di staging.",
+      "effort": "S",
+      "dependencies": [
+        "Deployment config"
+      ],
+      "evidenceIds": [
+        "PROXY-SOURCE"
+      ]
+    },
+    {
+      "id": "FUNC-002",
+      "category": "UX copy",
+      "title": "Tombol \"Tambah Pengguna\" untuk ADMIN membuka halaman \"Daftarkan Pasien\"",
+      "severity": "P3",
+      "urgency": "Low",
+      "confidence": "High",
+      "status": "Confirmed",
+      "roles": [
+        "ADMIN"
+      ],
+      "routes": [
+        "/dashboard/users",
+        "/dashboard/users/add"
+      ],
+      "components": [
+        "app/dashboard/users/page.tsx",
+        "app/dashboard/users/add/page.tsx"
+      ],
+      "feature": "User management",
+      "description": "ADMIN melihat CTA \"Tambah Pengguna\", tetapi halaman tujuan berjudul \"Daftarkan Pasien\" karena ADMIN hanya boleh membuat akun pasien.",
+      "impact": "Ekspektasi pengguna tidak sesuai; kebingungan apakah dapat membuat staf.",
+      "rootCauseStatus": "Confirmed",
+      "rootCause": "Label CTA tidak role-aware.",
+      "evidence": [
+        "Screenshot admin_dashboard-users_1440 (Tambah Pengguna)",
+        "Screenshot admin_dashboard-users-add_1440 (Daftarkan Pasien)"
+      ],
+      "sourceRefs": [
+        "app/dashboard/users/page.tsx"
+      ],
+      "recommendation": "Ubah label CTA menjadi \"Daftarkan Pasien\" untuk ADMIN.",
+      "acceptance": [
+        "Label CTA sesuai kemampuan role."
+      ],
+      "verification": "Screenshot per role.",
+      "effort": "XS",
+      "dependencies": [],
+      "evidenceIds": [
+        "SHOT-ADMIN-USERS"
+      ]
+    }
+  ],
+  "remediation": [
+    {
+      "packageId": "RP-0",
+      "wave": "Wave 0 — Immediate risk mitigation",
+      "priority": "P0",
+      "title": "Tetapkan kontrol backup/restore dan nonaktifkan prototype klinis",
+      "findingIds": [
+        "INFRA-001",
+        "GAP-001"
+      ],
+      "scope": "Backup/restore/retensi + route /therapy-analysis",
+      "effort": "S–M",
+      "risk": "Sedang (operasional)",
+      "dependencies": []
+    },
+    {
+      "packageId": "RP-1",
+      "wave": "Wave 1 — Critical reliability & security",
+      "priority": "P1",
+      "title": "Perbaiki label form global, booking atomik, MFA, observability",
+      "findingIds": [
+        "A11Y-001",
+        "DATA-001",
+        "SEC-001",
+        "INFRA-002"
+      ],
+      "scope": "label.tsx, booking constraint/RPC, auth MFA gate, monitoring",
+      "effort": "L–XL",
+      "risk": "Tinggi (auth & booking)",
+      "dependencies": [
+        "RP-0"
+      ]
+    },
+    {
+      "packageId": "RP-2",
+      "wave": "Wave 2 — Engineering foundation",
+      "priority": "P2",
+      "title": "Tutup race condition data, perkuat quality gate, dan konsolidasi dependency",
+      "findingIds": [
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "TEST-001",
+        "ARCH-001",
+        "PERF-001"
+      ],
+      "scope": "constraints/transactions, CI lint+E2E, lockfile/deps",
+      "effort": "M–L",
+      "risk": "Sedang",
+      "dependencies": [
+        "RP-1"
+      ]
+    },
+    {
+      "packageId": "RP-3",
+      "wave": "Wave 3 — Authentication & abuse hardening",
+      "priority": "P2",
+      "title": "Verifikasi email, rate limit per akun/export, dan redaksi audit metadata",
+      "findingIds": [
+        "SEC-002",
+        "SEC-003",
+        "PRIV-001",
+        "PRIV-002",
+        "UX-004"
+      ],
+      "scope": "auth policy, rate limit, audit metadata",
+      "effort": "M",
+      "risk": "Sedang",
+      "dependencies": [
+        "RP-1"
+      ]
+    },
+    {
+      "packageId": "RP-4",
+      "wave": "Wave 4 — Accessibility & UX",
+      "priority": "P2",
+      "title": "Perbaiki tabs, tour ARIA, touch target, onboarding, dan search label",
+      "findingIds": [
+        "A11Y-002",
+        "A11Y-003",
+        "A11Y-004",
+        "A11Y-005",
+        "A11Y-006",
+        "UX-001",
+        "UX-002"
+      ],
+      "scope": "patient dashboard, tour, touch targets, forms",
+      "effort": "M",
+      "risk": "Rendah–sedang",
+      "dependencies": [
+        "A11Y-001"
+      ]
+    },
+    {
+      "packageId": "RP-5",
+      "wave": "Wave 5 — Polish & optimization",
+      "priority": "P3",
+      "title": "Token/typography, metadata, mobile audit table, aset, progressive enhancement",
+      "findingIds": [
+        "UI-001",
+        "UI-002",
+        "RESP-001",
+        "FUNC-001",
+        "FUNC-002",
+        "DATA-005",
+        "PERF-002",
+        "PERF-003",
+        "SEO-001",
+        "INFRA-003",
+        "UX-003",
+        "ARCH-002"
+      ],
+      "scope": "design system, responsive, assets, metadata",
+      "effort": "M",
+      "risk": "Rendah",
+      "dependencies": [
+        "RP-4"
+      ]
+    }
+  ]
+}

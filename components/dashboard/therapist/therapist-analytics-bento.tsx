@@ -45,7 +45,7 @@ export function TherapistAnalyticsBento({
   const statusColors: Record<string, string> = {
     INTAKE: 'var(--hafta-org-950, #181700)',
     ACTIVE: 'var(--hafta-org-200, #e3db00)',
-    COMPLETED: '#181700',
+    COMPLETED: 'var(--hafta-ink)',
     ON_HOLD: 'var(--hafta-org-400, #e7660f)',
     SCHEDULED: 'var(--hafta-org-200, #e3db00)',
     IN_PROGRESS: 'var(--hafta-grn-500, #21891a)',
@@ -169,28 +169,28 @@ export function TherapistAnalyticsBento({
                   contentStyle={{
                     borderRadius: '16px',
                     backgroundColor: '#fff',
-                    border: '1px solid #E7E5E4',
+                    border: '1px solid var(--hafta-line)',
                     boxShadow: '0 8px 24px rgba(24,23,0,0.08)',
                     fontSize: '12px',
                   }}
-                  itemStyle={{ color: '#181700', fontWeight: 600 }}
+                  itemStyle={{ color: 'var(--hafta-ink)', fontWeight: 600 }}
                 />
                 <Area
                   type="monotone"
                   dataKey="count"
                   stroke="#ff971b"
                   strokeWidth={2.5}
-                  dot={{ r: 3, fill: '#ff971b', strokeWidth: 1, stroke: '#181700' }}
+                  dot={{ r: 3, fill: '#ff971b', strokeWidth: 1, stroke: 'var(--hafta-ink)' }}
                   fill="url(#trendApptGrad)"
                   name="Janji Temu"
                 />
                 <Area
                   type="monotone"
                   dataKey="progressCount"
-                  stroke="#181700"
+                  stroke="var(--hafta-ink)"
                   strokeWidth={2}
                   strokeDasharray="4 4"
-                  dot={{ r: 3, fill: '#181700', strokeWidth: 0 }}
+                  dot={{ r: 3, fill: 'var(--hafta-ink)', strokeWidth: 0 }}
                   fill="none"
                   name="Evaluasi RM"
                 />
@@ -231,18 +231,18 @@ export function TherapistAnalyticsBento({
                   contentStyle={{
                     borderRadius: '16px',
                     backgroundColor: '#fff',
-                    border: '1px solid #E7E5E4',
+                    border: '1px solid var(--hafta-line)',
                     boxShadow: '0 8px 24px rgba(24,23,0,0.08)',
                     fontSize: '12px',
                   }}
-                  itemStyle={{ color: '#181700', fontWeight: 600 }}
+                  itemStyle={{ color: 'var(--hafta-ink)', fontWeight: 600 }}
                   formatter={(value, name) => [
                     `${value} pasien (${Math.round((Number(value) / totalPatients) * 100)}%)`,
                     name,
                   ]}
                 />
                 <Pie
-                  data={patientPieData.length > 0 ? patientPieData : [{ name: 'Belum Ada', value: 1, color: '#E7E5E4' }]}
+                  data={patientPieData.length > 0 ? patientPieData : [{ name: 'Belum Ada', value: 1, color: 'var(--hafta-line)' }]}
                   dataKey="value"
                   nameKey="name"
                   innerRadius={36}
@@ -252,7 +252,7 @@ export function TherapistAnalyticsBento({
                   startAngle={90}
                   endAngle={-270}
                 >
-                  {(patientPieData.length > 0 ? patientPieData : [{ name: 'Belum Ada', value: 1, color: '#E7E5E4' }]).map((entry) => (
+                  {(patientPieData.length > 0 ? patientPieData : [{ name: 'Belum Ada', value: 1, color: 'var(--hafta-line)' }]).map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
                   ))}
                 </Pie>

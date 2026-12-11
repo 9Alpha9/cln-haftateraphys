@@ -1,0 +1,88 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Remediation Report</title>
+<style>
+@page{size:A4}*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:#231c14;font-size:10.2pt;line-height:1.55}
+.cover{min-height:240mm;display:flex;flex-direction:column;justify-content:space-between;border-top:10px solid #ff951c;padding:26mm 0 0}
+.eyebrow{font-size:9pt;letter-spacing:.22em;text-transform:uppercase;color:#7f4100;font-weight:700}
+h1{font-size:25pt;line-height:1.15;margin:10px 0 0}.sub{font-size:13pt;color:#5e5044;max-width:150mm}
+h2{font-size:15pt;border-left:4px solid #ff951c;padding-left:10px;margin:0 0 8px;break-after:avoid}
+h3{font-size:11.5pt;margin:12px 0 5px;break-after:avoid}p{margin:6px 0}
+.section{break-before:page;padding-top:2mm}
+.meta th{width:34mm;text-align:left;color:#7f4100;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;padding:5px 8px 5px 0;border-bottom:1px solid #f0e9df}
+.meta td{padding:5px 0;border-bottom:1px solid #f0e9df}.tbl{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:8.9pt}
+.tbl th{background:#faf5ed;color:#5e2f00;text-align:left;font-size:8.2pt;text-transform:uppercase;letter-spacing:.06em}
+.tbl th,.tbl td{border:1px solid #ece4d9;padding:5px 6px;vertical-align:top}.tbl tr{break-inside:avoid}
+.badge{display:inline-block;color:#fff;font-weight:800;font-size:8pt;padding:2px 7px;border-radius:999px}
+.P0{background:#b91c1c}.P1{background:#ea580c}.P2{background:#b45309}.P3{background:#4b5563}
+.ok{background:#e8f5e9;color:#1b5e20;font-size:8pt;font-weight:700;padding:2px 7px;border-radius:999px}
+.part{background:#fff3e0;color:#8a4b00;font-size:8pt;font-weight:700;padding:2px 7px;border-radius:999px}
+.callout{background:#faf5ed;border:1px solid #ffd093;border-radius:10px;padding:10px 12px;margin:10px 0}
+.danger{background:#fdf2f2;border-color:#f5b5b5}.small{font-size:8.8pt;color:#7f6f5e}
+ul,ol{margin:6px 0 8px;padding-left:18px}li{margin:2px 0}.mono{font-family:ui-monospace,Menlo,monospace;font-size:8.5pt;background:#faf7f2;padding:1px 4px;border-radius:4px}
+</style></head><body>
+<section class="cover">
+ <div><div class="eyebrow">Hafta Fisioterapi · Remediation</div><h1>Remediation Report<br>Batch 1–3</h1>
+ <p class="sub">Perbaikan keamanan, integritas data, aksesibilitas, kualitas, dan kesiapan operasional setelah audit sistem menyeluruh.</p>
+ <p style="margin-top:14mm"><span class="ok">Audit-only report tetap tersedia</span></p></div>
+ <div><table class="meta">
+ <tr><th>Tanggal</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+ <tr><th>Baseline audit</th><td><span class="mono">develop @ 2eaf40a</span></td></tr>
+ <tr><th>Lingkungan</th><td>Local production build, Neon development, akun dummy</td></tr>
+ <tr><th>Verifikasi</th><td>typecheck, lint, 167 unit test, build, E2E error/form/overlay, axe, production smoke</td></tr>
+ <tr><th>Data</th><td>Tidak ada data pasien nyata dalam laporan ini</td></tr>
+ </table></div>
+ <p class="small">Dokumen internal. Perubahan production (migration/backup/monitoring) tetap memerlukan akses environment dan persetujuan pemilik.</p>
+</section>
+<section class="section">
+<h2>1. Ringkasan</h2>
+<p>Tiga batch remediasi menyelesaikan temuan P1 utama yang dapat dikerjakan dari environment lokal: label form, booking race, MFA, prototype klinis, observability dasar, dependency, dan quality gate. Backup/retention serta aktivasi monitoring production tetap memerlukan akses infrastruktur.</p>
+<table class="tbl"><thead><tr><th>Area</th><th>Status</th><th>Hasil</th></tr></thead><tbody>
+<tr><td>A11y form & tabs</td><td><span class="ok">Selesai</span></td><td>Label global, tabs 44px, search label, tour ARIA, definition list; axe login/dashboard 0.</td></tr>
+<tr><td>Booking/amandemen</td><td><span class="ok">Selesai (DB)</span></td><td>Exclusion constraint booking, partial unique amandemen, FK reschedule. Uji overlap ditolak 23P01.</td></tr>
+<tr><td>MFA/email verification</td><td><span class="ok">Selesai (production)</span></td><td>MFA 403/redirect di page/action/API; email wajib untuk mutasi/export/print.</td></tr>
+<tr><td>Prototype klinis</td><td><span class="ok">Dimatikan di production</span></td><td><span class="mono">/therapy-analysis</span> → 404 production; tersedia di dev.</td></tr>
+<tr><td>Health/operations</td><td><span class="part">Sebagian</span></td><td><span class="mono">/api/health</span> + runbook; aktivasi backup/alert butuh akses Neon/R2/vendor.</td></tr>
+<tr><td>Dependency/quality</td><td><span class="ok">Selesai</span></td><td>Dependency mati dihapus, next dipin, peer upgrade, lint 0, CI lint.</td></tr>
+</tbody></table>
+<div class="callout danger"><b>Production readiness:</b> belum production-ready sampai migration production dijalankan setelah backup, backup/retensi diaktifkan, monitoring/alert dipasang, dan kebijakan MFA/email dikonfirmasi pemilik.</div>
+</section>
+<section class="section">
+<h2>2. Database & integritas</h2>
+<table class="tbl"><thead><tr><th>Migration</th><th>Isi</th><th>Verifikasi</th></tr></thead><tbody>
+<tr><td>0037</td><td>FK reschedule + partial unique amandemen aktif</td><td>drizzle check PASS</td></tr>
+<tr><td>0038</td><td>btree_gist exclusion constraint booking</td><td>duplikat overlap ditolak 23P01; 0 row test</td></tr>
+</tbody></table>
+<p>Preflight: 0 overlap, 0 amandemen duplikat, 0 orphan, 0 start_time invalid, 0 durasi ≤0. Migration diterapkan ke database development yang dikonfigurasi <span class="mono">.env</span>.</p>
+<p class="small">Production: backup dulu, pastikan role dapat <span class="mono">CREATE EXTENSION btree_gist</span>, lalu jalankan migration yang sama.</p>
+</section>
+<section class="section">
+<h2>3. Security & operations</h2>
+<table class="tbl"><thead><tr><th>Kontrol</th><th>Hasil</th></tr></thead><tbody>
+<tr><td>MFA ADMIN/SUPER_ADMIN</td><td>Production-only; tanpa TOTP → redirect profil (page) atau 403 (action/API). Profil tetap bisa enrolment.</td></tr>
+<tr><td>Email verification</td><td>Production-only; baca dashboard tetap, mutasi server action/export/PDF/print wajib verified.</td></tr>
+<tr><td>Health</td><td><span class="mono">GET /api/health</span> → 200/503, tanpa data pengguna.</td></tr>
+<tr><td>Session evidence</td><td>257 sesi dummy dicabut; cookie tidak lagi ada di working tree.</td></tr>
+</tbody></table>
+<p>Runbook backup/restore/retensi/monitoring/insiden: <span class="mono">docs/OPERATIONS.md</span>.</p>
+</section>
+<section class="section">
+<h2>4. UI, dependency, quality</h2>
+<ul>
+<li>Label global menjadi <span class="mono">&lt;label htmlFor&gt;</span>; login/settings axe 0.</li>
+<li>Tabs grafik → segmented control <span class="mono">aria-pressed</span> 44px; tour tidak meninggalkan ARIA invalid; auto-tour sekali per sesi.</li>
+<li>Login 429 menampilkan pesan rate limit; audit table mobile punya hint geser; consent ditulis batch.</li>
+<li>Dependency: remove jspdf/html2canvas/radix-slot; package-lock lama dihapus; next 16.3.0; base-ui 1.9.0; drizzle-kit 0.31.11.</li>
+<li>Quality: typecheck, lint 0, 167 unit test, build, E2E 8/8 + 5/5 + 4/4.</li>
+</ul>
+</section>
+<section class="section">
+<h2>5. Residual</h2>
+<ol>
+<li>Production migration/backup/retention activation — butuh akses production.</li>
+<li>Monitoring/alert vendor activation — runbook siap, kredensial belum tersedia.</li>
+<li>Git history cookie lama — perlu history rewrite dengan persetujuan; sesi sudah dicabut.</li>
+<li>P3 visual: 466 hardcoded hex/68 file, sebagian target 40px.</li>
+<li>Konfirmasi kebijakan MFA/email untuk rollout production.</li>
+</ol>
+<div class="callout"><b>Catatan audit:</b> PDF audit (00–11 + master) adalah snapshot pra-remediasi. Dokumen ini mencatat perubahan setelahnya.</div>
+</section>
+</body></html>

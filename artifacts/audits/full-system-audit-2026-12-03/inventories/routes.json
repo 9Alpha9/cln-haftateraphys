@@ -1,0 +1,1014 @@
+{
+  "generatedAt": "2026-12-03T16:31:31.757Z",
+  "routes": [
+    {
+      "routeId": "PUB-000",
+      "url": "/",
+      "source": "app/(auth)/error.tsx",
+      "kind": "error-boundary",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-001",
+      "url": "/",
+      "source": "app/error.tsx",
+      "kind": "error-boundary",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-002",
+      "url": "/",
+      "source": "app/global-error.tsx",
+      "kind": "error-boundary",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-003",
+      "url": "/",
+      "source": "app/not-found.tsx",
+      "kind": "not-found",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-004",
+      "url": "/",
+      "source": "app/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "API-005",
+      "url": "/api/auth/[...all]",
+      "source": "app/api/auth/[...all]/route.ts",
+      "kind": "api",
+      "routeGroup": "api",
+      "layout": "route-handler",
+      "authentication": "required (per handler)",
+      "dynamic": true,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "AUTHENTICATED (per handler)"
+      ]
+    },
+    {
+      "routeId": "API-006",
+      "url": "/api/cron/appointment-reminders",
+      "source": "app/api/cron/appointment-reminders/route.ts",
+      "kind": "api",
+      "routeGroup": "api",
+      "layout": "route-handler",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "AUTHENTICATED (per handler)"
+      ]
+    },
+    {
+      "routeId": "API-007",
+      "url": "/api/dashboard/stats",
+      "source": "app/api/dashboard/stats/route.ts",
+      "kind": "api",
+      "routeGroup": "api",
+      "layout": "route-handler",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "AUTHENTICATED (per handler)"
+      ]
+    },
+    {
+      "routeId": "API-008",
+      "url": "/api/documents/[documentId]",
+      "source": "app/api/documents/[documentId]/route.ts",
+      "kind": "api",
+      "routeGroup": "api",
+      "layout": "route-handler",
+      "authentication": "required (per handler)",
+      "dynamic": true,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "AUTHENTICATED (per handler)"
+      ]
+    },
+    {
+      "routeId": "API-009",
+      "url": "/api/notifications",
+      "source": "app/api/notifications/route.ts",
+      "kind": "api",
+      "routeGroup": "api",
+      "layout": "route-handler",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "AUTHENTICATED (per handler)"
+      ]
+    },
+    {
+      "routeId": "API-010",
+      "url": "/api/profile/avatar",
+      "source": "app/api/profile/avatar/route.ts",
+      "kind": "api",
+      "routeGroup": "api",
+      "layout": "route-handler",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "AUTHENTICATED (per handler)"
+      ]
+    },
+    {
+      "routeId": "API-011",
+      "url": "/api/regions",
+      "source": "app/api/regions/route.ts",
+      "kind": "api",
+      "routeGroup": "api",
+      "layout": "route-handler",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "AUTHENTICATED (per handler)"
+      ]
+    },
+    {
+      "routeId": "API-012",
+      "url": "/api/reviews",
+      "source": "app/api/reviews/route.ts",
+      "kind": "api",
+      "routeGroup": "api",
+      "layout": "route-handler",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "AUTHENTICATED (per handler)"
+      ]
+    },
+    {
+      "routeId": "DSH-013",
+      "url": "/dashboard",
+      "source": "app/dashboard/error.tsx",
+      "kind": "error-boundary",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-014",
+      "url": "/dashboard",
+      "source": "app/dashboard/not-found.tsx",
+      "kind": "not-found",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-015",
+      "url": "/dashboard",
+      "source": "app/dashboard/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-016",
+      "url": "/dashboard/[...unmatched]",
+      "source": "app/dashboard/[...unmatched]/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": true,
+      "knownDashboardRoute": false,
+      "authorizedRoles": []
+    },
+    {
+      "routeId": "DSH-017",
+      "url": "/dashboard/appointments",
+      "source": "app/dashboard/appointments/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "API-018",
+      "url": "/dashboard/appointments/[appointmentId]/pdf",
+      "source": "app/dashboard/appointments/[appointmentId]/pdf/route.ts",
+      "kind": "api",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": true,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-019",
+      "url": "/dashboard/appointments/[appointmentId]/print",
+      "source": "app/dashboard/appointments/[appointmentId]/print/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": true,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-020",
+      "url": "/dashboard/appointments/new",
+      "source": "app/dashboard/appointments/new/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF"
+      ]
+    },
+    {
+      "routeId": "DSH-021",
+      "url": "/dashboard/audit-logs",
+      "source": "app/dashboard/audit-logs/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN"
+      ]
+    },
+    {
+      "routeId": "DSH-022",
+      "url": "/dashboard/calendar",
+      "source": "app/dashboard/calendar/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF"
+      ]
+    },
+    {
+      "routeId": "DSH-023",
+      "url": "/dashboard/calendar-events/new",
+      "source": "app/dashboard/calendar-events/new/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN"
+      ]
+    },
+    {
+      "routeId": "DSH-024",
+      "url": "/dashboard/consent",
+      "source": "app/dashboard/consent/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-025",
+      "url": "/dashboard/documents",
+      "source": "app/dashboard/documents/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-026",
+      "url": "/dashboard/exercises",
+      "source": "app/dashboard/exercises/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-027",
+      "url": "/dashboard/forbidden",
+      "source": "app/dashboard/forbidden/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-028",
+      "url": "/dashboard/history",
+      "source": "app/dashboard/history/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-029",
+      "url": "/dashboard/intake",
+      "source": "app/dashboard/intake/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-030",
+      "url": "/dashboard/maintenance",
+      "source": "app/dashboard/maintenance/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN"
+      ]
+    },
+    {
+      "routeId": "DSH-031",
+      "url": "/dashboard/notifications",
+      "source": "app/dashboard/notifications/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-032",
+      "url": "/dashboard/patients",
+      "source": "app/dashboard/patients/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF"
+      ]
+    },
+    {
+      "routeId": "DSH-033",
+      "url": "/dashboard/patients/[patientId]",
+      "source": "app/dashboard/patients/[patientId]/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": true,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF"
+      ]
+    },
+    {
+      "routeId": "DSH-034",
+      "url": "/dashboard/patients/[patientId]/intake",
+      "source": "app/dashboard/patients/[patientId]/intake/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": true,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF"
+      ]
+    },
+    {
+      "routeId": "DSH-035",
+      "url": "/dashboard/patients/archived",
+      "source": "app/dashboard/patients/archived/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF"
+      ]
+    },
+    {
+      "routeId": "DSH-036",
+      "url": "/dashboard/patients/new",
+      "source": "app/dashboard/patients/new/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF"
+      ]
+    },
+    {
+      "routeId": "DSH-037",
+      "url": "/dashboard/profile",
+      "source": "app/dashboard/profile/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-038",
+      "url": "/dashboard/progress",
+      "source": "app/dashboard/progress/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "API-039",
+      "url": "/dashboard/progress/[recordId]/pdf",
+      "source": "app/dashboard/progress/[recordId]/pdf/route.ts",
+      "kind": "api",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": true,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-040",
+      "url": "/dashboard/progress/[recordId]/print",
+      "source": "app/dashboard/progress/[recordId]/print/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": true,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-041",
+      "url": "/dashboard/progress/new",
+      "source": "app/dashboard/progress/new/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-042",
+      "url": "/dashboard/security",
+      "source": "app/dashboard/security/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-043",
+      "url": "/dashboard/sessions",
+      "source": "app/dashboard/sessions/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-044",
+      "url": "/dashboard/settings",
+      "source": "app/dashboard/settings/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN"
+      ]
+    },
+    {
+      "routeId": "DSH-045",
+      "url": "/dashboard/status",
+      "source": "app/dashboard/status/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST",
+        "STAFF",
+        "USER"
+      ]
+    },
+    {
+      "routeId": "DSH-046",
+      "url": "/dashboard/therapist-schedule",
+      "source": "app/dashboard/therapist-schedule/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST"
+      ]
+    },
+    {
+      "routeId": "DSH-047",
+      "url": "/dashboard/users",
+      "source": "app/dashboard/users/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "STAFF"
+      ]
+    },
+    {
+      "routeId": "DSH-048",
+      "url": "/dashboard/users/add",
+      "source": "app/dashboard/users/add/page.tsx",
+      "kind": "page",
+      "routeGroup": "dashboard",
+      "layout": "dashboard",
+      "authentication": "required (per handler)",
+      "dynamic": false,
+      "knownDashboardRoute": true,
+      "authorizedRoles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "THERAPIST"
+      ]
+    },
+    {
+      "routeId": "PUB-049",
+      "url": "/faq",
+      "source": "app/faq/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-050",
+      "url": "/forbidden",
+      "source": "app/forbidden/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "AUTH-051",
+      "url": "/forgot-password",
+      "source": "app/(auth)/forgot-password/page.tsx",
+      "kind": "page",
+      "routeGroup": "(auth)",
+      "layout": "auth",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-052",
+      "url": "/kontak",
+      "source": "app/kontak/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-053",
+      "url": "/layanan",
+      "source": "app/layanan/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-054",
+      "url": "/layanan/[slug]",
+      "source": "app/layanan/[slug]/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": true,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "AUTH-055",
+      "url": "/login",
+      "source": "app/(auth)/login/page.tsx",
+      "kind": "page",
+      "routeGroup": "(auth)",
+      "layout": "auth",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-056",
+      "url": "/maintenance",
+      "source": "app/maintenance/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-057",
+      "url": "/privacy",
+      "source": "app/privacy/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "AUTH-058",
+      "url": "/register",
+      "source": "app/(auth)/register/page.tsx",
+      "kind": "page",
+      "routeGroup": "(auth)",
+      "layout": "auth",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "AUTH-059",
+      "url": "/reset-password",
+      "source": "app/(auth)/reset-password/page.tsx",
+      "kind": "page",
+      "routeGroup": "(auth)",
+      "layout": "auth",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-060",
+      "url": "/status",
+      "source": "app/status/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-061",
+      "url": "/tentang",
+      "source": "app/tentang/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-062",
+      "url": "/terms",
+      "source": "app/terms/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-063",
+      "url": "/therapy-analysis",
+      "source": "app/therapy-analysis/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    },
+    {
+      "routeId": "PUB-064",
+      "url": "/unauthorized",
+      "source": "app/unauthorized/page.tsx",
+      "kind": "page",
+      "routeGroup": "public",
+      "layout": "public/standalone",
+      "authentication": "not required",
+      "dynamic": false,
+      "knownDashboardRoute": null,
+      "authorizedRoles": [
+        "PUBLIC"
+      ]
+    }
+  ]
+}

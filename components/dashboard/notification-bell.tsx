@@ -76,12 +76,21 @@ export function NotificationBell({
   const [tab, setTab] = useState<'all' | 'unread'>('all');
   const [notifications, setNotifications] = useState<NotificationView[]>(initialNotifications);
   const [count, setCount] = useState(unreadCount);
+  const [prevInitialNotifications, setPrevInitialNotifications] = useState(initialNotifications);
+  const [prevUnreadCount, setPrevUnreadCount] = useState(unreadCount);
   const [pending, startTransition] = useTransition();
 
-  useEffect(() => {
+  // Sinkronisasi prop -> state memakai render-adjust (bukan setState di effect)
+  // agar tidak memicu cascading render dan tetap mengikuti perubahan props.
+  if (
+    initialNotifications !== prevInitialNotifications ||
+    unreadCount !== prevUnreadCount
+  ) {
+    setPrevInitialNotifications(initialNotifications);
+    setPrevUnreadCount(unreadCount);
     setNotifications(initialNotifications);
     setCount(unreadCount);
-  }, [initialNotifications, unreadCount]);
+  }
 
   const refreshNotifications = useCallback(async () => {
     try {

@@ -1,0 +1,279 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>02 — Responsive, Accessibility &amp; Animation</title><style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, Arial, sans-serif; color:#231c14; font-size:10.2pt; line-height:1.55; }
+h1,h2,h3,h4 { margin:0; line-height:1.25; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing:-.02em; }
+h2 { font-size: 15pt; margin: 0 0 8px; color:#181700; border-left:4px solid #ff951c; padding-left:10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+p { margin: 7px 0; }
+.muted { color:#7f6f5e; }
+.small { font-size:8.6pt; }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:8.4pt; background:#faf7f2; padding:1px 4px; border-radius:4px; }
+.cover { min-height: 240mm; display:flex; flex-direction:column; justify-content:space-between; border-top:10px solid #ff951c; padding:26mm 0 0; }
+.cover .eyebrow { font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#7f4100; font-weight:700; }
+.cover h1 { margin-top:10px; max-width: 150mm; }
+.cover .sub { font-size:13pt; color:#5e5044; max-width:150mm; margin-top:10px; }
+.cover .meta { margin-top: 22mm; }
+.cover .stamp { display:inline-block; margin-top:16mm; padding:8px 14px; border:1px solid #ffd093; border-radius:999px; color:#7f4100; font-weight:700; font-size:9pt; }
+.cover .foot { border-top:1px solid #e7e5e4; padding-top:8px; color:#8a8175; font-size:8.5pt; }
+.toc { margin: 8px 0 0; padding:0; list-style:none; columns:2; column-gap: 16mm; }
+.toc li { padding:4px 0; border-bottom:1px dotted #e7e5e4; break-inside:avoid; }
+.toc b { color:#7f4100; }
+.section { break-before: page; }
+.section:first-of-type { break-before: auto; }
+.badge { display:inline-block; color:#fff; font-weight:800; font-size:8pt; padding:2px 7px; border-radius:999px; letter-spacing:.03em; }
+.chip { display:inline-block; font-size:8pt; font-weight:600; border-radius:999px; padding:2px 7px; margin-left:4px; }
+.chip.ok { background:#e8f5e9; color:#1b5e20; }
+.chip.warn { background:#fff3e0; color:#8a4b00; }
+.tbl { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:8.8pt; }
+.tbl th { background:#faf5ed; color:#5e2f00; text-align:left; font-size:8.2pt; text-transform:uppercase; letter-spacing:.06em; }
+.tbl th,.tbl td { border:1px solid #ece4d9; padding:5px 6px; vertical-align:top; }
+.tbl tr { break-inside:avoid; }
+.tbl.findings td:nth-child(2) { white-space:nowrap; }
+.kv { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; }
+.kv th { width:32mm; text-align:left; vertical-align:top; padding:5px 8px 5px 0; color:#7f4100; font-size:8.4pt; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #f0e9df; }
+.kv td { padding:5px 0; border-bottom:1px solid #f0e9df; }
+.kv ul { margin:0; padding-left:16px; }
+.finding { break-inside:auto; border:1px solid #ece4d9; border-left:4px solid #ff951c; border-radius:8px; padding:10px 12px; margin:10px 0 14px; }
+.finding-head { display:flex; align-items:center; gap:6px; break-after:avoid; }
+.fid { font-family:monospace; font-weight:800; color:#7f4100; }
+.conf { margin-left:auto; font-size:8pt; color:#8a8175; }
+.fig { margin: 10px 0 14px; break-inside: avoid; text-align:center; }
+.fig img { max-width:100%; max-height: 165mm; object-fit: contain; border:1px solid #e7e5e4; border-radius:6px; }
+.fig figcaption { font-size:8.2pt; color:#7f6f5e; margin-top:4px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid .fig { margin:0; }
+.grid .fig img { width:100%; height:52mm; object-fit:contain; }
+.callout { background:#faf5ed; border:1px solid #ffd093; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.callout.danger { background:#fdf2f2; border-color:#f5b5b5; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 12px; }
+.kpi div { border:1px solid #ece4d9; border-radius:8px; padding:8px; }
+.kpi b { display:block; font-size:18pt; color:#181700; }
+.kpi span { font-size:8pt; color:#7f6f5e; text-transform:uppercase; letter-spacing:.08em; }
+.bar { height:9px; background:#f1e8dc; border-radius:99px; overflow:hidden; margin-top:3px; }
+.bar > i { display:block; height:100%; background:#ff951c; }
+ul,ol { margin:6px 0 8px; padding-left:18px; }
+li { margin:2px 0; }
+.pagebreak { break-before:page; }
+.avoid { break-inside:avoid; }
+.center { text-align:center; }
+.tiny { font-size:7.8pt; color:#8a8175; }
+.arch { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+.arch .row { display:flex; gap:5px; }
+.arch .node { flex:1; border:1px solid #e7e5e4; border-radius:6px; padding:6px; font-size:8pt; background:#fff; }
+.arch .node b { display:block; color:#7f4100; }
+</style></head><body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Hafta Fisioterapi · Audit Sistem Menyeluruh</div>
+      <h1>02 — Responsive, Accessibility &amp; Animation</h1>
+      <p class="sub">Pengujian 9 viewport, axe WCAG 2.2 AA, motion ownership, dan temuan aksesibilitas.</p>
+      <div class="stamp">Audit-only · tidak ada perubahan source aplikasi</div>
+    </div>
+    <div class="meta small">
+      <table class="kv">
+        <tr><th>Tanggal audit</th><td>2026-12-04 (Asia/Jakarta)</td></tr>
+        <tr><th>Branch / commit</th><td><code>develop</code> / <code>2eaf40a8745d</code></td></tr>
+        <tr><th>Environment</th><td>Local production build (next start), Neon development database, dummy accounts only</td></tr>
+        <tr><th>Stack</th><td>Next.js 16.3.0 · React 19.2.8 · Node 24.20.0 · pnpm 10.28.0</td></tr>
+        <tr><th>Data</th><td>Hanya akun dummy <code>*.dummy.hafta.test</code>; tidak ada data pasien nyata di laporan ini</td></tr>
+      </table>
+    </div>
+    <div class="foot">Dokumen internal. Temuan dan bukti harus ditinjau sebelum remediasi. Laporan tidak menyatakan kepatuhan hukum.</div>
+  </section>
+  <section class="section">
+    <h2>Daftar isi</h2>
+    <ul class="toc"><li><b>1.</b> Responsive</li><li><b>2.</b> Accessibility</li><li><b>3.</b> Animation</li><li><b>4.</b> Temuan detail</li><li><b>5.</b> Keterbatasan</li></ul>
+    <div class="callout small" style="margin-top:14px">
+      <b>Cara membaca:</b> setiap temuan memiliki ID unik yang sama pada seluruh laporan, findings.json/csv, backlog, dan Visual Atlas.
+      Status <i>Confirmed</i> berarti bukti source/runtime tersedia; <i>Suspected / measured locally</i> berarti masih memerlukan verifikasi tambahan.
+    </div>
+    <h3 style="margin-top:18px">Ringkasan audit</h3>
+    <div class="kpi">
+    <div><b>1</b><span>P0 Blocker</span></div>
+    <div><b>5</b><span>P1 High</span></div>
+    <div><b>14</b><span>P2 Medium</span></div>
+    <div><b>16</b><span>P3 Low</span></div>
+  </div>
+    <table class="tbl "><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Commit / branch</td><td>2eaf40a8745d / develop</td></tr><tr><td>Route terinventarisasi</td><td>65 (49 page, 10 API)</td></tr><tr><td>Screenshot</td><td>164 record / 152 unik</td></tr><tr><td>Role</td><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER</td></tr><tr><td>Responsive checks</td><td>360 · overflow 0</td></tr><tr><td>Status temuan</td><td>33 confirmed · 3 perlu verifikasi</td></tr></tbody></table>
+    <div class="callout small"><b>Environment:</b> Local production build (next start), Neon development database, dummy accounts only. <b>Metode:</b> static review, inventory, production build lokal, browser walkthrough, axe-core 4.13, API probes read-only, DB metadata read-only. Write flow tidak dijalankan.</div>
+  </section>
+  
+  <section class="section">
+    <h2>1. Responsive</h2>
+    <p>360 pengukuran pada 320/375/390/430/768/1024/1280/1440/1920 px untuk 18 halaman publik dan 17 kombinasi dashboard-role. Hasil: <b>0 body overflow</b>.</p>
+    <table class="tbl "><thead><tr><th>Viewport</th><th>Hasil</th><th>Catatan</th></tr></thead><tbody><tr><td>320–430</td><td>PASS (layout)</td><td>Tidak ada horizontal scroll; target sentuh 32–40px menjadi isu terpisah</td></tr><tr><td>768</td><td>PASS</td><td>Sidebar dashboard berubah menjadi nav mobile; 4 halaman diuji visual</td></tr><tr><td>1024–1920</td><td>PASS</td><td>Konten maksimal 1600px, tidak ada clipping</td></tr><tr><td>Tabel audit mobile</td><td>PARTIAL</td><td>Wrapper horizontal scroll ada, tetapi tanpa affordance (RESP-001)</td></tr><tr><td>Viewport pendek</td><td>PASS</td><td>Konten error dashboard dapat discroll, tidak terpotong</td></tr></tbody></table>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/original/user_dashboard_768.png" alt="Dashboard pasien — tablet 768"><figcaption>Dashboard pasien — tablet 768</figcaption></figure>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/original/public__768-scrolled.png" alt="Landing — tablet 768"><figcaption>Landing — tablet 768</figcaption></figure>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/annotated/A11Y-004_touch_targets.png" alt="A11Y-005 — target sentuh 40px"><figcaption>A11Y-005 — target sentuh 40px</figcaption></figure>
+    <figure class="fig "><img src="file:///Users/mac/Documents/CODE/cln-haftateraphys/artifacts/audits/full-system-audit-2026-12-03/evidence/screenshots/annotated/RESP-001_audit_table.png" alt="RESP-001 — tabel audit pada mobile"><figcaption>RESP-001 — tabel audit pada mobile</figcaption></figure>
+    <h2>2. Accessibility (WCAG 2.2 AA target)</h2>
+    <p>Axe-core 4.13 dijalankan pada 11 halaman. Dua halaman memiliki violation: patient dashboard (4 rule) dan settings (1 rule). 9 halaman lain tidak memiliki violation otomatis. Temuan manual menambahkan label form, touch target, skip link, dan heading hierarchy.</p>
+    <table class="tbl "><thead><tr><th>Halaman</th><th>Role</th><th>Violation axe</th></tr></thead><tbody><tr><td>/</td><td>PUBLIC</td><td>0 violation</td></tr><tr><td>/login</td><td>PUBLIC</td><td>0 violation</td></tr><tr><td>/kontak</td><td>PUBLIC</td><td>0 violation</td></tr><tr><td>/unauthorized</td><td>PUBLIC</td><td>0 violation</td></tr><tr><td>/status?code=500&amp;ref=HF-500-ABCD1234</td><td>PUBLIC</td><td>0 violation</td></tr><tr><td>/dashboard</td><td>USER</td><td>aria-valid-attr-value (critical, 1); color-contrast (serious, 2); definition-list (serious, 1); dlitem (serious, 8)</td></tr><tr><td>/dashboard/documents</td><td>USER</td><td>0 violation</td></tr><tr><td>/dashboard/patients</td><td>STAFF</td><td>0 violation</td></tr><tr><td>/dashboard/progress</td><td>THERAPIST</td><td>0 violation</td></tr><tr><td>/dashboard/users</td><td>ADMIN</td><td>0 violation</td></tr><tr><td>/dashboard/settings</td><td>SUPER_ADMIN</td><td>label (critical, 4)</td></tr></tbody></table>
+    <p class="small">Pemeriksaan a11y tambahan menemukan <b>aria-allowed-attr</b> pada /dashboard/documents dan /dashboard/profile saat product tour aktif (A11Y-004); kedua halaman tidak termasuk 11 halaman axe pertama.</p>
+    <table class="tbl "><thead><tr><th>Kriteria</th><th>Status</th><th>Bukti</th></tr></thead><tbody><tr><td>Nama aksesibel input</td><td>FAIL</td><td>7 input login/register/forgot + 4 settings tanpa label programatik</td></tr><tr><td>ARIA valid</td><td>FAIL</td><td>Tabs aria-controls; tour aria-expanded pada header</td></tr><tr><td>Kontras teks</td><td>FAIL (2 node)</td><td>Tab tidak aktif 3.65:1; sisanya incomplete karena background foto</td></tr><tr><td>Touch target</td><td>PARTIAL</td><td>Banyak kontrol 40px; WCAG 24px lulus, target proyek 44px belum</td></tr><tr><td>Keyboard/focus</td><td>PASS (spot)</td><td>Focus ring terlihat; overlay E2E keyboard lulus</td></tr><tr><td>Skip link</td><td>FAIL</td><td>Tidak ada skip link pada 12 halaman</td></tr><tr><td>Heading</td><td>PARTIAL</td><td>Tidak ada h1 ganda; footer melompat ke h3; therapy-analysis tanpa h1</td></tr><tr><td>Alt text</td><td>PASS</td><td>0 gambar tanpa alt pada halaman yang dipindai</td></tr><tr><td>Reduced motion</td><td>PASS</td><td>Error entrance none; illustration motion berhenti</td></tr></tbody></table>
+    <h2>3. Animation</h2>
+    <table class="tbl "><thead><tr><th>Lapisan</th><th>Owner</th><th>Properti</th><th>Status</th></tr></thead><tbody><tr><td>Outer error wrapper</td><td>CSS hafta-error-enter</td><td>opacity + translateY, sekali</td><td>PASS</td></tr><tr><td>Ilustrasi error</td><td>Motion motion/react</td><td>transform kecil, sekali</td><td>PASS</td></tr><tr><td>Tipografi</td><td>Statis</td><td>—</td><td>PASS</td></tr><tr><td>Button</td><td>Global Button</td><td>background/color/focus</td><td>PASS</td></tr><tr><td>Retry spinner</td><td>CSS animate-spin</td><td>rotasi saat pending</td><td>PASS</td></tr><tr><td>Reduced motion</td><td>CSS + useReducedMotion</td><td>motion dimatikan</td><td>PASS (runningAnimations 0)</td></tr></tbody></table>
+    <p>Dua engine (motion 14.9.1 dan framer-motion 13.1.0) tetap ada dan dipakai; tidak ditemukan konflik properti pada halaman error. Duplikasi engine adalah ARCH-002, bukan bug fungsional.</p>
+    <h2>4. Temuan detail</h2>
+    <section class="finding">
+  <div class="finding-head"><span class="fid">A11Y-001</span><span class="badge" style="background:#ea580c">P1</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Komponen Label merender &lt;span&gt;, seluruh label form tidak terasosiasi</h3>
+  <p class="muted">Accessibility / Design system · Forms &amp; accessibility</p>
+  <p>Label global merender &lt;span&gt; dan membuang htmlFor. Akibatnya 48 penggunaan &lt;Label&gt; tidak memberi nama programatik pada input; axe menandai 4 input Pengaturan sebagai critical, dan input login/register/forgot-password tidak memiliki accessible name.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Screen reader tidak mengumumkan tujuan field; pengguna keyboard/screen reader tidak dapat mengisi form dengan andal. Ini memengaruhi login, registrasi, reset password, dan form administrasi.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Implementasi komponen global salah elemen (span) dan tidak meneruskan htmlFor.</td></tr>
+    <tr><th>Peran / route</th><td>SUPER_ADMIN, ADMIN, THERAPIST, STAFF, USER / /login, /register, /forgot-password, /dashboard/settings, /dashboard/profile</td></tr>
+    <tr><th>Komponen</th><td>components/ui/label.tsx, components/auth/*, components/dashboard/settings-form.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>components/ui/label.tsx:7-15 — komponen menerima htmlFor tetapi merender &lt;span&gt; dan tidak memakainya</li><li>Axe /dashboard/settings: rule label, impact critical, 4 nodes (#clinic_name, #clinic_phone, #clinic_email, #clinic_address)</li><li>DOM check /login, /register, /forgot-password: 7 visible inputs tanpa accessible name</li><li>Evidence: evidence/a11y-detail.json; annotated/A11Y-001_login_labels.png</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/ui/label.tsx:7</code> <code>components/auth/login-form.tsx:286</code> <code>components/dashboard/settings-form.tsx:57</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Ubah Label menjadi &lt;label htmlFor={htmlFor}&gt; dengan className yang sama; audit semua pemakaian tanpa htmlFor (mis. &lt;Label&gt;Pasien&lt;/Label&gt;) dan hubungkan ke kontrol melalui id/aria-labelledby. Tambahkan regression test axe untuk login dan settings.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Semua input pada login, register, reset, settings, dan form utama memiliki accessible name.</li><li>Axe rule label = 0 violation pada halaman yang diuji.</li><li>Tidak ada perubahan visual yang tidak disetujui.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Axe + keyboard/screen reader spot-check; unit/E2E regression.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / A11Y-002</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">A11Y-002</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Input pencarian pasien/progress hanya memakai placeholder</h3>
+  <p class="muted">Accessibility · Search &amp; filtering</p>
+  <p>Dua input pencarian tidak memiliki label/aria-label; hanya placeholder. Placeholder hilang saat mengetik dan bukan accessible name.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Pengguna screen reader tidak mengetahui fungsi input pencarian.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Input dibuat tanpa &lt;label&gt; atau aria-label.</td></tr>
+    <tr><th>Peran / route</th><td>STAFF, THERAPIST, ADMIN / /dashboard/patients, /dashboard/progress</td></tr>
+    <tr><th>Komponen</th><td>components/dashboard/patient-list-filters.tsx, components/dashboard/progress/progress-management-view.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>DOM check: INPUT placeholder &quot;Cari nama pasien&quot; tanpa accessible name</li><li>DOM check: INPUT placeholder &quot;Cari No. RM...&quot; tanpa accessible name</li><li>evidence/a11y-detail.json</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/dashboard/patients/patient-table-client.tsx</code> <code>components/dashboard/progress/progress-management-view.tsx</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Tambahkan aria-label atau label tersembunyi yang terasosiasi pada kedua input.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Kedua input memiliki accessible name.</li><li>Axe label/name check bersih.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Axe + screen reader.</td></tr>
+    <tr><th>Effort / dependency</th><td>XS / A11Y-001</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">A11Y-003</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Tabs grafik pasien memakai aria-controls tanpa tabpanel dan kontras tab tidak aktif gagal</h3>
+  <p class="muted">Accessibility · Patient progress chart</p>
+  <p>Tabs Nyeri/Rentang Gerak/Kekuatan dibuat tanpa TabsContent sehingga aria-controls menunjuk id tabpanel yang tidak ada; tab tidak aktif memiliki kontras 3.65:1 pada 11px.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>ARIA tidak valid dan label tab sulit dibaca; pengguna screen reader mendapat kontrol yang menunjuk konten tidak ada.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Tabs dipakai sebagai segmented control tanpa panel; warna inherited muted/70 terlalu terang.</td></tr>
+    <tr><th>Peran / route</th><td>USER / /dashboard</td></tr>
+    <tr><th>Komponen</th><td>components/patient/patient-dashboard-overview.tsx, components/ui/tabs.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>Axe /dashboard: aria-valid-attr-value critical; color-contrast 2 nodes (3.65:1)</li><li>Screenshot annotated A11Y-003_tabs.png</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/patient/patient-dashboard-overview.tsx:438</code> <code>components/ui/tabs.tsx:29</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Gunakan radio/segmented buttons dengan aria-pressed, atau render TabsContent nyata; naikkan kontras label.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Tidak ada aria-controls invalid.</li><li>Kontras label ≥4.5:1.</li><li>Perpindahan grafik dapat dioperasikan keyboard.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Axe + keyboard + visual.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / </td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">A11Y-004</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Product tour menambahkan atribut ARIA tidak valid ke elemen header</h3>
+  <p class="muted">Accessibility · Product tour</p>
+  <p>Driver.js menambahkan aria-haspopup/aria-expanded/aria-controls ke &lt;header&gt; saat tour aktif; aria-expanded tidak diizinkan pada elemen header.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>ARIA tidak valid dapat membingungkan assistive technology saat tour berjalan.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Target tour berupa container header, bukan kontrol yang memiliki semantik popup.</td></tr>
+    <tr><th>Peran / route</th><td>USER, STAFF, THERAPIST, ADMIN / /dashboard/documents, /dashboard/profile, /dashboard/exercises</td></tr>
+    <tr><th>Komponen</th><td>components/product-tour/product-tour-provider.tsx, components/dashboard/dashboard-page-header.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>Axe aria-allowed-attr critical pada /dashboard/documents dan /dashboard/profile</li><li>HTML header driver-active-element</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/dashboard/dashboard-page-header.tsx:18</code> <code>components/product-tour/tours/patient-pages.ts:116</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Targetkan tombol/elemen kontrol untuk step, atau gunakan wrapper non-semantik; verifikasi axe saat tour aktif.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Tidak ada aria-allowed-attr pada tour aktif.</li><li>Tour tetap dapat dioperasikan keyboard.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Axe dengan tour terbuka + keyboard.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / UX-001</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">A11Y-005</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Banyak target sentuh 40px, di bawah standar 44px proyek</h3>
+  <p class="muted">Accessibility / Mobile · Mobile interaction</p>
+  <p>Pengukuran 390px menemukan Filter/Detail/pagination/password toggle 40px, tab grafik 32px, dan beberapa link navigasi 40px. Standar internal Hafta menargetkan 44px.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Risiko salah tekan pada perangkat sentuh, terutama untuk pengguna dengan keterbatasan motorik.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Kelas h-10/h-9/py-1.5 dipakai pada kontrol yang seharusnya 44px; tap-target utility belum diterapkan konsisten.</td></tr>
+    <tr><th>Peran / route</th><td>USER, STAFF, THERAPIST, ADMIN / /dashboard/patients, /dashboard/users, /dashboard/documents, /dashboard, /login</td></tr>
+    <tr><th>Komponen</th><td>components/ui/pagination-bar.tsx, components/dashboard/*, components/patient/patient-dashboard-overview.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>evidence/a11y-detail.json + tap-target audit (40px, 32px)</li><li>Screenshot annotated A11Y-004_touch_targets.png</li><li>docs/REMAINING-WORK.md §5 mencatat sisa 40px</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/ui/pagination-bar.tsx</code> <code>components/patient/patient-dashboard-overview.tsx:445</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Terapkan .tap-target atau min-h-11/min-w-11 pada kontrol sentuh utama; audit seluruh tombol ikon.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Kontrol utama ≥44px pada 320–430px.</li><li>Tidak ada overlap target.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Pengukuran otomatis + uji sentuh.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Design system review</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">A11Y-006</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Tidak ada skip link; hierarki heading footer melompat ke h3</h3>
+  <p class="muted">Accessibility · Global navigation</p>
+  <p>Tidak ditemukan skip link di halaman yang diaudit; footer menggunakan h3 setelah h1 tanpa h2 pada beberapa halaman (urutan 1→3).</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Pengguna keyboard harus melewati navigasi berulang; struktur heading kurang ideal untuk screen reader.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Belum ada skip link global; heading footer tidak mengikuti hierarki halaman.</td></tr>
+    <tr><th>Peran / route</th><td>USER, STAFF, THERAPIST, ADMIN, SUPER_ADMIN / *</td></tr>
+    <tr><th>Komponen</th><td>app/layout.tsx, components/landing/footer.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>a11y-detail: skipLink false pada 12 halaman</li><li>heading sequences 1333 pada error/kontak</li></ul></td></tr>
+    <tr><th>Source</th><td><code>app/layout.tsx</code> <code>components/landing/footer.tsx</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Tambahkan skip link ke main dan sesuaikan heading footer (h2 + h3 atau role).</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Skip link berfungsi dan terlihat saat fokus.</li><li>Tidak ada lompatan heading.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Keyboard + axe heading-order.</td></tr>
+    <tr><th>Effort / dependency</th><td>XS / </td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">UX-001</span><span class="badge" style="background:#b45309">P2</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Product tour otomatis muncul terpisah di setiap halaman dan menutupi tugas</h3>
+  <p class="muted">UX / Onboarding · Onboarding</p>
+  <p>Setiap halaman memiliki tour sendiri yang auto-start pada kunjungan pertama, sehingga pengguna berpindah halaman dan terus mendapat overlay yang menutupi konten (bukti: dashboard, latihan, riwayat, consent).</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Menambah friksi dan cognitive load; pengguna harus menutup tour berulang sebelum menyelesaikan tugas.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Auto-start per tour key per halaman; tidak ada onboarding terpadu atau jeda setelah tour sebelumnya.</td></tr>
+    <tr><th>Peran / route</th><td>USER / /dashboard, /dashboard/exercises, /dashboard/history, /dashboard/consent</td></tr>
+    <tr><th>Komponen</th><td>components/product-tour/*</td></tr>
+    <tr><th>Bukti</th><td><ul><li>Screenshot user_dashboard_1440, user_dashboard-exercises_1440, user_dashboard-history_1440, user_dashboard-consent_1440</li><li>Annotated UX-001_tour_overlay.png</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/product-tour/product-tour-provider.tsx:255-276</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Gunakan satu alur onboarding singkat, tampilkan tour hanya saat diminta, atau jeda beberapa hari setelah tour sebelumnya.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Tour tidak menghalangi tugas berulang.</li><li>Status selesai/dilewati dihormati lintas halaman.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Uji first-run multi-halaman + keyboard.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / Product decision</td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">UX-003</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Floating WhatsApp menutupi konten landing di 390px</h3>
+  <p class="muted">UX / Mobile · Public support</p>
+  <p>Tombol WhatsApp fixed menutupi teks fitur/kartu saat scroll pada 390px.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Beberapa baris konten tidak terbaca; gangguan visual.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Fixed bottom-right tanpa offset/hide-on-scroll.</td></tr>
+    <tr><th>Peran / route</th><td>PUBLIC / /</td></tr>
+    <tr><th>Komponen</th><td>components/ui/floating-whatsapp.tsx</td></tr>
+    <tr><th>Bukti</th><td><ul><li>Screenshot public__390-scrolled.png crop</li><li>tap-target/floating audit</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/ui/floating-whatsapp.tsx:56</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Sembunyikan saat scroll, kurangi ukuran, atau sediakan safe-area/offset.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Tidak menutupi konten penting pada 320–430px.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>Screenshot scroll mobile.</td></tr>
+    <tr><th>Effort / dependency</th><td>XS / </td></tr>
+  </table>
+</section><section class="finding">
+  <div class="finding-head"><span class="fid">PERF-003</span><span class="badge" style="background:#4b5563">P3</span><span class="conf">High</span><span class="chip ok">Confirmed</span></div>
+  <h3>Konten landing di bawah fold dirender opacity:0 sampai JS/scroll</h3>
+  <p class="muted">Progressive enhancement · Landing page</p>
+  <p>Server HTML memuat 6 elemen dengan opacity:0 (scroll reveal); tanpa JS/hydration konten tidak terlihat.</p>
+  <table class="kv">
+    <tr><th>Dampak</th><td>Degradasi tanpa JS dan screenshot/crawler tertentu; bukan kegagalan saat JS normal.</td></tr>
+    <tr><th>Root cause</th><td><b>Confirmed</b> — Framer Motion initial opacity 0 + whileInView.</td></tr>
+    <tr><th>Peran / route</th><td>PUBLIC / /</td></tr>
+    <tr><th>Komponen</th><td>components/ui/scroll-reveal.tsx, components/landing/*</td></tr>
+    <tr><th>Bukti</th><td><ul><li>curl / → 6 opacity:0</li><li>full-page screenshot blank sebelum scroll</li></ul></td></tr>
+    <tr><th>Source</th><td><code>components/ui/scroll-reveal.tsx:14</code></td></tr>
+    <tr><th>Rekomendasi</th><td>Gunakan fallback yang terlihat (CSS animation) atau hormati no-JS dengan initial visible.</td></tr>
+    <tr><th>Acceptance</th><td><ul><li>Konten tetap terbaca tanpa JS.</li></ul></td></tr>
+    <tr><th>Verifikasi</th><td>JS disabled + screenshot.</td></tr>
+    <tr><th>Effort / dependency</th><td>S / </td></tr>
+  </table>
+</section>
+    <h2>5. Keterbatasan</h2>
+    <ul><li>Firefox/WebKit/Safari nyata NOT TESTED.</li><li>Screen reader nyata (NVDA/VoiceOver) NOT TESTED; axe + DOM manual digunakan.</li><li>Zoom 200%/reflow otomatis belum diuji, hanya pengukuran viewport.</li></ul>
+  </section>
+  </body></html>

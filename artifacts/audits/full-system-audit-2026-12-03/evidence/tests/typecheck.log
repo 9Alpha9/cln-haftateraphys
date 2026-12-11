@@ -1,0 +1,7 @@
+
+> hafta-fisioterapi@0.1.0 typecheck /Users/mac/Documents/CODE/cln-haftateraphys
+> tsc --noEmit
+
+real 44.63
+user 42.67
+sys 3.38

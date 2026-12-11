@@ -251,7 +251,7 @@ export function PatientProfileTabs({
         <section className="rounded-3xl border border-border bg-card p-3.5 sm:p-5">
           <div className="flex items-start gap-4">
             <div className="relative h-24 w-24 shrink-0">
-              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-[#FAFAF8] text-2xl font-bold text-foreground ring-1 ring-border">
+              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-[var(--hafta-surface-soft)] text-2xl font-bold text-foreground ring-1 ring-border">
                 {avatarPreview ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={avatarPreview} alt="Foto profil" className="h-full w-full object-cover" />
@@ -312,7 +312,7 @@ export function PatientProfileTabs({
             {emailVerified ? 'Akun terverifikasi' : 'Email belum diverifikasi'}
           </span>
 
-          <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3 rounded-2xl bg-[#FAFAF8] p-3 sm:p-4">
+          <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3 rounded-2xl bg-[var(--hafta-surface-soft)] p-3 sm:p-4">
             <div>
               <dt className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">No. RM</dt>
               <dd className="mt-1 font-mono text-xs font-bold text-foreground">
@@ -353,7 +353,7 @@ export function PatientProfileTabs({
                     'flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors',
                     isActive
                       ? 'bg-[var(--hafta-900)] text-white'
-                      : 'text-muted-foreground hover:bg-[#FAFAF8] hover:text-foreground',
+                      : 'text-muted-foreground hover:bg-[var(--hafta-surface-soft)] hover:text-foreground',
                   )}
                 >
                   <span
@@ -401,7 +401,7 @@ export function PatientProfileTabs({
                   className={cn(
                     'flex w-full cursor-pointer items-center gap-3 px-3.5 py-3 text-left transition-colors',
                     index > 0 && 'border-t border-border',
-                    isActive ? 'bg-[#FAFAF8]' : 'bg-card hover:bg-[var(--hafta-50)]',
+                    isActive ? 'bg-[var(--hafta-surface-soft)]' : 'bg-card hover:bg-[var(--hafta-50)]',
                   )}
                 >
                   <span
@@ -685,7 +685,7 @@ export function PatientProfileTabs({
               ) : null}
             </div>
 
-            <footer className="flex flex-col-reverse gap-3 border-t border-border bg-[#FAFAF8] px-4 sm:px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <footer className="flex flex-col-reverse gap-3 border-t border-border bg-[var(--hafta-surface-soft)] px-4 sm:px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
               <p className="text-[11px] text-muted-foreground">
                 {isDirty ? 'Ada perubahan yang belum disimpan.' : 'Data profil Anda tersimpan dengan aman.'}
               </p>
